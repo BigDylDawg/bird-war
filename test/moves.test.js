@@ -221,6 +221,104 @@ test("a pick that isn't allowed says why and doesn't use the turn", async () => 
   assert.equal(bars(), '100 30 50');
 });
 
+const greyed = () => list().map((button) => button.attributes['aria-disabled'] === 'true');
+
+test('an item you have none of says so, is greyed out, and only says why when picked', async () => {
+  await newFight();
+  luck = 0; // everything misses, so the fight goes on
+  part('move-item').click();
+  assert.deepEqual(greyed(), [false, false], 'you have some of both');
+  press('Escape');
+
+  const eat = (which) => {
+    pass(500);
+    part('move-item').click();
+    list()[which].click();
+    wait();
+    wait();
+  };
+  for (let i = 0; i < 2; i += 1) {
+    rolls = [0, 0.99]; // it hits you, so there's health to get back
+    attack();
+    eat(0);
+  }
+  pass(500);
+  part('move-item').click();
+  assert.match(list()[0].textContent, /^Seeds None left Gives back 30 health/);
+  assert.match(list()[1].textContent, /^Berry Uses 1 of your 1 /);
+  assert.deepEqual(greyed(), [true, false]);
+  assert.equal(document.activeElement, list()[1], 'it opens on the first one you can use');
+
+  press('ArrowLeft');
+  assert.equal(document.activeElement, list()[0], 'the keyboard still reaches the greyed one');
+  const before = bars();
+  document.activeElement.click(0); // Enter
+  assert.equal(line(), "You're out of seeds.");
+  assert.deepEqual(locked(), [false, false, false, false], 'it costs no turn');
+  assert.equal(bars(), before);
+  assert.equal(list().length, 2, 'the list stays open to pick again');
+});
+
+test('a spell you have too little mana for says so, is greyed out, and only says why when picked', async () => {
+  await newFight();
+  const cast = (which) => {
+    pass(500);
+    part('move-spell').click();
+    list()[which].click();
+    wait();
+    wait();
+  };
+  luck = 0;
+  cast(0);
+  cast(0);
+  cast(0);
+  pass(500);
+  part('move-spell').click();
+  assert.match(bars(), / 15 5$/);
+  assert.match(list()[1].textContent, /^Quake Costs 15 mana 30 earth/);
+  assert.deepEqual(greyed(), [false, false], 'exactly enough mana is enough');
+  press('Escape');
+
+  rolls = [0.99]; // one attack beats the squirrel, and the next foe starts with full mana
+  attack();
+  fightNext();
+  wait();
+  cast(1);
+  cast(0);
+  pass(500);
+  part('move-spell').click();
+  assert.match(list()[0].textContent, /^Pebble Costs 5 mana 15 earth/);
+  assert.match(list()[1].textContent, /^Quake Costs 15 mana\. Not enough mana 30 earth/);
+  assert.deepEqual(greyed(), [false, true]);
+  assert.equal(document.activeElement, list()[0]);
+  const before = bars();
+  list()[1].click();
+  assert.equal(line(), 'That spell takes 15 mana, and you have 10.');
+  assert.deepEqual(locked(), [false, false, false, false], 'it costs no turn');
+  assert.equal(bars(), before);
+  assert.equal(list().length, 2);
+});
+
+test('a list with nothing you can use still opens, on the first one', async () => {
+  await newGame('?bird=nugget');
+  wait();
+  win();
+  fightNext(); // the raccoon isn't weak to fire, so it outlasts your mana
+  wait();
+  luck = 0;
+  for (let i = 0; i < 2; i += 1) {
+    pass(500);
+    part('move-spell').click();
+    list()[1].click();
+    wait();
+    wait();
+  }
+  pass(500);
+  part('move-spell').click();
+  assert.deepEqual(greyed(), [true, true]);
+  assert.equal(document.activeElement, list()[0]);
+});
+
 test('a list closes with Escape or its own button, and only one is open', async () => {
   await newFight();
   part('move-spell').click();
