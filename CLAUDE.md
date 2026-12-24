@@ -6,7 +6,7 @@ Read `RULES.md` before you do anything. It is the agreement between the people b
 
 - Do one card at a time, the one your person gives you. Don't start others.
 - Show your person a short plan before you change files, and wait for their OK. Tell them the plan will be public on GitHub.
-- Start from the latest `test`. In a fork, that's `git fetch upstream` and `git switch -c card-3-fight upstream/test`. In BigDylDawg's own copy, use `origin` instead of `upstream`. Name the branch after the card.
+- Start from the latest `test`. In a fork, that's `git fetch upstream` and `git switch -c card-3-fight upstream/test`. In BigDylDawg's own copy, use `origin` instead of `upstream`. Start the branch's name with `card-` and the card's number, because that's how the office bot knows which card it's for.
 - **Open a draft as soon as they say yes,** before you build, so the others can follow along:
   1. Start your branch with `git commit --allow-empty -m "Start card 3: The fight"`, using your card's number and name.
   2. Push it with `git push -u origin` and the branch's name.
@@ -14,7 +14,8 @@ Read `RULES.md` before you do anything. It is the agreement between the people b
   4. Give your person the link.
 - Push again whenever a piece works. Never push passwords, keys, or anything about your person or their computer.
 - Run `npm test` before you say you're finished, and show what it printed.
-- Ask your person to try it. When they're happy, update the pull request's text with what you built, how to try it, and what you didn't test. Then run `gh pr ready`, and tell your person to press **Ready to check** on the board. The office bot tells the others.
+- Ask your person to try it. When they're happy, update the pull request's text with what you built, how to try it, and what you didn't test. Then run `gh pr ready`. Within a few minutes the office bot moves the card to Checking and tells the others. The first time, it asks your person if the work is theirs. They can also tap **Ready to check** themselves.
+- If someone checks it and says not yet, run `gh pr ready --undo` before you fix it, and `gh pr ready` when your person is happy again.
 - Never push to `main` or `test` directly, and never merge. Dylan does that.
 
 ## Checking someone else's card
