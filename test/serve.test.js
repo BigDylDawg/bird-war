@@ -39,10 +39,11 @@ test('the page opens, with everything it loads', async () => {
   assert.match(page.body, /<title>Bird War<\/title>/);
 
   const links = [...page.body.matchAll(/(?:src|href)="(?!data:)([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(links.sort(), ['/page/main.js', '/page/style.css']);
-  const types = { '/page/main.js': /^text\/javascript/, '/page/style.css': /^text\/css/ };
+  // No / in front, or they wouldn't be found on the web page, where the game sits in a folder.
+  assert.deepEqual(links.sort(), ['page/main.js', 'page/style.css']);
+  const types = { 'page/main.js': /^text\/javascript/, 'page/style.css': /^text\/css/ };
   for (const link of links) {
-    const file = await ask(link);
+    const file = await ask(`/${link}`);
     assert.equal(file.status, 200, link);
     assert.match(file.headers['content-type'], types[link]);
   }

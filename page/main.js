@@ -314,7 +314,8 @@ async function load(path) {
   return response.json();
 }
 
-const loadBird = (file) => load(`/birds/${file}`);
+// No / in front of these either. page/index.html says why.
+const loadBird = (file) => load(`birds/${file}`);
 
 function showProblem(id, words, error) {
   console.error(error);
@@ -336,7 +337,7 @@ find('#next-round').addEventListener('click', nextRound);
 find('#play-again').addEventListener('click', playAgain);
 
 try {
-  const files = await load('/birds/');
+  const files = await load('birds/');
   birds = await Promise.all(files.map(loadBird));
   newMatch();
   drawScore();
@@ -348,7 +349,7 @@ try {
 }
 
 try {
-  const { result } = await load('/examples/fight.json');
+  const { result } = await load('examples/fight.json');
   const ids = [...new Set(result.start.map(({ bird }) => bird))];
   const files = await Promise.all(ids.map((id) => loadBird(`${id}.json`)));
   // Unless a real fight started while this was loading.
