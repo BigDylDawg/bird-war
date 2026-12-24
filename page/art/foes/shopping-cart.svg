@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <title>Shopping cart</title>
+  <defs>
+    <clipPath id="shopping-cart-1"><path d="M236 150L292 22Q306 8 320 20Q330 30 324 44L280 150Z"/></clipPath>
+    <clipPath id="shopping-cart-2"><path d="M176 150C160 120 176 100 192 98C190 78 214 66 228 78C246 76 256 94 248 108C262 122 250 146 240 152Z"/></clipPath>
+    <clipPath id="shopping-cart-3"><path d="M76 366A30 30 0 1 1 136 366A30 30 0 1 1 76 366Z"/></clipPath>
+    <clipPath id="shopping-cart-4"><path d="M276 366A30 30 0 1 1 336 366A30 30 0 1 1 276 366Z"/></clipPath>
+    <clipPath id="shopping-cart-5"><path d="M340 66L380 78Q392 84 388 96Q382 108 370 104L332 92Q322 86 326 76Q330 66 340 66Z"/></clipPath>
+    <clipPath id="shopping-cart-6"><path d="M30 144L328 116L296 274H84Z"/></clipPath>
+    <clipPath id="shopping-cart-7"><path d="M44 172L204 158L208 236L190 256H82Z"/></clipPath>
+    <clipPath id="shopping-cart-8"><path d="M24 128L330 100Q340 100 341 110Q342 122 332 124L28 152Q16 152 15 142Q14 130 24 128Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1d1626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Old shopping -->
+    <path fill="#e0a552" stroke="none" d="M236 150L292 22Q306 8 320 20Q330 30 324 44L280 150Z"/>
+    <g clip-path="url(#shopping-cart-1)" stroke="none">
+      <path fill="#a8703f" d="M262 150L322 20L340 30L300 160Z"/>
+    </g>
+    <path d="M236 150L292 22Q306 8 320 20Q330 30 324 44L280 150Z"/>
+    <path d="M286 58L304 68M274 88L292 98"/>
+    <path fill="#7fae4e" stroke="none" d="M176 150C160 120 176 100 192 98C190 78 214 66 228 78C246 76 256 94 248 108C262 122 250 146 240 152Z"/>
+    <g clip-path="url(#shopping-cart-2)" stroke="none">
+      <path fill="#567c30" d="M200 156C230 140 236 110 230 70L270 80V160Z"/>
+    </g>
+    <path d="M176 150C160 120 176 100 192 98C190 78 214 66 228 78C246 76 256 94 248 108C262 122 250 146 240 152Z"/>
+
+    <!-- Frame and wheels -->
+    <path fill="#8795a5" d="M276 258H296L332 326Q336 340 322 340H84V322H308Z"/>
+    <path fill="#b9c4cf" d="M91 326H121V366H91Z"/>
+    <path fill="#565270" stroke="none" d="M76 366A30 30 0 1 1 136 366A30 30 0 1 1 76 366Z"/>
+    <g clip-path="url(#shopping-cart-3)" stroke="none">
+      <path fill="#403b52" d="M96 400C120 376 120 356 112 330H146V400Z"/>
+    </g>
+    <path d="M76 366A30 30 0 1 1 136 366A30 30 0 1 1 76 366Z"/>
+    <path fill="#e0413f" d="M97 366A9 9 0 1 1 115 366A9 9 0 1 1 97 366Z"/>
+    <path fill="#b9c4cf" d="M291 326H321V366H291Z"/>
+    <path fill="#565270" stroke="none" d="M276 366A30 30 0 1 1 336 366A30 30 0 1 1 276 366Z"/>
+    <g clip-path="url(#shopping-cart-4)" stroke="none">
+      <path fill="#403b52" d="M296 400C320 376 320 356 312 330H346V400Z"/>
+    </g>
+    <path d="M276 366A30 30 0 1 1 336 366A30 30 0 1 1 276 366Z"/>
+    <path fill="#e0413f" d="M297 366A9 9 0 1 1 315 366A9 9 0 1 1 297 366Z"/>
+
+    <!-- Handle -->
+    <path fill="#b9c4cf" d="M306 118L356 84L366 98L318 136Z"/>
+    <path fill="#e0413f" stroke="none" d="M340 66L380 78Q392 84 388 96Q382 108 370 104L332 92Q322 86 326 76Q330 66 340 66Z"/>
+    <g clip-path="url(#shopping-cart-5)" stroke="none">
+      <path fill="#a82a33" d="M320 84L394 104V112H320Z"/>
+    </g>
+    <path d="M340 66L380 78Q392 84 388 96Q382 108 370 104L332 92Q322 86 326 76Q330 66 340 66Z"/>
+
+    <!-- Basket -->
+    <path fill="#b9c4cf" stroke="none" d="M30 144L328 116L296 274H84Z"/>
+    <g clip-path="url(#shopping-cart-6)" stroke="none">
+      <path fill="#8795a5" d="M60 280L290 250L320 110H350V290H60Z"/>
+    </g>
+    <path d="M30 144L328 116L296 274H84Z"/>
+    <path d="M236 128L236 270M276 124L268 270M208 182L314 172M210 228L304 222"/>
+
+    <!-- Biting mouth -->
+    <path fill="#2b1a26" stroke="none" d="M44 172L204 158L208 236L190 256H82Z"/>
+    <g clip-path="url(#shopping-cart-7)" stroke="none">
+      <path fill="#e0413f" d="M84 262C100 222 160 214 196 240V262Z"/>
+      <path fill="#f8f4ea" d="M42 166L62 206L78 164Z"/>
+      <path fill="#f8f4ea" d="M80 164L98 200L114 160Z"/>
+      <path fill="#f8f4ea" d="M118 160L136 198L152 156Z"/>
+      <path fill="#f8f4ea" d="M156 156L174 194L190 154Z"/>
+      <path fill="#f8f4ea" d="M86 262L100 226L116 262Z"/>
+      <path fill="#f8f4ea" d="M126 262L142 224L158 262Z"/>
+      <path fill="#f8f4ea" d="M166 262L182 222L200 262Z"/>
+    </g>
+    <path d="M44 172L204 158L208 236L190 256H82Z"/>
+    <path fill="#b9c4cf" stroke="none" d="M24 128L330 100Q340 100 341 110Q342 122 332 124L28 152Q16 152 15 142Q14 130 24 128Z"/>
+    <g clip-path="url(#shopping-cart-8)" stroke="none">
+      <path fill="#8795a5" d="M10 146L346 114V130L10 160Z"/>
+    </g>
+    <path d="M24 128L330 100Q340 100 341 110Q342 122 332 124L28 152Q16 152 15 142Q14 130 24 128Z"/>
+
+    <!-- Eyes on the rim -->
+    <path fill="#ffe36b" d="M57 106A25 25 0 1 1 107 106A25 25 0 1 1 57 106Z"/>
+    <path fill="#1d1626" stroke="none" d="M65 109A10 10 0 1 1 85 109A10 10 0 1 1 65 109Z"/>
+    <path fill="#fff" stroke="none" d="M75.3 105.5A3.2 3.2 0 1 1 81.7 105.5A3.2 3.2 0 1 1 75.3 105.5Z"/>
+    <path fill="#ffe36b" d="M121 100A25 25 0 1 1 171 100A25 25 0 1 1 121 100Z"/>
+    <path fill="#1d1626" stroke="none" d="M129 103A10 10 0 1 1 149 103A10 10 0 1 1 129 103Z"/>
+    <path fill="#fff" stroke="none" d="M139.3 99.5A3.2 3.2 0 1 1 145.7 99.5A3.2 3.2 0 1 1 139.3 99.5Z"/>
+    <path fill="#a82a33" d="M46 70L108 90L104 106L42 86Z"/>
+    <path fill="#a82a33" d="M120 84L176 60L182 76L126 100Z"/>
+  </g>
+</svg>

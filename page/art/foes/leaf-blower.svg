@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <title>Leaf blower</title>
+  <defs>
+    <clipPath id="leaf-blower-1"><path d="M330 150C318 128 334 110 350 114C346 88 376 78 388 96C398 116 388 130 376 132C376 152 350 164 330 150Z"/></clipPath>
+    <clipPath id="leaf-blower-2"><path d="M220 396H148Q136 392 142 378C152 360 170 352 192 350H220Z"/></clipPath>
+    <clipPath id="leaf-blower-3"><path d="M310 396H238Q226 392 232 378C242 360 260 352 282 350H310Z"/></clipPath>
+    <clipPath id="leaf-blower-4"><path d="M176 152C176 84 206 60 258 60C312 60 338 92 336 156L304 156C304 116 290 94 256 94C222 94 210 114 210 152Z"/></clipPath>
+    <clipPath id="leaf-blower-5"><path d="M158 172C166 142 196 132 246 132C318 132 362 170 362 232C362 292 320 326 250 326C196 326 160 308 154 272Z"/></clipPath>
+    <clipPath id="leaf-blower-6"><path d="M190 208L88 218L42 184Q28 178 26 194L14 322Q14 340 30 334L84 304L190 300Q204 254 190 208Z"/></clipPath>
+    <clipPath id="leaf-blower-7"><path d="M44 186C68 194 72 316 34 332C12 330 14 184 44 186Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1d1626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Smoke -->
+    <path fill="#aaa5bb" stroke="none" d="M330 150C318 128 334 110 350 114C346 88 376 78 388 96C398 116 388 130 376 132C376 152 350 164 330 150Z"/>
+    <g clip-path="url(#leaf-blower-1)" stroke="none">
+      <path fill="#7d7896" d="M320 150C350 150 370 130 380 90H400V170H320Z"/>
+    </g>
+    <path d="M330 150C318 128 334 110 350 114C346 88 376 78 388 96C398 116 388 130 376 132C376 152 350 164 330 150Z"/>
+
+    <!-- Stomping legs -->
+    <path fill="#8795a5" d="M178 300H204V366H178Z"/>
+    <path fill="#565270" stroke="none" d="M220 396H148Q136 392 142 378C152 360 170 352 192 350H220Z"/>
+    <g clip-path="url(#leaf-blower-2)" stroke="none">
+      <path fill="#403b52" d="M130 384C170 388 196 376 200 340H230V400H130Z"/>
+    </g>
+    <path d="M220 396H148Q136 392 142 378C152 360 170 352 192 350H220Z"/>
+    <path fill="#8795a5" d="M268 300H294V366H268Z"/>
+    <path fill="#565270" stroke="none" d="M310 396H238Q226 392 232 378C242 360 260 352 282 350H310Z"/>
+    <g clip-path="url(#leaf-blower-3)" stroke="none">
+      <path fill="#403b52" d="M220 384C260 388 286 376 290 340H320V400H220Z"/>
+    </g>
+    <path d="M310 396H238Q226 392 232 378C242 360 260 352 282 350H310Z"/>
+
+    <!-- Handle -->
+    <path fill="#565270" stroke="none" d="M176 152C176 84 206 60 258 60C312 60 338 92 336 156L304 156C304 116 290 94 256 94C222 94 210 114 210 152Z"/>
+    <g clip-path="url(#leaf-blower-4)" stroke="none">
+      <path fill="#403b52" d="M196 160C200 90 230 80 260 82C296 86 310 120 310 160L350 170V40H330C340 100 320 90 260 76Z"/>
+    </g>
+    <path d="M176 152C176 84 206 60 258 60C312 60 338 92 336 156L304 156C304 116 290 94 256 94C222 94 210 114 210 152Z"/>
+
+    <!-- Motor -->
+    <path fill="#4fae8a" stroke="none" d="M158 172C166 142 196 132 246 132C318 132 362 170 362 232C362 292 320 326 250 326C196 326 160 308 154 272Z"/>
+    <g clip-path="url(#leaf-blower-5)" stroke="none">
+      <path fill="#2f7d61" d="M150 290C240 316 320 280 326 140L380 130V340H150Z"/>
+    </g>
+    <path d="M158 172C166 142 196 132 246 132C318 132 362 170 362 232C362 292 320 326 250 326C196 326 160 308 154 272Z"/>
+    <path fill="#565270" d="M272 246A34 34 0 1 1 340 246A34 34 0 1 1 272 246Z"/>
+    <path d="M290 230L322 262M322 230L290 262"/>
+
+    <!-- Nozzle, all teeth -->
+    <path fill="#565270" stroke="none" d="M190 208L88 218L42 184Q28 178 26 194L14 322Q14 340 30 334L84 304L190 300Q204 254 190 208Z"/>
+    <g clip-path="url(#leaf-blower-6)" stroke="none">
+      <path fill="#403b52" d="M10 340L30 300L90 280L210 276V350H10Z"/>
+    </g>
+    <path d="M190 208L88 218L42 184Q28 178 26 194L14 322Q14 340 30 334L84 304L190 300Q204 254 190 208Z"/>
+    <path d="M122 218Q134 260 120 300"/>
+    <path fill="#2b1a26" stroke="none" d="M44 186C68 194 72 316 34 332C12 330 14 184 44 186Z"/>
+    <g clip-path="url(#leaf-blower-7)" stroke="none">
+      <path fill="#f8f4ea" d="M14 214L44 226L20 240Z"/>
+      <path fill="#f8f4ea" d="M10 250L40 262L10 278Z"/>
+      <path fill="#f8f4ea" d="M10 286L40 296L14 312Z"/>
+      <path fill="#f8f4ea" d="M72 206L44 222L72 236Z"/>
+      <path fill="#f8f4ea" d="M74 242L46 256L74 270Z"/>
+      <path fill="#f8f4ea" d="M72 278L44 290L66 306Z"/>
+    </g>
+    <path d="M44 186C68 194 72 316 34 332C12 330 14 184 44 186Z"/>
+
+    <!-- Eyes -->
+    <path fill="#ffe36b" d="M158 176A24 24 0 1 1 206 176A24 24 0 1 1 158 176Z"/>
+    <path fill="#1d1626" stroke="none" d="M166 179A9 9 0 1 1 184 179A9 9 0 1 1 166 179Z"/>
+    <path fill="#fff" stroke="none" d="M175.27 175.85A2.88 2.88 0 1 1 181.03 175.85A2.88 2.88 0 1 1 175.27 175.85Z"/>
+    <path fill="#ffe36b" d="M216 176A26 26 0 1 1 268 176A26 26 0 1 1 216 176Z"/>
+    <path fill="#1d1626" stroke="none" d="M225 179A10 10 0 1 1 245 179A10 10 0 1 1 225 179Z"/>
+    <path fill="#fff" stroke="none" d="M235.3 175.5A3.2 3.2 0 1 1 241.7 175.5A3.2 3.2 0 1 1 235.3 175.5Z"/>
+    <path fill="#403b52" d="M146 138L206 160L200 176L140 154Z"/>
+    <path fill="#403b52" d="M216 158L276 130L284 146L222 174Z"/>
+
+    <!-- Leaves it caught -->
+    <path fill="#d9622f" d="M18 128C36 104 62 104 78 120C64 144 38 148 18 128Z"/>
+    <path d="M34 126L60 122"/>
+    <path fill="#ffc93c" d="M88 78C86 50 106 36 126 38C130 62 114 82 88 78Z"/>
+    <path d="M98 68L114 50"/>
+  </g>
+</svg>
