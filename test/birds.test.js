@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { checkBird, loadBirds } from '../game/birds.js';
 
 const FILE = 'birds/frank.json';
+const HERE = dirname(fileURLToPath(import.meta.url));
 
 // A fresh copy of Frank, who sits right at his strength limit.
 const frank = () => ({
@@ -168,7 +169,7 @@ test('a missing field is an error', () => {
 });
 
 test('loadBirds names a file that is not valid JSON, and lists every problem', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'bird-war-'));
+  const dir = mkdtempSync(join(HERE, '.tmp-'));
   try {
     writeFileSync(join(dir, 'frank.json'), JSON.stringify(frank()));
     writeFileSync(join(dir, 'broken.json'), '{ "id": "broken", ');
