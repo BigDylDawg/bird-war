@@ -26,8 +26,20 @@ export function birdOn(table, perch) {
   return index === null ? null : table.shop.owned[index];
 }
 
-export function startTable(birds, rand) {
-  return { shop: startShop(birds, rand), perches: PERCHES.map(() => null), held: null, message: HINT };
+// A match has already drawn its first shop, so it passes that in.
+export function startTable(birds, rand, shop = startShop(birds, rand)) {
+  return { shop, perches: PERCHES.map(() => null), held: null, message: HINT };
+}
+
+// The same birds on the same perches, with the next round's crumbs and shop.
+export function nextTable(table, shop) {
+  const more = shop.crumbs - table.shop.crumbs;
+  return { ...table, shop, held: null, message: `You got ${more} more crumbs and five new birds to pick from. ${HINT}` };
+}
+
+// Your placed birds, ready for fight().
+export function flockOf(table) {
+  return PERCHES.map((place, perch) => ({ bird: birdOn(table, perch), ...place })).filter(({ bird }) => bird !== null);
 }
 
 // Pick up a shop bird, or put it back. If the shop wouldn't sell it, say why now.

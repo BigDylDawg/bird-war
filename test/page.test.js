@@ -150,3 +150,71 @@ test('arrow keys move the focus, and holding Enter does not press again', () => 
   assert.equal(press('Enter'), false);
   assert.equal(press('Enter', { repeat: true }), true);
 });
+
+test('two whole matches in a row, without reloading', () => {
+  const hidden = (id) => byId.get(id).hidden;
+  const click = (id) => byId.get(id).click();
+  const yours = () => ['front', 'back'].flatMap((row) => [0, 1, 2].map((spot) => perch(row, spot).textContent));
+  const fightAndSkip = () => {
+    const before = text('#score');
+    click('#fight');
+    assert.equal(text('#play'), 'Pause', 'the fight starts by itself');
+    assert.deepEqual(['#battlefield', '#shop', '#watch'].map(hidden), [true, true, false]);
+    assert.equal(text('#score'), before, 'the score waits for the end of the fight');
+    assert.deepEqual([hidden('#next-round'), hidden('#play-again')], [true, true]);
+    click('#fight'); // a second click does nothing
+    press('s'); // and the shop's keys are off
+    click('#skip');
+  };
+
+  // Match 1: a few Walts against the computer's six, so the computer wins 3 to 0.
+  const placed = yours();
+  for (const round of [1, 2, 3]) {
+    assert.match(text('#score'), new RegExp(`^Round ${round} of 7. You 0, the computer ${round - 1}\\.`));
+    fightAndSkip();
+    assert.equal(text('#winner'), 'The computer wins!');
+    assert.match(text('#score'), new RegExp(`the computer ${round}\\.`));
+    if (round === 3) break;
+    const crumbs = Number(text('#crumbs').match(/\d+/)[0]);
+    click('#next-round');
+    assert.deepEqual(['#battlefield', '#shop', '#watch'].map(hidden), [false, false, true]);
+    assert.equal(text('#crumbs'), `You have ${crumbs + 7} crumbs`);
+    assert.equal(shopButtons().length, 5);
+    assert.deepEqual(yours(), placed, 'your birds stay on their perches');
+    assert.equal(document.activeElement, shopButtons()[0]);
+  }
+  assert.equal(text('#match-winner'), 'The computer wins the match!');
+  assert.deepEqual([hidden('#next-round'), hidden('#play-again')], [true, false]);
+
+  // Match 2: your first shop is all Big Carl, and everyone else still gets Walts.
+  const files = readdirSync(new URL('birds/', root)).sort();
+  let draws = 0;
+  Math.random = () => (draws++ < 5 ? (files.indexOf('big-carl.json') + 0.5) / files.length : 0.999);
+  click('#play-again');
+  assert.match(text('#score'), /^Round 1 of 7. You 0, the computer 0\./);
+  assert.match(text('#crumbs'), /10 crumbs/);
+  assert.equal(text('#match-winner'), '');
+  assert.deepEqual(yours(), Array(6).fill('Empty'));
+
+  for (const spot of [0, 1]) {
+    enter(shopButtons()[0]);
+    enter(perch('front', spot));
+  }
+  assert.match(perch('front', 1).textContent, /Big Carl/);
+  let rounds = 0;
+  for (;;) {
+    rounds += 1;
+    // Fill up with Walts as the crumbs come in.
+    for (const [row, spot] of [['front', 2], ['back', 0], ['back', 1], ['back', 2]]) {
+      if (rounds === 1 || perch(row, spot).textContent !== 'Empty') continue;
+      enter(shopButtons()[0]);
+      enter(perch(row, spot));
+    }
+    fightAndSkip();
+    if (hidden('#next-round')) break;
+    click('#next-round');
+  }
+  assert.equal(text('#match-winner'), 'You win the match!');
+  assert.match(text('#score'), /You 3, the computer/);
+  assert.equal(hidden('#play-again'), false);
+});
