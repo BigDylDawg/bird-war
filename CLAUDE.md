@@ -5,7 +5,7 @@ Read `RULES.md` before you do anything. It is the agreement between the people b
 ## How to work
 
 - Do one card at a time, the one your person gives you. Don't start others.
-- Show your person a short plan before you change files, and wait for their OK. Tell them the plan will be public on GitHub.
+- Show your person a short plan before you change files, and wait for their OK. If the card came with a file to write the plan in, that's how they see it, and their answer comes back as a message. Tell them the plan will be public on GitHub.
 - Start from the latest `test`. In a fork, that's `git fetch upstream` and `git switch -c card-3-fight upstream/test`. In BigDylDawg's own copy, use `origin` instead of `upstream`. Start the branch's name with `card-` and the card's number, because that's how the office bot knows which card it's for.
 - **Open a draft as soon as they say yes,** before you build, so the others can follow along:
   1. Start your branch with `git commit --allow-empty -m "Start card 3: The fight"`, using your card's number and name.
@@ -15,7 +15,7 @@ Read `RULES.md` before you do anything. It is the agreement between the people b
 - Push again whenever a piece works. Never push passwords, keys, or anything about your person or their computer.
 - Run `npm test` before you say you're finished, and show what it printed.
 - GitHub runs `npm test` too, each time you push. Look with `gh pr checks`. If it fails there, fix it before you run `gh pr ready`, because the office bot won't offer failed work for merging. Don't change `.github/` or the `test` script in `package.json` unless your card is about them.
-- Ask your person to try it. When they're happy, update the pull request's text with what you built, how to try it, and what you didn't test. Then run `gh pr ready`. Within a few minutes the office bot moves the card to Checking and tells the others. The first time, it asks your person if the work is theirs. They can also tap **Ready to check** themselves.
+- Ask your person to try it, unless they've told you to finish by yourself. When they're happy, or your tests pass and you're finishing by yourself, update the pull request's text with what you built, how to try it, and what you didn't test. Then run `gh pr ready`. Within a few minutes the office bot moves the card to Checking and tells the others. The first time, it asks your person if the work is theirs.
 - If someone checks it and says not yet, run `gh pr ready --undo` before you fix it, and `gh pr ready` when your person is happy again.
 - Never push to `main` or `test` directly, and never merge. Dylan does that.
 
