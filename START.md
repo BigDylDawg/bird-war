@@ -15,9 +15,9 @@ That's the setup. Keep the app on ask-first, so you see what he's about to do.
 
 **To find the jobs:** send `/floor` to the office bot in Telegram, open the link, and choose **Board**.
 
-**To do a job:** press **Take it** on a card there. The office bot sends you a message to pass to Michael. Try what he builds, then press **Ready to check**.
+**To do a job:** press **Take it** on a card there. The job goes straight to your agent if you've turned that on. Otherwise the office bot sends you a message to pass on. Say yes to the plan if you like it, and your agent opens a draft on GitHub so the others can follow along. Try what gets built, then press **Ready to check**.
 
-**To check someone's job:** tell Michael "Help me check the pull request for" and the card's name. If it does what the card says, press **Looks good**. If not, press **Not yet** and say why.
+**To check someone's job:** the office bot tells you when one is ready, with a message to pass to Michael. If it does what the card says, press **Looks good**. If not, press **Not yet** and say why.
 
 Dylan adds finished work to the game, so nobody else has to merge anything.
 
