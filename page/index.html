@@ -14,12 +14,25 @@
     <section id="battlefield" aria-label="Battlefield"></section>
     <section aria-labelledby="birds-title">
       <h2 id="birds-title">Shop</h2>
-      <p id="problem" role="alert" hidden></p>
+      <p id="problem" class="problem" role="alert" hidden></p>
       <p id="crumbs"></p>
       <div id="tools"></div>
       <p id="message" role="status"></p>
       <p id="keys">Keyboard: Tab or the arrow keys move, Enter or Space picks up and puts down, S sells, Escape cancels.</p>
       <div id="birds"></div>
+    </section>
+    <section aria-labelledby="watch-title">
+      <h2 id="watch-title">Watch a fight</h2>
+      <p id="winner" role="status"></p>
+      <div id="fight-field"></div>
+      <p id="happened" aria-live="polite"></p>
+      <p id="fight-problem" class="problem" role="alert" hidden></p>
+      <div id="controls" hidden>
+        <button type="button" id="play">Play</button>
+        <button type="button" id="normal">Normal speed</button>
+        <button type="button" id="double">Double speed</button>
+        <button type="button" id="skip">Skip to the end</button>
+      </div>
     </section>
   </main>
 </body>

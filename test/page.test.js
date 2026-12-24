@@ -13,8 +13,24 @@ class Element {
   attributes = {};
   clicks = [];
   className = '';
-  append(...children) { this.children.push(...children); }
-  replaceChildren(...children) { this.children = children; }
+  style = {};
+  classList = {
+    add: (name) => this.classList.toggle(name, true),
+    contains: (name) => this.className.split(' ').includes(name),
+    toggle: (name, on) => {
+      const others = this.className.split(' ').filter((word) => word && word !== name);
+      this.className = [...others, ...(on ? [name] : [])].join(' ');
+    },
+  };
+  append(...children) {
+    this.children.push(...children);
+    for (const child of children) if (child instanceof Element) child.parent = this;
+  }
+  replaceChildren(...children) { this.children = []; this.append(...children); }
+  replaceWith(other) {
+    other.parent = this.parent;
+    this.parent.children[this.parent.children.indexOf(this)] = other;
+  }
   setAttribute(name, value) { this.attributes[name] = value; }
   addEventListener(type, listener) { if (type === 'click') this.clicks.push(listener); }
   focus() { document.activeElement = this; }
@@ -92,6 +108,32 @@ test('Escape cancels, and S sells the focused bird or the one held', () => {
   enter(perch('back', 2));
   tool('Sell').click();
   assert.equal(perch('back', 2).textContent, 'Empty');
+});
+
+test('the sample fight plays on its own field, and leaves your perches and the shop alone', () => {
+  const { result } = JSON.parse(readFileSync(new URL('examples/fight.json', root), 'utf8'));
+  const fightPerches = byId.get('#fight-field').all().filter(({ dataset }) => dataset.side);
+  const field = () => fightPerches.map((item) => item.textContent).join('|');
+  const page = () => ['#battlefield', '#birds', '#crumbs', '#message'].map(text).join('|');
+  const [yours, start] = [page(), field()];
+
+  assert.equal(byId.get('#fight-problem').hidden, undefined, 'the fight should load');
+  assert.equal(byId.get('#controls').hidden, false);
+  assert.equal(fightPerches.filter((item) => item.classList.contains('taken')).length, result.start.length);
+
+  byId.get('#play').click();
+  assert.equal(text('#play'), 'Pause');
+  byId.get('#skip').click();
+  assert.notEqual(field(), start);
+  assert.notEqual(text('#winner'), '');
+  assert.equal(page(), yours);
+
+  // And the other way round: placing a bird doesn't touch the fight.
+  const end = field();
+  enter(perch('front', 1));
+  enter(perch('front', 0));
+  assert.match(perch('front', 0).textContent, /Walt/);
+  assert.equal(field(), end);
 });
 
 test('arrow keys move the focus, and holding Enter does not press again', () => {
