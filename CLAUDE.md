@@ -14,6 +14,7 @@ Read `RULES.md` before you do anything. It is the agreement between the people b
   4. Give your person the link.
 - Push again whenever a piece works. Never push passwords, keys, or anything about your person or their computer.
 - Run `npm test` before you say you're finished, and show what it printed.
+- GitHub runs `npm test` too, each time you push. Look with `gh pr checks`. If it fails there, fix it before you run `gh pr ready`, because the office bot won't offer failed work for merging. Don't change `.github/` or the `test` script in `package.json` unless your card is about them.
 - Ask your person to try it. When they're happy, update the pull request's text with what you built, how to try it, and what you didn't test. Then run `gh pr ready`. Within a few minutes the office bot moves the card to Checking and tells the others. The first time, it asks your person if the work is theirs. They can also tap **Ready to check** themselves.
 - If someone checks it and says not yet, run `gh pr ready --undo` before you fix it, and `gh pr ready` when your person is happy again.
 - Never push to `main` or `test` directly, and never merge. Dylan does that.
