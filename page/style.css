@@ -157,10 +157,23 @@ button:focus-visible, .bird:has(:focus-visible) { outline: 3px solid #0b62c4; ou
 .bird h3 { font-size: 1.25rem; }
 .flock { color: #54666f; }
 .line { margin: 0.5rem 0; font-style: italic; }
-.bird dl > div { display: grid; grid-template-columns: 4.25rem 1fr; }
+.bird dl > div { display: grid; grid-template-columns: 4.5rem 1fr; font-size: 0.875rem; }
 .bird dt { font-weight: 600; }
 .bought { align-items: center; justify-content: center; border-style: dashed; background: none; color: #54666f; }
 .buy { margin-top: auto; }
 .buy::after { content: ""; position: absolute; inset: 0; } /* a click anywhere on the card */
 
 .problem { margin-top: 0.75rem; color: #a01c1c; }
+
+/* Phones: both sides still fit next to each other, and a bird's health stays inside its perch. */
+@media (max-width: 40rem) {
+  body { padding: 0.75rem; }
+  #battlefield, #fight-field { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.375rem; }
+  #fight-field .perch { height: 7.5rem; }
+  .fighter { padding: 0 0.25rem; }
+  .who { font-size: 0.8125rem; }
+  .fighter-look { display: block; margin: 0; }
+  .health { font-size: 0.75rem; }
+  .note { right: 0.25rem; font-size: 1rem; }
+}

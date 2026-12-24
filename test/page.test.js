@@ -51,9 +51,9 @@ globalThis.document = {
 globalThis.fetch = async (path) => ({
   ok: true,
   json: async () =>
-    path === '/birds/'
+    path === 'birds/'
       ? readdirSync(new URL('birds/', root)).sort()
-      : JSON.parse(readFileSync(new URL(path.slice(1), root), 'utf8')),
+      : JSON.parse(readFileSync(new URL(path, root), 'utf8')),
 });
 Math.random = () => 0.999; // always the last bird, Walt, who costs 1 crumb
 
