@@ -208,9 +208,12 @@ function play(pick) {
   show(partsOf(tried.turn, before));
 }
 
-function makeChoice({ name, cost, does, pick }) {
+// One you can't pay for is greyed out, but still takes a click, because play() then says why.
+// Not `disabled`, or the keyboard couldn't reach it and a screen reader wouldn't read it.
+function makeChoice({ name, cost, does, pick, short }) {
   const button = document.createElement('button');
   button.type = 'button';
+  if (short) button.setAttribute('aria-disabled', 'true');
   [name, cost, does].forEach((words, i) => {
     button.append(make(i === 0 ? 'strong' : 'span', '', words), ' ');
   });
@@ -220,14 +223,16 @@ function makeChoice({ name, cost, does, pick }) {
 
 const spellChoices = () => battle.spells.map(({ id, mana, damage }) => ({
   name: nameOf(id),
-  cost: `Costs ${mana} mana`,
+  cost: `Costs ${mana} mana${mana > battle.mana ? '. Not enough mana' : ''}`,
+  short: mana > battle.mana,
   does: `${damage} ${battle.element} damage, double if weak to it`,
   pick: { type: 'spell', spell: id },
 }));
 
 const itemChoices = () => ITEMS.map(({ id, name, does }) => ({
   name,
-  cost: `Uses 1 of your ${battle.items[id]}`,
+  cost: battle.items[id] === 0 ? 'None left' : `Uses 1 of your ${battle.items[id]}`,
+  short: battle.items[id] === 0,
   does,
   pick: { type: 'item', item: id },
 }));
@@ -254,7 +259,8 @@ function openList(button, label, list) {
   button.setAttribute('aria-expanded', 'true');
   choices.setAttribute('aria-label', label);
   choices.replaceChildren(...list.map(makeChoice));
-  choices.children[0].focus();
+  const firstToUse = list.findIndex(({ short }) => !short);
+  choices.children[Math.max(firstToUse, 0)].focus(); // the first one if you can't use any
 }
 
 function toggleList(button, label, listOf) {
