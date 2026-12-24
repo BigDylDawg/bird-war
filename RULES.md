@@ -136,3 +136,162 @@ The game works without an answer. If you want one of them different, make a card
 2. Should you see the computer's birds before you place yours? Now you don't.
 3. Who is the computer? "The Trees" fits the story so far.
 4. Is 6 birds the right number?
+
+## Turn-based fights
+
+One bird against one foe, taking turns. This is a second kind of fight, next to the flock game. Nothing above this line changes, and the two share only the bird files: a turn-based fight costs no crumbs and doesn't touch a match, its score or its shop.
+
+These are the rules to build from. So far only the foes in `game/foes.js` and the sample fight in `examples/battle.json` exist.
+
+### What your bird brings
+
+You see the foe first, with all its fields. Then you pick any bird from `birds/`. You don't have to own it.
+
+Every bird starts every fight the same, so a cheap bird is as good as a dear one:
+
+| Thing | Amount |
+| --- | --- |
+| Health | 100, which is also the most it can have |
+| Mana | 30, which is also the most it can have |
+| Attack damage | 10 |
+| Attack miss chance | 10 |
+| Seeds | 2 |
+| Berries | 1 |
+
+Mana is what spells cost. It doesn't come back by itself.
+
+The `cost`, `health`, `damage`, `every`, `reach` and `skill` in a bird's file aren't used here. Its `flock` is, because that decides its element:
+
+| Flock | Element |
+| --- | --- |
+| `chickens` | `fire` |
+| `geese` | `water` |
+| `seagulls` | `water` |
+| `crows` | `wind` |
+| `owls` | `wind` |
+| `pigeons` | `earth` |
+| Any other flock | `wind` |
+
+### Elements and spells
+
+A bird knows the two spells of its element, one light and one heavy:
+
+| Element | Weak to | Light spell | Heavy spell |
+| --- | --- | --- | --- |
+| `fire` | `water` | `ember` | `blaze` |
+| `water` | `earth` | `splash` | `wave` |
+| `wind` | `fire` | `gust` | `gale` |
+| `earth` | `wind` | `pebble` | `quake` |
+
+| Spell | Mana | Damage |
+| --- | --- | --- |
+| Light | 5 | 15 |
+| Heavy | 15 | 30 |
+
+A spell does **double damage** to a foe that is weak to its element. That's all elements do. Attacks have no element, and a foe's hits are never doubled, whatever bird you brought.
+
+### Foes
+
+Foes are a list in `game/foes.js`.
+
+| Field | What it is |
+| --- | --- |
+| `id` | Lowercase letters, numbers and dashes. No two foes share one |
+| `name` | Shown on the foe. Up to 20 characters |
+| `look` | One emoji |
+| `health` | What it starts with. A whole number, 1 or more |
+| `damage` | What each of its hits takes off. A whole number, 1 or more |
+| `element` | `fire`, `water`, `wind` or `earth` |
+| `weakness` | What its element is weak to, from the table above |
+| `missChance` | How often it misses, out of 100. A whole number from 0 to 90 |
+
+A foe has no mana, spells or items. It only hits.
+
+### A turn
+
+Turns count up from 1. You always go first. In each turn, in this order:
+
+1. **You pick one thing.**
+   - **Attack** costs nothing. It can miss.
+   - **Spell** takes its mana, then does its damage. It never misses.
+   - **Item** uses up one item. Seeds give back 30 health. A berry gives back 15 mana. Neither goes past the most your bird can have.
+   - **Run** ends the fight at once. It always works.
+2. **Is the foe out?** If it has no health left, you've won, and it doesn't hit back.
+3. **The foe hits back,** unless it misses. It does this after an item too.
+4. **Is your bird out?** If it has no health left, you've lost.
+
+Health never goes below 0. There's no limit on turns.
+
+Some picks aren't allowed: a spell your bird doesn't know or can't pay for, an item you've run out of, seeds at full health, a berry at full mana, and anything after the fight is over. You're told why and pick again. It doesn't use up the turn, and the foe doesn't hit.
+
+Running is neither a win nor a loss. Nothing carries over to the next fight: health, mana and items all start fresh.
+
+### Luck
+
+The only luck is missing. Damage is always the exact number. Luck is passed in as `rand`, a function that gives a number from 0 up to, but not including, 1, like `Math.random`. A hit misses when `rand() * 100` is less than the miss chance.
+
+Call `rand` once when you attack, and once when the foe hits back, in that order. Don't call it for anything else. Then the same picks with the same luck always give the same fight.
+
+### What a turn hands back
+
+The fight and the screen are built by different people, so this shape can't change without both agreeing. `examples/battle.json` is a whole fight in it. The screen never works out any of the fight itself.
+
+The fight goes in `game/battle.js`, with two functions:
+
+- `startBattle(bird, foe)` takes a bird file and a foe, and returns the **battle**.
+- `takeTurn(battle, pick, rand)` returns `{ "ok": true, "battle": …, "turn": … }`, with the new battle and what just happened. If the pick isn't allowed it returns `{ "ok": false, "reason": "…" }`, with words to show the player. It never changes the battle it was given.
+
+The battle is how things stand:
+
+| Field | What it is |
+| --- | --- |
+| `bird`, `foe` | The `id` of each |
+| `element` | Your bird's element |
+| `spells` | The two spells it knows, light first. Each has its `id`, `mana` and `damage`, before any doubling |
+| `turn` | How many turns have been taken. 0 at the start |
+| `health`, `mana` | What your bird has left |
+| `foeHealth` | What the foe has left |
+| `items` | How many of each you have left: `seeds` and `berry` |
+| `over` | `true` once the fight has ended |
+| `result` | `won`, `lost` or `ran`, or `null` while it's still going |
+
+A pick is one of these:
+
+```json
+{ "type": "attack" }
+{ "type": "spell", "spell": "splash" }
+{ "type": "item", "item": "seeds" }
+{ "type": "run" }
+```
+
+The turn is what just happened. It has `turn`, `health`, `mana`, `foeHealth`, `items`, `over` and `result`, which are the same as in the new battle, and these:
+
+| Field | What it is |
+| --- | --- |
+| `pick` | What you picked |
+| `hit` | `true` if your attack or spell landed, `false` if it missed, `null` for an item or running |
+| `damage` | What you did to the foe, doubling included. 0 if nothing landed |
+| `weak` | `true` if the damage was doubled |
+| `healed` | Health your bird got back from seeds |
+| `manaBack` | Mana it got back from a berry |
+| `foeHit` | `true` if the foe hit back, `false` if it missed, `null` if the fight ended first |
+| `foeDamage` | What it did to your bird. 0 if nothing landed |
+
+`damage` and `foeDamage` are the full hit, even if there was less health left. `healed` and `manaBack` are what was really added.
+
+Running on turn 3 looks like this:
+
+```json
+{
+  "turn": 3,
+  "pick": { "type": "run" },
+  "hit": null, "damage": 0, "weak": false,
+  "healed": 0, "manaBack": 0,
+  "foeHit": null, "foeDamage": 0,
+  "health": 68, "mana": 15, "foeHealth": 100,
+  "items": { "seeds": 2, "berry": 1 },
+  "over": true, "result": "ran"
+}
+```
+
+`examples/battle.json` has the `bird` and `foe` that fought, the `rolls` that `rand` gave in order, the battle at the `start`, and the list of `turns`.
