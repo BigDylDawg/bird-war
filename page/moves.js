@@ -13,9 +13,21 @@ export const SHOW_FOR = 1200; // how long each part of a turn is shown, in milli
 const LIST_STAYS = 500; // how long a list stays open or closed, whatever you click on its button
 export const LANDS_AFTER = { hit: 200, spell: 300 }; // when an effect reaches the other side
 
+// `noUse` says why an item would do nothing at all right now, or gives null if it would do something.
+// An item that does more than heal can leave it out, and then it's never greyed out for being full.
 const ITEMS = [
-  { id: 'seeds', name: 'Seeds', does: `Gives back ${SEEDS_HEAL} health` },
-  { id: 'berry', name: 'Berry', does: `Gives back ${BERRY_MANA} mana` },
+  {
+    id: 'seeds',
+    name: 'Seeds',
+    does: `Gives back ${SEEDS_HEAL} health`,
+    noUse: ({ health }) => (health === MOST_HEALTH ? 'Health is full' : null),
+  },
+  {
+    id: 'berry',
+    name: 'Berry',
+    does: `Gives back ${BERRY_MANA} mana`,
+    noUse: ({ mana }) => (mana === MOST_MANA ? 'Mana is full' : null),
+  },
 ];
 
 const find = (id) => document.querySelector(`#${id}`);
@@ -217,7 +229,8 @@ function play(pick) {
   show(partsOf(tried.turn, before));
 }
 
-// One you can't pay for is greyed out, but still takes a click, because play() then says why.
+// One you can't pay for, or that would do nothing, is greyed out, but still takes a click,
+// because play() then says why.
 // Not `disabled`, or the keyboard couldn't reach it and a screen reader wouldn't read it.
 function makeChoice({ name, cost, does, pick, short }) {
   const button = document.createElement('button');
@@ -238,13 +251,17 @@ const spellChoices = () => battle.spells.map(({ id, mana, damage }) => ({
   pick: { type: 'spell', spell: id },
 }));
 
-const itemChoices = () => ITEMS.map(({ id, name, does }) => ({
-  name,
-  cost: battle.items[id] === 0 ? 'None left' : `Uses 1 of your ${battle.items[id]}`,
-  short: battle.items[id] === 0,
-  does,
-  pick: { type: 'item', item: id },
-}));
+const itemChoices = () => ITEMS.map(({ id, name, does, noUse }) => {
+  const left = battle.items[id];
+  const why = noUse?.(battle) ?? null;
+  return {
+    name,
+    cost: left === 0 ? 'None left' : `Uses 1 of your ${left}${why ? `. ${why}` : ''}`,
+    short: left === 0 || why !== null,
+    does,
+    pick: { type: 'item', item: id },
+  };
+});
 
 function settle(button) {
   clearTimeout(settling.get(button));

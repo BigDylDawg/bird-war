@@ -271,24 +271,68 @@ test('an item heals before the foe hits, and is used up', async () => {
   assert.match(list()[0].textContent, /1 of your 1/);
 });
 
-test("a pick that isn't allowed says why and doesn't use the turn", async () => {
+const greyed = () => list().map((button) => button.attributes['aria-disabled'] === 'true');
+
+test('seeds at full health and a berry at full mana are greyed out, and only say why when picked', async () => {
   await newFight();
   part('move-item').click();
-  list()[0].click();
-  assert.equal(line(), 'Your bird is already at full health.');
-  assert.deepEqual(locked(), [false, false, false, false]);
-  assert.equal(list().length, 2, 'the list stays open to pick again');
-  assert.equal(bars(), '100 30 50');
+  assert.match(list()[0].textContent, /^Seeds Uses 1 of your 2\. Health is full Gives back 30 health/);
+  assert.match(list()[1].textContent, /^Berry Uses 1 of your 1\. Mana is full Gives back 15 mana/);
+  assert.deepEqual(greyed(), [true, true]);
+  assert.equal(document.activeElement, list()[0], 'it still opens, on the first one');
+
+  const why = ['Your bird is already at full health.', 'Your bird is already at full mana.'];
+  for (const [i, words] of why.entries()) {
+    assert.equal(document.activeElement, list()[i], 'the keyboard reaches it');
+    document.activeElement.click(0); // Enter
+    assert.equal(line(), words);
+    assert.deepEqual(locked(), [false, false, false, false], 'it costs no turn');
+    assert.equal(bars(), '100 30 50');
+    assert.equal(list().length, 2, 'the list stays open to pick again');
+    press('ArrowRight');
+  }
+  press('Escape');
+  pass(500);
+  part('move-item').click();
+  assert.match(list()[0].textContent, /1 of your 2\./, 'it costs no item');
+  assert.match(list()[1].textContent, /1 of your 1\./);
 });
 
-const greyed = () => list().map((button) => button.attributes['aria-disabled'] === 'true');
+test('seeds and a berry work again as soon as health or mana drops', async () => {
+  await newFight();
+  luck = 0; // everything misses, so only the mana drops
+  part('move-spell').click();
+  list()[0].click();
+  wait();
+  wait();
+  assert.equal(bars(), '100 25 35');
+  part('move-item').click();
+  assert.deepEqual(greyed(), [true, false]);
+  assert.match(list()[1].textContent, /^Berry Uses 1 of your 1 Gives/);
+  assert.equal(document.activeElement, list()[1], 'it opens on the first one you can use');
+  press('Escape');
+
+  rolls = [0, 0.99]; // now it hits you
+  attack();
+  assert.equal(bars(), '94 25 35');
+  part('move-item').click();
+  assert.deepEqual(greyed(), [false, false]);
+  assert.match(list()[0].textContent, /^Seeds Uses 1 of your 2 Gives/);
+  list()[0].click();
+  assert.equal(line(), 'Frank eats seeds and gets back 6 health.');
+  wait();
+  wait();
+  part('move-item').click();
+  assert.deepEqual(greyed(), [true, false], 'full again');
+});
 
 test('an item you have none of says so, is greyed out, and only says why when picked', async () => {
   await newFight();
   luck = 0; // everything misses, so the fight goes on
-  part('move-item').click();
-  assert.deepEqual(greyed(), [false, false], 'you have some of both');
-  press('Escape');
+  part('move-spell').click();
+  list()[0].click(); // so there's mana for the berry to give back
+  wait();
+  wait();
 
   const eat = (which) => {
     pass(500);
