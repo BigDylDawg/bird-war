@@ -161,3 +161,23 @@ h2 { overflow-wrap: anywhere; font-size: 1.375rem; }
   #swap .art { height: 1.75rem; }
   #panel #next { min-height: 2.75rem; }
 }
+
+/* Between fights, when the window is short too: smaller still, so that the whole frame is in
+   the window, with room under it. Windows with room to spare don't get any of this. */
+@media (min-width: 40.01rem) and (max-height: 57rem), (max-width: 40rem) and (max-height: 52.5rem) {
+  body:has(#between:not([hidden])) { padding-bottom: 0.25rem; }
+  #panel:has(#between:not([hidden])) { row-gap: 0.25rem; }
+  #panel:has(#between:not([hidden])) #happened { font-size: 1rem; }
+  #panel #swap button { min-height: 2.25rem; font-size: 0.75rem; }
+  #swap strong { font-size: 0.875rem; }
+  #panel #next { min-height: 2.5rem; }
+}
+@media (max-width: 40rem) and (max-height: 52.5rem) {
+  #panel:has(#between:not([hidden])) { padding-block: 0.375rem; }
+  #panel:has(#between:not([hidden])) .label { margin-top: 0; }
+  #panel:has(#between:not([hidden])) #happened, #reminder { font-size: 0.9375rem; }
+  #swap { row-gap: 0.25rem; margin-bottom: 0.375rem; }
+  #panel #swap button { padding-block: 0; }
+  #swap .art { width: 1.75rem; height: 1.75rem; }
+  #panel #next { min-height: 2.75rem; }
+}
