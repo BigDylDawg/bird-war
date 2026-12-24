@@ -1,0 +1,14 @@
+{
+  "id": "gina",
+  "name": "Gina",
+  "flock": "seagulls",
+  "by": "Dylan",
+  "look": "🕊️",
+  "line": "Those were your sardines.",
+  "cost": 2,
+  "health": 50,
+  "damage": 6,
+  "every": 10,
+  "reach": "far",
+  "skill": { "type": "steal", "heals": 2 }
+}

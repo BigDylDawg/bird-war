@@ -1,0 +1,14 @@
+{
+  "id": "frank",
+  "name": "Frank",
+  "flock": "pigeons",
+  "by": "Dylan",
+  "look": "🐦",
+  "line": "War hero. Won't say which war.",
+  "cost": 3,
+  "health": 75,
+  "damage": 8,
+  "every": 10,
+  "reach": "near",
+  "skill": { "type": "dodge", "hits": 1 }
+}

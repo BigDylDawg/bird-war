@@ -1,0 +1,11 @@
+{
+  "name": "bird-war",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node page/serve.js",
+    "test": "node --test"
+  }
+}
