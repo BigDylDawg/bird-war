@@ -1,6 +1,7 @@
 // Opens the game in a real browser with no window, wins fight after fight, and checks that the
-// whole Fight button is in the window at two laptop sizes. It needs Chrome, Edge or Chromium,
-// and is skipped on a computer without one. Set CHROME to its path if it isn't found.
+// whole brown frame, with the next foe's line and the Fight button in it, is in the window on a
+// small phone and at two laptop sizes. It needs Chrome, Edge or Chromium, and is skipped on a
+// computer without one. Set CHROME to its path if it isn't found.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -12,7 +13,7 @@ import { promisify } from 'node:util';
 import { FIGHTS } from '../game/journey.js';
 import { createGameServer } from '../page/serve.js';
 
-const SIZES = [[1280, 800], [1366, 650]];
+const SIZES = [[360, 740], [1280, 800], [1366, 650]];
 const BROWSER = [
   process.env.CHROME,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -38,18 +39,30 @@ async function playInFrames(sizes, fights) {
     while (!find('stage')?.textContent) await sleep(100);
     const seen = [];
     while (seen.length < fights - 1) {
-      // You always hit. The foe hits once, so that the words say how much health you get back.
-      const rolls = [0.99, 0.99];
+      // You always hit. The foe hits twice, so that the words say how much health you get back,
+      // in two digits.
+      const rolls = [0.99, 0.99, 0.99, 0.99];
       let count = 0;
       frame.contentWindow.Math.random = () => rolls.shift() ?? (count++ % 2 ? 0 : 0.99);
       while (find('between').hidden) {
         find('move-attack').click();
         await sleep(100);
       }
+      const page = frame.contentDocument.documentElement;
+      const boxOf = (id) => {
+        const { top, bottom } = find(id).getBoundingClientRect();
+        return { top, bottom };
+      };
       seen.push({
         size: `${width}x${height}`,
+        words: find('happened').textContent,
         button: find('next').textContent,
-        bottom: find('next').getBoundingClientRect().bottom,
+        line: boxOf('happened'),
+        next: boxOf('next'),
+        // The dark line around the frame is an outline, which isn't part of its box.
+        frameEnds: boxOf('panel').bottom + parseFloat(frame.contentWindow.getComputedStyle(find('panel')).outlineWidth),
+        pageEnds: page.scrollHeight,
+        scrolled: frame.contentWindow.scrollY,
         height: frame.contentWindow.innerHeight,
       });
       while (!find('between').hidden) {
@@ -89,10 +102,16 @@ async function playInBrowser() {
   }
 }
 
-test('between fights the whole Fight button is in the window on a laptop', { skip: !BROWSER && 'no browser found' }, async () => {
+test('between fights the whole frame, with the Fight button, is in the window on a small phone and a laptop', { skip: !BROWSER && 'no browser found' }, async () => {
   const seen = await playInBrowser();
   assert.equal(seen.length, SIZES.length * (FIGHTS.length - 1));
-  for (const { size, button, bottom, height } of seen) {
-    assert.ok(bottom > 0 && bottom <= height, `at ${size}, "${button}" ends at ${bottom}, and the window at ${height}`);
+  for (const { size, words, button, line, next, frameEnds, pageEnds, scrolled, height } of seen) {
+    const where = `at ${size}, before "${button}"`;
+    assert.match(words, /You get back \d\d health\. Next is .+: \d+ health, hits for \d+, weak to \w+\.$/, where);
+    assert.equal(scrolled, 0, `${where}, the page hasn't scrolled`);
+    assert.ok(line.top >= 0 && line.bottom > line.top && line.bottom <= next.top, `${where}, the next foe's line is above the button`);
+    assert.ok(next.bottom > next.top && next.bottom <= frameEnds, `${where}, the button is in the frame`);
+    assert.ok(frameEnds <= height, `${where}, the frame ends at ${frameEnds}, and the window at ${height}`);
+    assert.ok(pageEnds <= height, `${where}, the page is ${pageEnds} high, and the window ${height}`);
   }
 });
