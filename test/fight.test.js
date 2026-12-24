@@ -112,9 +112,10 @@ test('guard: a hit always does at least 1', () => {
 
 test('temper: hits harder under half health, by health at the start of the tick', () => {
   const birds = [bird('t', { health: 10, skill: { type: 'temper', adds: 4 } }), bird('e', { damage: 6 })];
-  const r = fight([at('t', 'front', 0)], [at('e', 'front', 0)], birds);
+  // On the right, so the enemy's hit is worked out first in the same tick.
+  const r = fight([at('e', 'front', 0)], [at('t', 'front', 0)], birds);
   // Tick 10 starts at 10 and drops to 4 in the same tick: still a plain hit.
-  assert.deepStrictEqual(from(r, 'left-front-0').map((e) => e.damage), [1, 5]);
+  assert.deepStrictEqual(from(r, 'right-front-0').map((e) => e.damage), [1, 5]);
 });
 
 test('temper: exactly half is not under half', () => {
