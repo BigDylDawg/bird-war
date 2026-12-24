@@ -209,6 +209,17 @@ Foes are a list in `game/foes.js`.
 
 A foe has no mana, spells or items. It only hits.
 
+These are the six foes, in the order you fight them:
+
+| Foe | Health | Damage | Miss chance | Weak to |
+| --- | --- | --- | --- | --- |
+| `squirrel` | 50 | 6 | 20 | `fire` |
+| `raccoon` | 100 | 11 | 15 | `earth` |
+| `shopping-cart` | 160 | 15 | 10 | `wind` |
+| `leaf-blower` | 210 | 17 | 20 | `fire` |
+| `cat` | 230 | 18 | 25 | `water` |
+| `old-tree` | 240 | 20 | 25 | `wind` |
+
 ### A turn
 
 Turns count up from 1. You always go first. In each turn, in this order:
@@ -290,7 +301,7 @@ Running on turn 3 looks like this:
   "hit": null, "damage": 0, "weak": false,
   "healed": 0, "manaBack": 0,
   "foeHit": null, "foeDamage": 0,
-  "health": 68, "mana": 15, "foeHealth": 100,
+  "health": 66, "mana": 15, "foeHealth": 150,
   "items": { "seeds": 2, "berry": 1 },
   "over": true, "result": "ran"
 }
@@ -318,3 +329,9 @@ You see all six foes, pick a bird, then fight them one after another. This part 
 - **Lose one fight, or run from one,** and the game is over. Play again starts from the first fight.
 
 Nothing is saved, so reloading the page starts again from the first fight.
+
+### How hard it is
+
+Each fight is a bit harder than the one before. Simple play with the right bird for each foe should win all six about 35 times in 100. The lost games are lost to the last three foes: about 8 in 100 to the Leaf Blower, 21 to the Cat and 36 to the Old Tree.
+
+Simple play casts the light spell every turn, eats the berry when the mana is gone, then attacks. It eats seeds only when the next hit would knock it out, and finishes the foe with either spell if that's enough. Playing with more care wins more often. `node test/simple-play.js` plays thousands of games this way and counts where they're lost.

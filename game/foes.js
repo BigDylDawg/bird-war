@@ -1,8 +1,9 @@
 // The foes for turn-based fights, from easy to very hard. What each field means
 // is in RULES.md ("Foes"), and test/foes.test.js checks every foe against it.
 //
-// test/turns.test.js plays 1,000 fights against the squirrel and the old tree,
-// so changing their numbers can fail there.
+// The numbers are also in a table in RULES.md. Together they decide how often a
+// whole game is won, so after changing one, run `node test/simple-play.js` to see
+// where games are lost. test/climb.test.js fails if that moves too far.
 export const FOES = [
   {
     id: 'squirrel',
@@ -18,8 +19,8 @@ export const FOES = [
     id: 'raccoon',
     name: 'Raccoon',
     look: '🦝',
-    health: 90,
-    damage: 10,
+    health: 100,
+    damage: 11,
     element: 'water',
     weakness: 'earth',
     missChance: 15,
@@ -28,8 +29,8 @@ export const FOES = [
     id: 'shopping-cart',
     name: 'Shopping Cart',
     look: '🛒',
-    health: 140,
-    damage: 14,
+    health: 160,
+    damage: 15,
     element: 'earth',
     weakness: 'wind',
     missChance: 10,
@@ -38,30 +39,30 @@ export const FOES = [
     id: 'leaf-blower',
     name: 'Leaf Blower',
     look: '🍃',
-    health: 160,
-    damage: 16,
+    health: 210,
+    damage: 17,
     element: 'wind',
     weakness: 'fire',
-    missChance: 10,
+    missChance: 20,
   },
   {
     id: 'cat',
     name: 'Cat',
     look: '🐈',
-    health: 220,
+    health: 230,
     damage: 18,
     element: 'fire',
     weakness: 'water',
-    missChance: 15,
+    missChance: 25,
   },
   {
     id: 'old-tree',
     name: 'Old Tree',
     look: '🌳',
     health: 240,
-    damage: 18,
+    damage: 20,
     element: 'earth',
     weakness: 'wind',
-    missChance: 8,
+    missChance: 25,
   },
 ];

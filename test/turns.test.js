@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { startBattle, takeTurn, elementOf } from '../game/battle.js';
 import { FOES } from '../game/foes.js';
+import { birdFor, playOut, seeded } from './simple-play.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const sample = read('../examples/battle.json');
@@ -229,43 +230,11 @@ test('a turn never changes the battle it was given, or shares anything with it',
   }
 });
 
-// The computer player. It brings a bird the foe is weak to, then each turn:
-// finishes the foe with a spell if it can, eats seeds if the next hit would knock
-// it out, casts its light spell, eats the berry, and attacks when all that's gone.
-const birdFor = (enemy) => birds.find((bird) => elementOf(bird) === enemy.weakness);
-
-function computerPick({ health, mana, foeHealth, items, spells }, enemy) {
-  const [light] = spells;
-  const finisher = spells.find((spell) => spell.mana <= mana && spell.damage * 2 >= foeHealth);
-  if (finisher) return cast(finisher.id);
-  if (health <= enemy.damage && items.seeds > 0) return SEEDS;
-  if (mana >= light.mana) return cast(light.id);
-  if (items.berry > 0) return BERRY;
-  return ATTACK;
-}
-
-// The same seed always gives the same luck (mulberry32).
-function seeded(seed) {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// How many of 1,000 fights the computer player wins, with seeds 1 to 1,000.
+// How many of 1,000 fights simple play wins from full health, with seeds 1 to 1,000.
 function winsAgainst(enemy) {
   let wins = 0;
   for (let seed = 1; seed <= 1000; seed++) {
-    const rand = seeded(seed);
-    let battle = startBattle(birdFor(enemy), enemy);
-    while (!battle.over) {
-      const done = takeTurn(battle, computerPick(battle, enemy), rand);
-      assert.equal(done.ok, true, done.reason);
-      battle = done.battle;
-    }
+    const battle = playOut(startBattle(birdFor(enemy), enemy), enemy, seeded(seed));
     if (battle.result === 'won') wins++;
   }
   return wins;
@@ -282,8 +251,8 @@ test('the computer player beats the squirrel at least 95 times in 100', (t) => {
   assert.ok(wins >= 950, `won ${wins} of 1,000`);
 });
 
-test('the computer player beats the old tree 40 to 60 times in 100', (t) => {
+test('the computer player beats the old tree 60 to 80 times in 100 from full health', (t) => {
   const wins = winsAgainst(foe('old-tree'));
   t.diagnostic(`won ${wins} of 1,000`);
-  assert.ok(wins >= 400 && wins <= 600, `won ${wins} of 1,000`);
+  assert.ok(wins >= 600 && wins <= 800, `won ${wins} of 1,000`);
 });

@@ -30,6 +30,7 @@ let index = 0; // which of the fights this is, from 0
 let foe = foeOf(index);
 let battle;
 let locked = true; // nothing to pick until the fight has loaded
+let waiting = false; // true for a moment after a win, before you can pick a bird or go on
 let opener = null; // the button whose list is open, or null
 
 const say = (words) => { find('happened').textContent = words; };
@@ -132,6 +133,13 @@ function showBetween(yes) {
   choices.hidden = yes;
 }
 
+function wait(yes) {
+  waiting = yes;
+  for (const button of [...swap.children, nextButton]) button.setAttribute('aria-disabled', String(yes));
+}
+
+// The keyboard goes to the bird you have, and the buttons wait a moment, so a late press or
+// tap meant for the last move doesn't skip picking a bird, or switch it.
 function afterFight() {
   if (battle.result !== 'won' || index + 1 === FIGHTS.length) {
     showEnd();
@@ -139,7 +147,9 @@ function afterFight() {
   }
   nextButton.textContent = `Fight ${foeOf(index + 1).name}`;
   showBetween(true);
-  nextButton.focus({ preventScroll: true });
+  wait(true);
+  swap.children[birds.indexOf(bird)].focus({ preventScroll: true });
+  setTimeout(() => wait(false), SHOW_FOR);
 }
 
 function swapTo(other) {
@@ -152,12 +162,14 @@ function makeSwap(other) {
   const button = make('button', '',
     artOf('art/birds', other), make('strong', '', other.name), ' ', make('span', '', elementName(other)));
   button.type = 'button';
-  button.addEventListener('click', () => swapTo(other));
+  button.addEventListener('click', () => {
+    if (!waiting) swapTo(other);
+  });
   return button;
 }
 
 function nextFight() {
-  if (find('between').hidden) return; // the second half of a double click
+  if (waiting || find('between').hidden) return; // too soon, or the second half of a double click
   index += 1;
   showBetween(false);
   begin(restUp(battle.health));
