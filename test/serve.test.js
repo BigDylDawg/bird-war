@@ -1,7 +1,9 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { startServer } from '../page/serve.js';
 
 let server;
@@ -70,6 +72,29 @@ test('the sample fight opens', async () => {
   const fight = await ask('/examples/fight.json');
   assert.equal(fight.status, 200);
   assert.equal(fight.body, readFileSync(new URL('../examples/fight.json', import.meta.url), 'utf8'));
+});
+
+test('drawings open as pictures', async () => {
+  // A drawing of our own, in a folder that's gone again after the test.
+  const folder = mkdtempSync(fileURLToPath(new URL('../page/test-', import.meta.url)));
+  const drawing = '<svg xmlns="http://www.w3.org/2000/svg"/>';
+  try {
+    writeFileSync(join(folder, 'dot.svg'), drawing);
+    const file = await ask(`/page/${basename(folder)}/dot.svg`);
+    assert.equal(file.status, 200);
+    assert.match(file.headers['content-type'], /^image\/svg\+xml/);
+    assert.equal(file.body, drawing);
+  } finally {
+    rmSync(folder, { recursive: true });
+  }
+});
+
+test('the battle page opens, with everything it loads', async () => {
+  const page = await ask('/page/battle.html');
+  assert.equal(page.status, 200);
+  const links = [...page.body.matchAll(/(?:src|href)="(?!data:)([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(links.sort(), ['battle.css', 'battle.js']);
+  for (const link of links) assert.equal((await ask(`/page/${link}`)).status, 200, link);
 });
 
 test('anything outside the four folders is refused', async () => {

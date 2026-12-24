@@ -1,5 +1,5 @@
 // A tiny web server for playing on this computer only. It hands out the page,
-// the game code, the bird files and the sample fight, and nothing else.
+// the drawings, the game code, the bird files and the sample fight, and nothing else.
 import { createServer } from 'node:http';
 import { readFile, readdir, realpath, stat } from 'node:fs/promises';
 import { realpathSync } from 'node:fs';
@@ -15,6 +15,7 @@ const TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml; charset=utf-8',
 };
 
 // Turns a request path into a file path, or null if it isn't one we hand out.
