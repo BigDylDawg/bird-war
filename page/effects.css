@@ -1,0 +1,20 @@
+/* The looks of the effects in effects.js. They sit inside a .fighter, over its drawing. */
+
+.fighter > .damage {
+  inset: 12% 0 auto;
+  z-index: 2;
+  height: auto;
+  color: #ffe14d;
+  font-size: clamp(2.5rem, 9vw, 5rem);
+  font-weight: bold;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: lining-nums;
+  -webkit-text-stroke: 0.14em #1d1a26;
+  paint-order: stroke fill;
+}
+
+.spell { z-index: 1; }
+.bird-spell { transform: scaleX(-1); } /* spells blow away from whoever cast them */
+.spell > * { position: absolute; transform-origin: bottom; }
+.spell svg { height: auto; overflow: visible; stroke: #1d1a26; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
