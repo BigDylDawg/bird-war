@@ -132,6 +132,36 @@ test('without a bird you go back to pick one, and an unknown bird says so', asyn
   assert.deepEqual(locked(), [true, true, true, true]);
 });
 
+test('an unknown bird gets a link back to pick one, and no fight buttons', async () => {
+  await newGame('?bird=nobody');
+  assert.equal(line(), 'There\'s no bird called "nobody". Pick a bird');
+  const links = part('happened').children.filter((child) => child.href);
+  assert.deepEqual(links.map((link) => [link.textContent, link.href]), [['Pick a bird', '../']]);
+  assert.equal(part('menu').hidden, true);
+
+  await newGame('?bird=frank');
+  assert.equal(part('menu').hidden, false, 'a right bird still gets its buttons');
+  assert.equal(line(), 'Squirrel is in the way. Pick your move.');
+});
+
+test('an unknown bird shows no fight picture and no health or mana bars', async () => {
+  const fight = ['window', 'bird-stats', 'foe-stats', 'menu', 'choices'];
+  const hidden = () => fight.filter((id) => part(id)?.hidden);
+  await newGame('?bird=nobody');
+  assert.deepEqual(hidden(), fight);
+  assert.deepEqual([part('panel').hidden, part('happened').hidden], [false, false], 'the message still shows');
+  // What's hidden really holds both sides of the picture and all the bars.
+  const inside = (id) => html.split(` id="${id}"`)[1].split(/<section|id="happened"|<div id="foe-stats"/)[0];
+  for (const side of ['bird', 'foe']) {
+    assert.ok(inside('window').includes(`id="${side}-art"`));
+    for (const bar of ['health', 'mana']) assert.ok(inside(`${side}-stats`).includes(`id="${side}-${bar}-fill"`));
+  }
+
+  await newGame('?bird=frank');
+  assert.deepEqual(hidden(), [], 'a right bird still gets the whole fight');
+  assert.equal(bars(), '100 30 50');
+});
+
 test('your bird acts, then the foe, and the menu stays locked until both are shown', async () => {
   await newFight();
   part('move-attack').click();
