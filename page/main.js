@@ -1,7 +1,11 @@
 // Draws the battlefield and the shop, and turns clicks and keys into moves.
 // The moves are in place.js, and the shop's rules are in game/shop.js.
-// Under the shop it plays the sample fight, on a field of its own.
-import { PERCHES, birdOn, cancel, changeShop, clickPerch, clickShop, nextBox, sellBird, startTable } from './place.js';
+// Fights play on a field of their own, with the sample fight there until the first
+// real one. Rounds, the score and who won come from game/match.js.
+import {
+  PERCHES, birdOn, cancel, changeShop, clickPerch, clickShop, flockOf, nextBox, nextTable, sellBird, startTable,
+} from './place.js';
+import { LAST_ROUND, POINTS_TO_WIN, fightRound, nextMatchRound, startMatch } from '../game/match.js';
 import { createPlayer } from './playback.js';
 
 const SPOTS = [0, 1, 2];
@@ -25,12 +29,20 @@ const SKILLS = {
   temper: ({ adds }) => `Hits ${adds} harder while under half health`,
 };
 const skillOf = (bird) => (bird.skill ? SKILLS[bird.skill.type](bird.skill) : 'None');
+const MATCH_WINNERS = {
+  left: 'You win the match!',
+  right: 'The computer wins the match!',
+  draw: 'The match is a draw!',
+};
 const crumbs = (n) => `${n} ${n === 1 ? 'crumb' : 'crumbs'}`;
 
 const find = (selector) => document.querySelector(selector);
 const buttons = new Map(); // every button on the page now, by a name that lasts between draws
 let birds = [];
+let match = null;
 let table = null;
+let player = null; // plays the fight that's on the fight field
+let shown; // what that player last asked for
 
 // Makes an element. Text goes in as text, never as HTML, because anyone can add a bird.
 function make(tag, className, ...children) {
@@ -131,6 +143,7 @@ function draw() {
     makeButton('cancel', '', cancel, 'Cancel'),
   );
   find('#birds').replaceChildren(...table.shop.shop.map(drawShopBird));
+  buttons.set('fight', find('#fight')); // so the arrow keys can reach it
   find('#message').textContent = table.message;
   // The buttons are new, so put the keyboard back where it was.
   buttons.get(focused)?.focus();
@@ -144,6 +157,11 @@ function play(move) {
 // Tab, Enter and Space already work on buttons. These are the other keys.
 function onKey(event) {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (match.result) {
+    // The shop is away during a fight, so only stop a held Enter pressing again.
+    if (event.repeat && event.key === 'Enter') event.preventDefault();
+    return;
+  }
   const focused = focusedName();
   if (event.key.startsWith('Arrow')) {
     if (!focused) return;
@@ -195,14 +213,22 @@ function drawFighter({ id, full }, { look, name }) {
   };
 }
 
-function watch(result, birds) {
+// Puts a fight on the fight field, ready to play. Calls onEnd when it's been shown.
+function watch(result, birds, onEnd = () => {}) {
   const [winner, happened, play, normal, double, skip] =
     ['winner', 'happened', 'play', 'normal', 'double', 'skip'].map((id) => find(`#${id}`));
+  const wasDouble = shown?.double;
+  player?.pause(); // or the last fight would keep drawing over this one
+  shown = undefined;
+  for (const perch of fightField.values()) {
+    perch.classList.toggle('taken', false);
+    perch.classList.toggle('acting', false);
+    perch.replaceChildren('Empty');
+  }
   const redraw = new Map(result.start.map((bird) => [bird.id, drawFighter({ id: bird.id, full: bird.health }, birds[bird.bird])]));
   const names = Object.fromEntries(Object.entries(birds).map(([id, bird]) => [id, bird.name]));
-  let shown;
 
-  const player = createPlayer(result, names, (view) => {
+  player = createPlayer(result, names, (view) => {
     // The event that's already up stays as it is when only a button changed.
     if (!shown || view.latest !== shown.latest || view.finished !== shown.finished) {
       for (const bird of view.birds) redraw.get(bird.id)(bird, view.latest);
@@ -214,14 +240,72 @@ function watch(result, birds) {
     double.setAttribute('aria-pressed', String(view.double));
     // Not `disabled`, which would drop the keyboard's place on the page.
     for (const button of [play, skip]) button.setAttribute('aria-disabled', String(view.finished));
+    const ended = view.finished && !shown?.finished;
     shown = view;
+    if (ended) onEnd();
   });
-
-  play.addEventListener('click', () => (shown.playing ? player.pause() : player.play()));
-  normal.addEventListener('click', () => player.setDouble(false));
-  double.addEventListener('click', () => player.setDouble(true));
-  skip.addEventListener('click', () => player.skip());
+  if (wasDouble) player.setDouble(true);
   find('#controls').hidden = false;
+}
+
+function drawScore() {
+  const { round, score } = match;
+  find('#score').textContent =
+    `Round ${round} of ${LAST_ROUND}. You ${score.left}, the computer ${score.right}. First to ${POINTS_TO_WIN} wins.`;
+}
+
+// Shows either the shop and your perches, or the fight.
+function showFight(on) {
+  find('#battlefield').hidden = on;
+  find('#shop').hidden = on;
+  find('#watch').hidden = !on;
+  for (const id of ['#next-round', '#play-again']) find(id).hidden = true;
+  find('#match-winner').textContent = '';
+}
+
+function startFight() {
+  if (match.result) return;
+  table = cancel(table);
+  match = fightRound(match, table.shop, flockOf(table), birds, Math.random);
+  showFight(true);
+  find('#watch-title').textContent = `Round ${match.round}: the fight`;
+  watch(match.result, Object.fromEntries(birds.map((bird) => [bird.id, bird])), endFight);
+  find('#play').focus();
+  player.play();
+}
+
+// The score waits until the fight has been shown, so it doesn't give the end away.
+function endFight() {
+  drawScore();
+  find('#match-winner').textContent = match.winner ? MATCH_WINNERS[match.winner] : '';
+  find(match.winner ? '#play-again' : '#next-round').hidden = false;
+}
+
+function startRound() {
+  drawScore();
+  draw();
+  // The button that was pressed is gone, so give the keyboard somewhere to be.
+  buttons.get('shop-0').focus();
+}
+
+function nextRound() {
+  if (!match.result || match.winner) return;
+  match = nextMatchRound(match, birds, Math.random);
+  table = nextTable(table, match.shop);
+  showFight(false);
+  startRound();
+}
+
+function newMatch() {
+  match = startMatch(birds, Math.random);
+  table = startTable(birds, Math.random, match.shop);
+}
+
+function playAgain() {
+  if (!match.winner) return;
+  newMatch();
+  showFight(false);
+  startRound();
 }
 
 async function load(path) {
@@ -243,11 +327,21 @@ const yourField = drawField('#battlefield');
 const yourPerches = PERCHES.map(({ row, spot }) => yourField.get(`left-${row}-${spot}`));
 const fightField = drawField('#fight-field');
 
+find('#play').addEventListener('click', () => (shown.playing ? player.pause() : player.play()));
+find('#normal').addEventListener('click', () => player.setDouble(false));
+find('#double').addEventListener('click', () => player.setDouble(true));
+find('#skip').addEventListener('click', () => player.skip());
+find('#fight').addEventListener('click', startFight);
+find('#next-round').addEventListener('click', nextRound);
+find('#play-again').addEventListener('click', playAgain);
+
 try {
   const files = await load('/birds/');
   birds = await Promise.all(files.map(loadBird));
-  table = startTable(birds, Math.random);
+  newMatch();
+  drawScore();
   draw();
+  find('#fight').hidden = false;
   document.addEventListener('keydown', onKey);
 } catch (error) {
   showProblem('#problem', "The birds couldn't be loaded", error);
@@ -257,7 +351,9 @@ try {
   const { result } = await load('/examples/fight.json');
   const ids = [...new Set(result.start.map(({ bird }) => bird))];
   const files = await Promise.all(ids.map((id) => loadBird(`${id}.json`)));
-  watch(result, Object.fromEntries(files.map((bird) => [bird.id, bird])));
+  // Unless a real fight started while this was loading.
+  if (!player) watch(result, Object.fromEntries(files.map((bird) => [bird.id, bird])));
 } catch (error) {
-  showProblem('#fight-problem', "The fight couldn't be loaded", error);
+  // Nor is a missing sample worth mentioning once there's a real one.
+  if (!player) showProblem('#fight-problem', "The sample fight couldn't be loaded", error);
 }

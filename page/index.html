@@ -11,8 +11,9 @@
 <body>
   <h1>Bird War</h1>
   <main>
+    <p id="score" role="status"></p>
     <section id="battlefield" aria-label="Battlefield"></section>
-    <section aria-labelledby="birds-title">
+    <section id="shop" aria-labelledby="birds-title">
       <h2 id="birds-title">Shop</h2>
       <p id="problem" class="problem" role="alert" hidden></p>
       <p id="crumbs"></p>
@@ -20,9 +21,10 @@
       <p id="message" role="status"></p>
       <p id="keys">Keyboard: Tab or the arrow keys move, Enter or Space picks up and puts down, S sells, Escape cancels.</p>
       <div id="birds"></div>
+      <p class="go"><button type="button" id="fight" hidden>Fight</button></p>
     </section>
-    <section aria-labelledby="watch-title">
-      <h2 id="watch-title">Watch a fight</h2>
+    <section id="watch" aria-labelledby="watch-title">
+      <h2 id="watch-title">Watch a sample fight</h2>
       <p id="winner" role="status"></p>
       <div id="fight-field"></div>
       <p id="happened" aria-live="polite"></p>
@@ -33,6 +35,11 @@
         <button type="button" id="double">Double speed</button>
         <button type="button" id="skip">Skip to the end</button>
       </div>
+      <p id="match-winner" role="status"></p>
+      <p class="go">
+        <button type="button" id="next-round" hidden>Next round</button>
+        <button type="button" id="play-again" hidden>Play again</button>
+      </p>
     </section>
   </main>
 </body>
