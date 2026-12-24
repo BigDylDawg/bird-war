@@ -67,6 +67,7 @@
     <section id="panel" aria-label="Health, mana and moves">
       <div class="stats">
         <h2 id="bird-name"></h2>
+        <p id="bird-trick" class="note"></p>
         <p class="label">Health <span id="bird-health"></span></p>
         <div class="bar" aria-hidden="true"><div id="bird-health-fill" class="health"></div></div>
         <p class="label">Mana <span id="bird-mana"></span></p>
@@ -74,6 +75,7 @@
       </div>
       <div class="stats">
         <h2 id="foe-name"></h2>
+        <p id="foe-next" class="note" aria-live="polite"></p>
         <p class="label">Health <span id="foe-health"></span></p>
         <div class="bar" aria-hidden="true"><div id="foe-health-fill" class="health"></div></div>
         <div id="foe-mana-row">
@@ -86,13 +88,20 @@
         <button type="button" id="move-attack" aria-disabled="true">Attack</button>
         <button type="button" id="move-spell" aria-disabled="true" aria-expanded="false" aria-controls="choices">Spell</button>
         <button type="button" id="move-item" aria-disabled="true" aria-expanded="false" aria-controls="choices">Item</button>
+        <button type="button" id="move-duck" aria-disabled="true">Duck <span>Halves the next hit, 5 mana back</span></button>
         <button type="button" id="move-run" aria-disabled="true">Run</button>
       </div>
       <div id="choices" role="group"></div>
       <div id="between" hidden>
-        <p id="reminder">Pick a bird the next foe is weak to.</p>
-        <div id="swap" role="group" aria-label="Pick your bird"></div>
-        <button type="button" id="next"></button>
+        <div id="reward-step">
+          <p id="reward-ask">Pick a reward. You keep it for the rest of the game.</p>
+          <div id="rewards" role="group" aria-label="Pick a reward"></div>
+        </div>
+        <div id="bird-step">
+          <p id="reminder">Pick a bird the next foe is weak to.</p>
+          <div id="swap" role="group" aria-label="Pick your bird"></div>
+          <button type="button" id="next"></button>
+        </div>
       </div>
     </section>
 

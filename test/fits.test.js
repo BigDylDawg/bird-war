@@ -38,12 +38,19 @@ async function playInFrames(sizes, fights) {
     while (!find('stage')?.textContent) await sleep(100);
     const seen = [];
     while (seen.length < fights - 1) {
-      // You always hit. The foe hits once, so that the words say how much health you get back.
-      const rolls = [0.99, 0.99];
-      let count = 0;
-      frame.contentWindow.Math.random = () => rolls.shift() ?? (count++ % 2 ? 0 : 0.99);
+      // You always hit. The foe hits once, so that the words say how much health you get back,
+      // and then always misses. A guarding foe doesn't roll.
+      let rolls = [0.99, 0.99];
+      frame.contentWindow.Math.random = () => rolls.shift() ?? 0;
+      let first = true;
       while (find('between').hidden) {
+        if (!first) rolls = find('foe-next').textContent.startsWith('Next: Guard') ? [0.99] : [0.99, 0];
+        first = false;
         find('move-attack').click();
+        await sleep(100);
+      }
+      while (!find('reward-step').hidden) {
+        [...find('rewards').children].find((button) => button.getAttribute('aria-disabled') !== 'true')?.click();
         await sleep(100);
       }
       seen.push({

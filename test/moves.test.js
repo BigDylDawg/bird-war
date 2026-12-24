@@ -44,7 +44,7 @@ class Element {
 
 let moved = [];
 let stoodUp = [];
-const MENU = ['move-attack', 'move-spell', 'move-item', 'move-run'];
+const MENU = ['move-attack', 'move-spell', 'move-item', 'move-duck', 'move-run'];
 const byId = new Map([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => [id, new Element()]));
 const part = (id) => byId.get(id);
 let onKey;
@@ -70,12 +70,12 @@ Math.random = () => rolls.shift() ?? luck;
 let loads = 0;
 let showFor;
 // Loads the page again, for a new game.
-async function newGame(search = '?bird=frank') {
+async function newGame(search = '?bird=big-carl') {
   mock.timers.reset(); // drop whatever the last game was still showing
   mock.timers.enable({ apis: ['setTimeout'] });
   for (const element of byId.values()) Object.assign(element, { clicks: [], hidden: false, children: [], attributes: {} });
   for (const id of MENU) part(id).setAttribute('aria-disabled', 'true');
-  for (const id of ['between', 'end']) part(id).hidden = true;
+  for (const id of ['between', 'end', 'bird-step']) part(id).hidden = true;
   moved = [];
   stoodUp = [];
   luck = 0.99;
@@ -101,16 +101,25 @@ const press = (key, more = {}) => {
   return stopped;
 };
 const attack = () => { part('move-attack').click(); wait(); wait(); };
-// Attacks until the foe is out. You always hit, and it always misses.
+// Attacks until the foe is out. You always hit, and it always misses. (A guarding foe
+// doesn't roll, so the foe's luck is the `luck` that's left over.)
 const win = () => {
+  luck = 0;
   while (Number(bars().split(' ')[2]) > 0) {
-    rolls = [0.99, 0];
+    rolls = [0.99];
     attack();
   }
   rolls = [];
+  luck = 0.99;
 };
-// Goes on from picking a bird, once the button works.
-const fightNext = () => { wait(); part('next').click(); };
+// Picks a reward once the buttons work: Tough skin, or Heavier spell once skin is used up.
+const takeReward = () => {
+  wait();
+  const [, heavy, skin] = part('rewards').children;
+  (skin.attributes['aria-disabled'] === 'true' ? heavy : skin).click();
+};
+// Picks a reward, then goes on from picking a bird, once the button works.
+const fightNext = () => { takeReward(); wait(); part('next').click(); };
 
 test('the game starts with the bird you picked against the squirrel', async () => {
   await newGame('?bird=gina');
@@ -119,9 +128,9 @@ test('the game starts with the bird you picked against the squirrel', async () =
   assert.equal(part('stage').textContent, 'Fight 1 of 6, in the park');
   assert.equal(bars(), '100 30 50');
   assert.equal(document.activeElement, part('move-attack'));
-  assert.deepEqual(locked(), [true, true, true, true], 'locked for a moment, so a double click is not a move');
+  assert.deepEqual(locked(), [true, true, true, true, true], 'locked for a moment, so a double click is not a move');
   wait();
-  assert.deepEqual(locked(), [false, false, false, false]);
+  assert.deepEqual(locked(), [false, false, false, false, false]);
 });
 
 test('without a bird you go back to pick one, and an unknown bird says so', async () => {
@@ -129,19 +138,19 @@ test('without a bird you go back to pick one, and an unknown bird says so', asyn
   assert.equal(location.went, '../');
   await newGame('?bird=nobody');
   assert.match(line(), /no bird called "nobody"/);
-  assert.deepEqual(locked(), [true, true, true, true]);
+  assert.deepEqual(locked(), [true, true, true, true, true]);
 });
 
 test('your bird acts, then the foe, and the menu stays locked until both are shown', async () => {
   await newFight();
   part('move-attack').click();
-  assert.equal(line(), 'Frank attacks and does 10 damage.');
+  assert.equal(line(), 'Big Carl attacks and does 10 damage.');
   assert.deepEqual(moved, ['bird']);
   assert.equal(bars(), '100 30 50', 'the bars wait for the hit to land');
   pass(200);
   assert.equal(bars(), '100 30 40');
   assert.deepEqual(moved, ['bird', 'foe-art', 'foe-stand-in', '10']);
-  assert.deepEqual(locked(), [true, true, true, true]);
+  assert.deepEqual(locked(), [true, true, true, true, true]);
 
   MENU.forEach((id) => part(id).click()); // none of these should do anything
   assert.equal(list().length, 0);
@@ -153,9 +162,9 @@ test('your bird acts, then the foe, and the menu stays locked until both are sho
   assert.deepEqual(moved, ['foe', 'bird-art', 'bird-stand-in', '6']);
   MENU.forEach((id) => part(id).click());
   mock.timers.tick(showFor - 201);
-  assert.deepEqual(locked(), [true, true, true, true]);
+  assert.deepEqual(locked(), [true, true, true, true, true]);
   mock.timers.tick(1);
-  assert.deepEqual(locked(), [false, false, false, false]);
+  assert.deepEqual(locked(), [false, false, false, false, false]);
   assert.equal(bars(), '94 30 40');
   assert.equal(document.activeElement, part('move-attack'), 'the keyboard stays where it was');
 });
@@ -164,7 +173,7 @@ test('misses say so', async () => {
   await newFight();
   luck = 0;
   part('move-attack').click();
-  assert.equal(line(), 'Frank attacks but misses.');
+  assert.equal(line(), 'Big Carl attacks but misses.');
   wait();
   assert.equal(line(), 'Squirrel hits back but misses.');
   wait();
@@ -177,12 +186,12 @@ test('the spell list says what each costs and does, and casting closes it', asyn
   part('move-spell').click();
   assert.equal(part('move-spell').attributes['aria-expanded'], 'true');
   assert.equal(document.activeElement, list()[0]);
-  assert.match(list()[0].textContent, /Pebble.*5 mana.*15 earth damage/);
-  assert.match(list()[1].textContent, /Quake.*15 mana.*30 earth damage/);
+  assert.match(list()[0].textContent, /Splash.*5 mana.*15 water damage/);
+  assert.match(list()[1].textContent, /Wave.*15 mana.*30 water damage/);
 
   list()[1].click();
-  assert.equal(line(), 'Frank casts Quake and does 30 damage.');
-  assert.deepEqual(moved, Array(5).fill(''), 'the five rocks of an earth spell');
+  assert.equal(line(), 'Big Carl casts Wave and does 30 damage.');
+  assert.deepEqual(moved, Array(3).fill(''), 'the three waves of a water spell');
   pass(300);
   assert.equal(bars(), '100 15 20');
   assert.equal(list().length, 0);
@@ -193,7 +202,7 @@ test('the spell list says what each costs and does, and casting closes it', asyn
 test('an item heals before the foe hits, and is used up', async () => {
   await newFight();
   luck = 0; // your attacks miss, so the fight goes on
-  for (let i = 0; i < 6; i += 1) {
+  for (let i = 0; i < 8; i += 1) { // the squirrel guards every third turn, and doesn't hit
     rolls = [0, 0.99];
     attack();
   }
@@ -203,11 +212,11 @@ test('an item heals before the foe hits, and is used up', async () => {
   assert.match(list()[0].textContent, /Seeds.*1 of your 2.*30 health/);
   assert.match(list()[1].textContent, /Berry.*1 of your 1.*15 mana/);
   list()[0].click();
-  assert.equal(line(), 'Frank eats seeds and gets back 30 health.');
+  assert.equal(line(), 'Big Carl eats seeds and gets back 30 health.');
   assert.equal(bars(), '94 30 50');
   wait();
   wait();
-  assert.equal(bars(), '88 30 50');
+  assert.equal(bars(), '94 30 50', 'it guards on turn 9');
   part('move-item').click();
   assert.match(list()[0].textContent, /1 of your 1/);
 });
@@ -217,7 +226,7 @@ test("a pick that isn't allowed says why and doesn't use the turn", async () => 
   part('move-item').click();
   list()[0].click();
   assert.equal(line(), 'Your bird is already at full health.');
-  assert.deepEqual(locked(), [false, false, false, false]);
+  assert.deepEqual(locked(), [false, false, false, false, false]);
   assert.equal(list().length, 2, 'the list stays open to pick again');
   assert.equal(bars(), '100 30 50');
 });
@@ -239,9 +248,11 @@ test('an item you have none of says so, is greyed out, and only says why when pi
     wait();
   };
   for (let i = 0; i < 2; i += 1) {
-    rolls = [0, 0.99]; // it hits you, so there's health to get back
+    rolls = [0, 0.99]; // it hits you twice, so there's health to get back
     attack();
-    eat(0);
+    rolls = [0, 0.99];
+    attack();
+    eat(0); // while it guards
   }
   pass(500);
   part('move-item').click();
@@ -255,7 +266,7 @@ test('an item you have none of says so, is greyed out, and only says why when pi
   const before = bars();
   document.activeElement.click(0); // Enter
   assert.equal(line(), "You're out of seeds.");
-  assert.deepEqual(locked(), [false, false, false, false], 'it costs no turn');
+  assert.deepEqual(locked(), [false, false, false, false, false], 'it costs no turn');
   assert.equal(bars(), before);
   assert.equal(list().length, 2, 'the list stays open to pick again');
 });
@@ -275,27 +286,26 @@ test('a spell you have too little mana for says so, is greyed out, and only says
   cast(0);
   pass(500);
   part('move-spell').click();
-  assert.match(bars(), / 15 5$/);
-  assert.match(list()[1].textContent, /^Quake Costs 15 mana 30 earth/);
+  assert.match(bars(), / 15 13$/, 'the third is halved, because the squirrel guards');
+  assert.match(list()[1].textContent, /^Wave Costs 15 mana 30 water/);
   assert.deepEqual(greyed(), [false, false], 'exactly enough mana is enough');
   press('Escape');
 
-  rolls = [0.99]; // one attack beats the squirrel, and the next foe starts with full mana
-  attack();
+  win(); // and the next foe starts with full mana
   fightNext();
   wait();
   cast(1);
   cast(0);
   pass(500);
   part('move-spell').click();
-  assert.match(list()[0].textContent, /^Pebble Costs 5 mana 15 earth/);
-  assert.match(list()[1].textContent, /^Quake Costs 15 mana\. Not enough mana 30 earth/);
+  assert.match(list()[0].textContent, /^Splash Costs 5 mana 15 water/);
+  assert.match(list()[1].textContent, /^Wave Costs 15 mana\. Not enough mana 30 water/);
   assert.deepEqual(greyed(), [false, true]);
   assert.equal(document.activeElement, list()[0]);
   const before = bars();
   list()[1].click();
   assert.equal(line(), 'That spell takes 15 mana, and you have 10.');
-  assert.deepEqual(locked(), [false, false, false, false], 'it costs no turn');
+  assert.deepEqual(locked(), [false, false, false, false, false], 'it costs no turn');
   assert.equal(bars(), before);
   assert.equal(list().length, 2);
 });
@@ -375,7 +385,7 @@ test('arrows move between the buttons, and holding Enter does nothing', async ()
   await newFight();
   const go = (key) => { press(key); return document.activeElement; };
   assert.equal(go('ArrowRight'), part('move-spell'));
-  assert.equal(go('ArrowDown'), part('move-run'));
+  assert.equal(go('ArrowDown'), part('move-duck'));
   assert.equal(go('ArrowLeft'), part('move-item'));
   assert.equal(go('ArrowLeft'), part('move-item'), 'the edge is a stop');
   assert.equal(go('ArrowUp'), part('move-attack'));
@@ -394,7 +404,7 @@ const swapTo = (name) => part('swap').children.find((button) => button.textConte
 test('running ends the game', async () => {
   await newFight();
   part('move-run').click();
-  assert.equal(line(), 'Frank ran away.');
+  assert.equal(line(), 'Big Carl ran away.');
   wait();
   assert.equal(part('end-title').textContent, 'You ran away');
   assert.match(part('end-words').textContent, /You beat 0 of the 6 foes\./);
@@ -409,44 +419,43 @@ test('losing ends the game, with the foe that beat you and Play again', async ()
     rolls = [0, 0.99]; // you miss, and it hits
     attack();
   }
-  assert.equal(line(), 'Raccoon knocked Frank out.');
+  assert.equal(line(), 'Raccoon knocked Big Carl out.');
   assert.ok(moved.includes('bird-art'));
   assert.equal(part('end-title').textContent, 'You lost');
-  assert.equal(part('end-words').textContent, 'Raccoon knocked Frank out. You beat 1 of the 6 foes.');
+  assert.equal(part('end-words').textContent, 'Raccoon knocked Big Carl out. You beat 1 of the 6 foes.');
   assert.equal(part('end-art').src, 'art/foes/raccoon.svg');
   assert.deepEqual([part('window').hidden, part('panel').hidden], [true, true]);
   assert.equal(document.activeElement, part('end-title'), 'not Play again, so a last Enter does not skip this');
   assert.match(html, /<a id="play-again" href="\.\.\/">Play again<\/a>/);
 });
 
-test('between fights some health comes back, and mana and items are full again', async () => {
+test('between fights you pick a reward, some health comes back, and mana and items are full again', async () => {
   await newFight();
-  for (let i = 0; i < 12; i += 1) { rolls = [0, 0.99]; attack(); }
+  for (let i = 0; i < 17; i += 1) { rolls = [0, 0.99]; attack(); } // it hits 12 times, and guards 5
   assert.equal(bars(), '28 30 50');
   part('move-item').click();
   list()[0].click();
   wait();
   wait();
-  assert.equal(bars(), '52 30 50');
-  for (let i = 0; i < 7; i += 1) { rolls = [0, 0.99]; attack(); }
-  part('move-spell').click();
-  list()[1].click();
-  wait();
-  wait();
-  part('move-spell').click();
-  list()[1].click();
-  wait();
-  wait();
-  assert.equal(bars(), '4 0 0');
-  assert.equal(line(), 'Squirrel is out! You get back 60 health. Next is Raccoon: 100 health, hits for 11, weak to earth.');
+  assert.equal(bars(), '58 30 50');
+  win();
+  assert.equal(line(), 'Squirrel is out! Pick a reward.');
   assert.deepEqual(shown(), ['window', 'panel', 'between']);
+  assert.deepEqual([part('reward-step').hidden, part('bird-step').hidden], [false, true]);
+  assert.deepEqual(part('rewards').children.map((button) => button.children[0].textContent), ['Bigger bird', 'Heavier spell', 'Tough skin']);
+  assert.equal(document.activeElement, part('rewards').children[0]);
+  takeReward();
+  assert.deepEqual([part('reward-step').hidden, part('bird-step').hidden], [true, false]);
+  assert.equal(line(), 'You get back 42 health. Next is Raccoon: 100 health, hits for 11, weak to earth. Pick your bird.');
   assert.equal(part('next').textContent, 'Fight Raccoon');
 
   stoodUp = [];
-  fightNext();
+  wait();
+  part('next').click();
   part('next').click(); // the second half of a double click
   assert.equal(part('stage').textContent, 'Fight 2 of 6, in the park');
-  assert.equal(bars(), '64 30 100');
+  assert.equal(bars(), '100 30 100');
+  assert.equal(part('foe-next').textContent, 'Next: Hit for 7.', 'Tough skin takes 4 off the raccoon\'s 11');
   assert.deepEqual(new Set(stoodUp), new Set(['bird-art', 'bird-stand-in', 'foe-art', 'foe-stand-in'].map(part)));
   part('move-attack').click(); // too soon
   assert.equal(line(), 'Raccoon is in the way. Pick your move.');
@@ -455,34 +464,91 @@ test('between fights some health comes back, and mana and items are full again',
   assert.match(list()[0].textContent, /1 of your 2/);
 });
 
+test('Bigger bird raises the most health for the rest of the game', async () => {
+  await newFight();
+  win();
+  wait();
+  part('rewards').children[0].click();
+  assert.equal(bars(), '140 30 0');
+  wait();
+  part('next').click();
+  assert.equal(bars(), '140 30 100');
+  assert.equal(part('bird-health').textContent, '140 / 140');
+});
+
+test('a reward that is used up is greyed out, says so, and does nothing', async () => {
+  await newFight();
+  for (let fight = 1; fight <= 2; fight += 1) {
+    win();
+    fightNext(); // Tough skin both times
+    wait();
+  }
+  win();
+  wait();
+  const skin = part('rewards').children[2];
+  assert.equal(skin.attributes['aria-disabled'], 'true');
+  assert.match(skin.textContent, /can't pick it again/);
+  skin.click();
+  assert.equal(part('reward-step').hidden, false);
+});
+
+test('the foe shows its next move, and Duck halves a big hit', async () => {
+  await newFight();
+  assert.equal(part('foe-next').textContent, 'Next: Hit for 6.');
+  win();
+  fightNext();
+  wait();
+  rolls = [0.99, 0.99];
+  attack(); // the raccoon hits, then shows a big hit
+  assert.equal(part('foe-next').textContent, 'Next: Big hit for 18. Duck to halve it.');
+  part('move-duck').click();
+  assert.equal(line(), 'Big Carl ducks.', 'full mana, so none comes back');
+  wait();
+  assert.equal(line(), 'Raccoon hits back hard for 7 damage. Ducking halved it.');
+  wait();
+  assert.equal(part('foe-next').textContent, "Next: Guard. It won't hit, and what you do is halved.");
+  part('move-spell').click();
+  list()[0].click();
+  assert.equal(line(), 'Big Carl casts Splash and does 7 damage. Halved by the guard.');
+  wait();
+  assert.equal(line(), 'Raccoon guards.');
+});
+
 test("every pick between fights shows the next foe's health and damage", async () => {
   await newFight();
   for (let next = 1; next < FIGHTS.length; next += 1) {
     win();
+    takeReward();
     const { name, health, damage, weakness } = foeOf(next);
-    assert.ok(line().endsWith(` Next is ${name}: ${health} health, hits for ${damage}, weak to ${weakness}.`), line());
-    fightNext();
+    assert.ok(line().endsWith(`Next is ${name}: ${health} health, hits for ${damage}, weak to ${weakness}. Pick your bird.`), line());
+    wait();
+    part('next').click();
     wait();
   }
 });
 
-test('you can switch birds between fights, and the new one takes over your health', async () => {
+test('you can switch birds between fights, the new one takes over your health, and its trick shows', async () => {
   await newFight();
-  for (let i = 0; i < 12; i += 1) { rolls = [0, 0.99]; attack(); }
+  for (let i = 0; i < 17; i += 1) { rolls = [0, 0.99]; attack(); }
   win();
+  takeReward();
   assert.equal(part('swap').children.length, readdirSync(BIRDS).length);
   const pressed = () => part('swap').children.filter((button) => button.attributes['aria-pressed'] === 'true')
     .map((button) => button.textContent);
-  assert.match(pressed().join(), /Frank.*Earth/);
+  assert.match(pressed().join(), /Big Carl.*Water, Temper/);
   wait();
   swapTo('Nugget');
-  assert.match(pressed().join(), /^Nugget.*Fire$/);
+  assert.match(pressed().join(), /^Nugget.*Fire, Temper$/);
   assert.equal(part('bird-name').textContent, 'Nugget');
   assert.equal(bars(), '28 30 0', 'switching heals nothing');
+  swapTo('Gina');
+  assert.match(part('bird-trick').textContent, /^Thief: Gets back 5 health/);
+  swapTo('Nugget');
   press('ArrowUp');
   assert.ok(part('swap').children.includes(document.activeElement), 'the arrows reach the birds');
 
-  fightNext();
+  wait();
+  part('next').click();
   wait();
   assert.equal(bars(), '88 30 100');
   part('move-spell').click();
@@ -495,6 +561,12 @@ test('a fast press after a win does not skip picking a bird', async () => {
   await newGame('?bird=gina');
   wait();
   win();
+  assert.equal(document.activeElement, part('rewards').children[0], 'the keyboard is on the first reward');
+  document.activeElement.click(0); // Enter, too soon
+  assert.equal(part('reward-step').hidden, false, 'the rewards wait a moment');
+  wait();
+  document.activeElement.click(0);
+  assert.equal(part('reward-step').hidden, true);
   const own = part('swap').children.find((button) => button.textContent.includes('Gina'));
   assert.equal(document.activeElement, own, 'the keyboard is on the bird you have, not on Fight');
   document.activeElement.click(0); // Enter
@@ -519,6 +591,7 @@ test('a fast press after a win does not skip picking a bird', async () => {
   win();
   part('next').click();
   assert.equal(part('between').hidden, false, 'it waits after every fight');
+  assert.equal(part('reward-step').hidden, false);
 });
 
 test('a fast tap after a win does not switch your bird', async () => {
@@ -527,10 +600,11 @@ test('a fast tap after a win does not switch your bird', async () => {
   for (let fight = 1; fight <= 2; fight += 1) {
     win();
     assert.equal(part('between').hidden, false);
+    takeReward();
     swapTo('Nugget');
     mock.timers.tick(showFor - 1);
     swapTo('Nugget');
-    assert.equal(part('bird-name').textContent, 'Frank', `too soon after fight ${fight}`);
+    assert.equal(part('bird-name').textContent, 'Big Carl', `too soon after fight ${fight}`);
     assert.equal(grey(), part('swap').children.length);
     mock.timers.tick(1);
     assert.equal(grey(), 0);
@@ -558,6 +632,17 @@ test('six fights in a row win the game', async () => {
   ]);
   assert.equal(line(), 'Old Tree is out!');
   assert.equal(part('end-title').textContent, 'You beat them all!');
-  assert.equal(part('end-art').src, 'art/birds/frank.svg');
+  assert.equal(part('end-art').src, 'art/birds/big-carl.svg');
   assert.equal(part('end').hidden, false);
+});
+
+test('Play again starts a new game, with no rewards', async () => {
+  await newFight();
+  win();
+  wait();
+  part('rewards').children[0].click();
+  assert.equal(part('bird-health').textContent, '140 / 140');
+  await newFight(); // Play again loads the page again
+  assert.equal(part('bird-health').textContent, '100 / 100');
+  assert.equal(part('stage').textContent, 'Fight 1 of 6, in the park');
 });
