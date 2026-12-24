@@ -446,7 +446,7 @@ test('between fights you pick a reward, some health comes back, and mana and ite
   assert.equal(document.activeElement, part('rewards').children[0]);
   takeReward();
   assert.deepEqual([part('reward-step').hidden, part('bird-step').hidden], [true, false]);
-  assert.equal(line(), 'You get back 42 health. Next is Raccoon: 100 health, hits for 11, weak to earth. Pick your bird.');
+  assert.equal(line(), 'You get back 42 health. Next is Raccoon: 100 health, hits for 11, weak to earth. Pick a bird it\'s weak to.');
   assert.equal(part('next').textContent, 'Fight Raccoon');
 
   stoodUp = [];
@@ -520,7 +520,7 @@ test("every pick between fights shows the next foe's health and damage", async (
     win();
     takeReward();
     const { name, health, damage, weakness } = foeOf(next);
-    assert.ok(line().endsWith(`Next is ${name}: ${health} health, hits for ${damage}, weak to ${weakness}. Pick your bird.`), line());
+    assert.ok(line().endsWith(`Next is ${name}: ${health} health, hits for ${damage}, weak to ${weakness}. Pick a bird it's weak to.`), line());
     wait();
     part('next').click();
     wait();

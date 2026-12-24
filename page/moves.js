@@ -107,7 +107,7 @@ function endLine({ result, health }) {
 function nextLine(before) {
   const back = restUp(before, rewards) - before;
   const next = foeOf(index + 1);
-  return `${back > 0 ? `You get back ${back} health. ` : ''}Next is ${next.name}: ${next.health} health, hits for ${next.damage}, weak to ${next.weakness}. Pick your bird.`;
+  return `${back > 0 ? `You get back ${back} health. ` : ''}Next is ${next.name}: ${next.health} health, hits for ${next.damage}, weak to ${next.weakness}. Pick a bird it's weak to.`;
 }
 
 // What to show for a turn, in order. Each part has the words, the numbers for the bars,

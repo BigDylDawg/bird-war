@@ -32,7 +32,7 @@ async function playInFrames(sizes, fights) {
     frame.width = width;
     frame.height = height;
     frame.style.border = 0;
-    frame.src = '/page/battle.html?bird=frank';
+    frame.src = '/page/battle.html?bird=big-carl'; // the longest trick to describe
     document.body.append(frame);
     const find = (id) => frame.contentDocument.querySelector(`#${id}`);
     while (!find('stage')?.textContent) await sleep(100);
