@@ -108,6 +108,8 @@ const win = () => {
   }
   rolls = [];
 };
+// Goes on from picking a bird, once the button works.
+const fightNext = () => { wait(); part('next').click(); };
 
 test('the game starts with the bird you picked against the squirrel', async () => {
   await newGame('?bird=gina');
@@ -268,7 +270,7 @@ test('running ends the game', async () => {
 test('losing ends the game, with the foe that beat you and Play again', async () => {
   await newFight();
   win();
-  part('next').click();
+  fightNext();
   wait();
   while (part('end').hidden) {
     rolls = [0, 0.99]; // you miss, and it hits
@@ -306,10 +308,9 @@ test('between fights some health comes back, and mana and items are full again',
   assert.equal(line(), 'Squirrel is out! You get back 60 health. Next is Raccoon, weak to earth.');
   assert.deepEqual(shown(), ['window', 'panel', 'between']);
   assert.equal(part('next').textContent, 'Fight Raccoon');
-  assert.equal(document.activeElement, part('next'));
 
   stoodUp = [];
-  part('next').click();
+  fightNext();
   part('next').click(); // the second half of a double click
   assert.equal(part('stage').textContent, 'Fight 2 of 6, in the park');
   assert.equal(bars(), '64 30 90');
@@ -336,13 +337,43 @@ test('you can switch birds between fights, and the new one takes over your healt
   press('ArrowUp');
   assert.ok(part('swap').children.includes(document.activeElement), 'the arrows reach the birds');
 
-  part('next').click();
+  fightNext();
   wait();
   assert.equal(bars(), '88 30 90');
   part('move-spell').click();
   assert.match(list()[0].textContent, /Ember/);
   list()[0].click();
   assert.match(line(), /^Nugget casts Ember/);
+});
+
+test('a fast press after a win does not skip picking a bird', async () => {
+  await newGame('?bird=gina');
+  wait();
+  win();
+  const own = part('swap').children.find((button) => button.textContent.includes('Gina'));
+  assert.equal(document.activeElement, own, 'the keyboard is on the bird you have, not on Fight');
+  document.activeElement.click(0); // Enter
+  assert.equal(part('bird-name').textContent, 'Gina');
+  assert.deepEqual(shown(), ['window', 'panel', 'between']);
+
+  part('next').click();
+  mock.timers.tick(showFor - 1);
+  part('next').click();
+  assert.deepEqual(shown(), ['window', 'panel', 'between'], 'Fight waits a moment');
+  assert.equal(part('next').attributes['aria-disabled'], 'true');
+  mock.timers.tick(1);
+  assert.equal(part('next').attributes['aria-disabled'], 'false');
+  document.activeElement.click(0);
+  assert.deepEqual(shown(), ['window', 'panel', 'between'], 'Enter on your bird still only keeps it');
+  press('ArrowDown');
+  assert.equal(document.activeElement, part('next'));
+  document.activeElement.click(0);
+  assert.equal(part('stage').textContent, 'Fight 2 of 6, in the park');
+
+  wait();
+  win();
+  part('next').click();
+  assert.equal(part('between').hidden, false, 'it waits after every fight');
 });
 
 test('six fights in a row win the game', async () => {
@@ -354,7 +385,7 @@ test('six fights in a row win the game', async () => {
     win();
     if (fight === 6) break;
     assert.equal(part('end').hidden, true);
-    part('next').click();
+    fightNext();
     wait();
   }
   assert.deepEqual(seen, [
