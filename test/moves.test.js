@@ -313,7 +313,7 @@ test('between fights some health comes back, and mana and items are full again',
   fightNext();
   part('next').click(); // the second half of a double click
   assert.equal(part('stage').textContent, 'Fight 2 of 6, in the park');
-  assert.equal(bars(), '64 30 90');
+  assert.equal(bars(), '64 30 100');
   assert.deepEqual(new Set(stoodUp), new Set(['bird-art', 'bird-stand-in', 'foe-art', 'foe-stand-in'].map(part)));
   part('move-attack').click(); // too soon
   assert.equal(line(), 'Raccoon is in the way. Pick your move.');
@@ -340,7 +340,7 @@ test('you can switch birds between fights, and the new one takes over your healt
 
   fightNext();
   wait();
-  assert.equal(bars(), '88 30 90');
+  assert.equal(bars(), '88 30 100');
   part('move-spell').click();
   assert.match(list()[0].textContent, /Ember/);
   list()[0].click();
