@@ -1,0 +1,19 @@
+{
+  "bird": "nugget",
+  "foe": "leaf-blower",
+  "rolls": [0.05, 0.5, 0.5, 0.02, 0.6, 0.3, 0.7, 0.4],
+  "start": {
+    "bird": "nugget", "foe": "leaf-blower", "element": "fire",
+    "spells": [{"id":"ember","mana":5,"damage":15},{"id":"blaze","mana":15,"damage":30}],
+    "turn": 0, "health": 100, "mana": 30, "foeHealth": 160, "items": {"seeds":2,"berry":1}, "over": false, "result": null
+  },
+  "turns": [
+    {"turn":1,"pick":{"type":"attack"},"hit":false,"damage":0,"weak":false,"healed":0,"manaBack":0,"foeHit":true,"foeDamage":16,"health":84,"mana":30,"foeHealth":160,"items":{"seeds":2,"berry":1},"over":false,"result":null},
+    {"turn":2,"pick":{"type":"spell","spell":"blaze"},"hit":true,"damage":60,"weak":true,"healed":0,"manaBack":0,"foeHit":true,"foeDamage":16,"health":68,"mana":15,"foeHealth":100,"items":{"seeds":2,"berry":1},"over":false,"result":null},
+    {"turn":3,"pick":{"type":"item","item":"seeds"},"hit":null,"damage":0,"weak":false,"healed":30,"manaBack":0,"foeHit":false,"foeDamage":0,"health":98,"mana":15,"foeHealth":100,"items":{"seeds":1,"berry":1},"over":false,"result":null},
+    {"turn":4,"pick":{"type":"spell","spell":"blaze"},"hit":true,"damage":60,"weak":true,"healed":0,"manaBack":0,"foeHit":true,"foeDamage":16,"health":82,"mana":0,"foeHealth":40,"items":{"seeds":1,"berry":1},"over":false,"result":null},
+    {"turn":5,"pick":{"type":"item","item":"berry"},"hit":null,"damage":0,"weak":false,"healed":0,"manaBack":15,"foeHit":true,"foeDamage":16,"health":66,"mana":15,"foeHealth":40,"items":{"seeds":1,"berry":0},"over":false,"result":null},
+    {"turn":6,"pick":{"type":"attack"},"hit":true,"damage":10,"weak":false,"healed":0,"manaBack":0,"foeHit":true,"foeDamage":16,"health":50,"mana":15,"foeHealth":30,"items":{"seeds":1,"berry":0},"over":false,"result":null},
+    {"turn":7,"pick":{"type":"spell","spell":"ember"},"hit":true,"damage":30,"weak":true,"healed":0,"manaBack":0,"foeHit":null,"foeDamage":0,"health":50,"mana":10,"foeHealth":0,"items":{"seeds":1,"berry":0},"over":true,"result":"won"}
+  ]
+}

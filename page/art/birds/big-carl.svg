@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <title>Big Carl</title>
+  <defs>
+    <clipPath id="big-carl-1"><path d="M140 330L140 366L128 396L196 396Q202 386 190 380L156 364L156 330Z"/></clipPath>
+    <clipPath id="big-carl-2"><path d="M220 330L220 366L208 396L276 396Q282 386 270 380L236 364L236 330Z"/></clipPath>
+    <clipPath id="big-carl-3"><path d="M92 236C126 180 240 170 282 214C322 260 304 336 244 356C180 374 104 362 74 322C60 296 70 262 92 236Z"/></clipPath>
+    <clipPath id="big-carl-4"><path d="M190 226C202 188 192 164 194 130C198 88 236 68 274 76C306 84 320 106 312 128C304 150 278 152 264 164C254 188 274 214 284 244C256 264 208 256 190 226Z"/></clipPath>
+    <clipPath id="big-carl-5"><path d="M298 104L358 102L344 158L284 146Z"/></clipPath>
+    <clipPath id="big-carl-6"><path d="M280 142C308 142 342 150 356 166C330 182 298 174 272 156Z"/></clipPath>
+    <clipPath id="big-carl-7"><path d="M302 80C336 70 370 82 386 106C360 110 336 110 300 114Z"/></clipPath>
+    <clipPath id="big-carl-8"><path d="M206 66L222 8Q230 2 240 7L282 56Z"/></clipPath>
+    <clipPath id="big-carl-9"><path d="M188 74L292 46Q300 46 302 56Q302 64 294 68L194 94Q184 94 182 84Q182 76 188 74Z"/></clipPath>
+    <clipPath id="big-carl-10"><path d="M176 232C120 196 66 130 36 34C18 54 12 78 20 100C4 112 4 136 18 150C4 166 10 188 28 196C22 216 38 236 58 240C64 260 86 270 104 268C140 296 184 280 176 232Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1d1626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Far wing says stop -->
+    <path fill="#664936" d="M250 214C290 186 336 184 382 172C396 186 392 202 378 208C390 222 382 238 366 240C372 256 358 268 340 264C324 288 280 296 254 284Z"/>
+
+    <!-- Tail and legs -->
+    <path fill="#40394e" d="M100 300L28 306L42 324L30 340L56 346L120 350Z"/>
+    <path fill="#5a5470" stroke="none" d="M140 330L140 366L128 396L196 396Q202 386 190 380L156 364L156 330Z"/>
+    <g clip-path="url(#big-carl-1)" stroke="none">
+      <path fill="#403b52" d="M118 330H147V376L208 392V400H118Z"/>
+    </g>
+    <path d="M140 330L140 366L128 396L196 396Q202 386 190 380L156 364L156 330Z"/>
+    <path d="M156 378L166 392"/>
+    <path fill="#5a5470" stroke="none" d="M220 330L220 366L208 396L276 396Q282 386 270 380L236 364L236 330Z"/>
+    <g clip-path="url(#big-carl-2)" stroke="none">
+      <path fill="#403b52" d="M198 330H227V376L288 392V400H198Z"/>
+    </g>
+    <path d="M220 330L220 366L208 396L276 396Q282 386 270 380L236 364L236 330Z"/>
+    <path d="M236 378L246 392"/>
+
+    <!-- Body -->
+    <path fill="#93704f" stroke="none" d="M92 236C126 180 240 170 282 214C322 260 304 336 244 356C180 374 104 362 74 322C60 296 70 262 92 236Z"/>
+    <g clip-path="url(#big-carl-3)" stroke="none">
+      <path fill="#e3cda6" d="M250 180C240 250 250 320 200 380H330V180Z"/>
+      <path fill="#6d5039" d="M60 300C120 340 190 340 226 316C214 340 204 350 190 380H50Z"/>
+      <path fill="#bfa479" d="M226 318C270 316 300 280 310 240L330 380H180Z"/>
+    </g>
+    <path d="M92 236C126 180 240 170 282 214C322 260 304 336 244 356C180 374 104 362 74 322C60 296 70 262 92 236Z"/>
+
+    <!-- Neck and head -->
+    <path fill="#4b4a66" stroke="none" d="M190 226C202 188 192 164 194 130C198 88 236 68 274 76C306 84 320 106 312 128C304 150 278 152 264 164C254 188 274 214 284 244C256 264 208 256 190 226Z"/>
+    <g clip-path="url(#big-carl-4)" stroke="none">
+      <path fill="#33324a" d="M210 260C250 230 236 190 246 160C262 140 300 140 330 110V270H210Z"/>
+      <path fill="#f8f4ea" d="M226 160C214 126 226 106 246 108C262 122 264 146 252 168Z"/>
+    </g>
+    <path d="M190 226C202 188 192 164 194 130C198 88 236 68 274 76C306 84 320 106 312 128C304 150 278 152 264 164C254 188 274 214 284 244C256 264 208 256 190 226Z"/>
+
+    <!-- Hissing beak -->
+    <path fill="#c93a45" stroke="none" d="M298 104L358 102L344 158L284 146Z"/>
+    <g clip-path="url(#big-carl-5)" stroke="none">
+      <path fill="#ff8c94" d="M290 150C300 124 332 122 350 132V170H290Z"/>
+      <path fill="#f8f4ea" d="M306 100L314 122L322 100L330 122L338 100L346 118L352 98Z"/>
+    </g>
+    <path d="M298 104L358 102L344 158L284 146Z"/>
+    <path fill="#5a5470" stroke="none" d="M280 142C308 142 342 150 356 166C330 182 298 174 272 156Z"/>
+    <g clip-path="url(#big-carl-6)" stroke="none">
+      <path fill="#403b52" d="M270 156C300 160 330 164 360 162V190H270Z"/>
+    </g>
+    <path d="M280 142C308 142 342 150 356 166C330 182 298 174 272 156Z"/>
+    <path fill="#5a5470" stroke="none" d="M302 80C336 70 370 82 386 106C360 110 336 110 300 114Z"/>
+    <g clip-path="url(#big-carl-7)" stroke="none">
+      <path fill="#403b52" d="M296 104C330 92 360 94 392 104V120H296Z"/>
+    </g>
+    <path d="M302 80C336 70 370 82 386 106C360 110 336 110 300 114Z"/>
+
+    <!-- Eye -->
+    <path fill="#ffe36b" d="M253 106A19 19 0 1 1 291 106A19 19 0 1 1 253 106Z"/>
+    <path fill="#1d1626" stroke="none" d="M270 108A8 8 0 1 1 286 108A8 8 0 1 1 270 108Z"/>
+    <path fill="#fff" stroke="none" d="M278.24 105.2A2.56 2.56 0 1 1 283.36 105.2A2.56 2.56 0 1 1 278.24 105.2Z"/>
+    <path fill="#33324a" d="M240 82L304 100L300 110L240 96Z"/>
+
+    <!-- Traffic cone, worn as a crown -->
+    <path fill="#ff7a2f" stroke="none" d="M206 66L222 8Q230 2 240 7L282 56Z"/>
+    <g clip-path="url(#big-carl-8)" stroke="none">
+      <path fill="#d1531a" d="M236 0L262 70H300V0Z"/>
+      <path fill="#f8f4ea" d="M200 48L276 28L284 42L196 66Z"/>
+    </g>
+    <path d="M206 66L222 8Q230 2 240 7L282 56Z"/>
+    <path fill="#ff7a2f" stroke="none" d="M188 74L292 46Q300 46 302 56Q302 64 294 68L194 94Q184 94 182 84Q182 76 188 74Z"/>
+    <g clip-path="url(#big-carl-9)" stroke="none">
+      <path fill="#d1531a" d="M180 92L304 58V110H180Z"/>
+    </g>
+    <path d="M188 74L292 46Q300 46 302 56Q302 64 294 68L194 94Q184 94 182 84Q182 76 188 74Z"/>
+
+    <!-- Near wing -->
+    <path fill="#a9835d" stroke="none" d="M176 232C120 196 66 130 36 34C18 54 12 78 20 100C4 112 4 136 18 150C4 166 10 188 28 196C22 216 38 236 58 240C64 260 86 270 104 268C140 296 184 280 176 232Z"/>
+    <g clip-path="url(#big-carl-10)" stroke="none">
+      <path fill="#6d5039" d="M0 150C60 190 130 250 190 230V310H0Z"/>
+      <path fill="#6d5039" d="M10 20L40 20L60 100L0 130Z"/>
+    </g>
+    <path d="M176 232C120 196 66 130 36 34C18 54 12 78 20 100C4 112 4 136 18 150C4 166 10 188 28 196C22 216 38 236 58 240C64 260 86 270 104 268C140 296 184 280 176 232Z"/>
+    <path d="M24 102L76 140M22 152L84 182M32 198L98 216"/>
+  </g>
+</svg>

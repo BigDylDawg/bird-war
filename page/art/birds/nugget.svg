@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <title>Nugget</title>
+  <defs>
+    <clipPath id="nugget-1"><path d="M104 262C64 252 44 220 50 184C66 190 74 198 78 206C78 186 90 170 106 164C114 200 124 226 140 250Z"/></clipPath>
+    <clipPath id="nugget-2"><path d="M140 330L140 370L120 386Q116 396 128 396L184 396Q194 393 186 384L156 368L156 330Z"/></clipPath>
+    <clipPath id="nugget-3"><path d="M196 168C172 146 184 122 206 134C204 104 236 100 242 128C256 108 284 122 274 160Z"/></clipPath>
+    <clipPath id="nugget-4"><path d="M242 326H258V372H242Z"/></clipPath>
+    <clipPath id="nugget-5"><path d="M96 218C112 250 146 256 170 236C192 214 178 188 194 166C214 140 266 140 284 170C300 200 286 230 294 262C302 318 252 354 192 354C126 354 84 322 82 274C82 250 86 232 96 218Z"/></clipPath>
+    <clipPath id="nugget-6"><path d="M280 176C304 178 320 190 326 202C312 212 296 212 276 210Z"/></clipPath>
+    <clipPath id="nugget-7"><path d="M124 270C150 246 196 252 214 280C226 270 240 276 236 290C244 298 236 312 224 310C200 336 116 326 124 270Z"/></clipPath>
+    <clipPath id="nugget-8"><path d="M196 366L300 366L290 396L206 396Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1d1626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Tail -->
+    <path fill="#e8772e" stroke="none" d="M104 262C64 252 44 220 50 184C66 190 74 198 78 206C78 186 90 170 106 164C114 200 124 226 140 250Z"/>
+    <g clip-path="url(#nugget-1)" stroke="none">
+      <path fill="#b8531a" d="M40 220C80 240 110 220 116 170L150 160V270H40Z"/>
+    </g>
+    <path d="M104 262C64 252 44 220 50 184C66 190 74 198 78 206C78 186 90 170 106 164C114 200 124 226 140 250Z"/>
+    <path fill="#f0b03f" stroke="none" d="M140 330L140 370L120 386Q116 396 128 396L184 396Q194 393 186 384L156 368L156 330Z"/>
+    <g clip-path="url(#nugget-2)" stroke="none">
+      <path fill="#c17f22" d="M108 330H147V380L198 392V400H108Z"/>
+    </g>
+    <path d="M140 330L140 370L120 386Q116 396 128 396L184 396Q194 393 186 384L156 368L156 330Z"/>
+    <path d="M154 383L162 392"/>
+
+    <!-- Comb -->
+    <path fill="#e0413f" stroke="none" d="M196 168C172 146 184 122 206 134C204 104 236 100 242 128C256 108 284 122 274 160Z"/>
+    <g clip-path="url(#nugget-3)" stroke="none">
+      <path fill="#a82a33" d="M180 154C220 140 260 144 290 130V180H180Z"/>
+    </g>
+    <path d="M196 168C172 146 184 122 206 134C204 104 236 100 242 128C256 108 284 122 274 160Z"/>
+    <path fill="#f0b03f" stroke="none" d="M242 326H258V372H242Z"/>
+    <g clip-path="url(#nugget-4)" stroke="none">
+      <path fill="#c17f22" d="M240 320H249V380H240Z"/>
+    </g>
+    <path d="M242 326H258V372H242Z"/>
+
+    <!-- Body and head -->
+    <path fill="#ffc048" stroke="none" d="M96 218C112 250 146 256 170 236C192 214 178 188 194 166C214 140 266 140 284 170C300 200 286 230 294 262C302 318 252 354 192 354C126 354 84 322 82 274C82 250 86 232 96 218Z"/>
+    <g clip-path="url(#nugget-5)" stroke="none">
+      <path fill="#d98d22" d="M70 280C130 340 250 330 262 260C266 230 256 220 270 200L310 190V370H70Z"/>
+    </g>
+    <path d="M96 218C112 250 146 256 170 236C192 214 178 188 194 166C214 140 266 140 284 170C300 200 286 230 294 262C302 318 252 354 192 354C126 354 84 322 82 274C82 250 86 232 96 218Z"/>
+
+    <!-- Beak -->
+    <path fill="#e0413f" d="M274 218C294 220 298 250 280 252C262 250 260 228 274 218Z"/>
+    <path fill="#c17f22" d="M280 204L306 210L278 224Z"/>
+    <path fill="#f28a2e" stroke="none" d="M280 176C304 178 320 190 326 202C312 212 296 212 276 210Z"/>
+    <g clip-path="url(#nugget-6)" stroke="none">
+      <path fill="#c4611c" d="M270 198L330 194V220H270Z"/>
+    </g>
+    <path d="M280 176C304 178 320 190 326 202C312 212 296 212 276 210Z"/>
+
+    <!-- Eye -->
+    <path fill="#fff" d="M223 186A25 25 0 1 1 273 186A25 25 0 1 1 223 186Z"/>
+    <path fill="#1d1626" stroke="none" d="M246 181A8 8 0 1 1 262 181A8 8 0 1 1 246 181Z"/>
+    <path fill="#fff" stroke="none" d="M254.24 178.2A2.56 2.56 0 1 1 259.36 178.2A2.56 2.56 0 1 1 254.24 178.2Z"/>
+    <path d="M228 148L252 142"/>
+
+    <!-- Wing -->
+    <path fill="#ffd27a" stroke="none" d="M124 270C150 246 196 252 214 280C226 270 240 276 236 290C244 298 236 312 224 310C200 336 116 326 124 270Z"/>
+    <g clip-path="url(#nugget-7)" stroke="none">
+      <path fill="#d98d22" d="M110 296C160 316 210 306 226 280L250 270V340H110Z"/>
+    </g>
+    <path d="M124 270C150 246 196 252 214 280C226 270 240 276 236 290C244 298 236 312 224 310C200 336 116 326 124 270Z"/>
+
+    <!-- Dipping sauce -->
+    <path fill="#fff" stroke="none" d="M196 366L300 366L290 396L206 396Z"/>
+    <g clip-path="url(#nugget-8)" stroke="none">
+      <path fill="#cfc9da" d="M190 386H270V360H310V400H190Z"/>
+    </g>
+    <path d="M196 366L300 366L290 396L206 396Z"/>
+    <path fill="#e0413f" d="M192 362Q192 354 202 354H294Q304 354 304 362Q304 372 294 372H202Q192 372 192 362Z"/>
+  </g>
+</svg>

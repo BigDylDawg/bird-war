@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <title>Squirrel</title>
+  <defs>
+    <clipPath id="squirrel-1"><path d="M236 382C330 396 384 344 360 284C346 246 372 226 384 190C388 126 322 96 274 120C232 144 240 204 264 234C284 264 268 310 236 330Z"/></clipPath>
+    <clipPath id="squirrel-2"><path d="M206 214C160 230 136 280 142 330C146 372 180 390 220 390L262 390C296 366 292 300 268 250C252 222 232 210 206 214Z"/></clipPath>
+    <clipPath id="squirrel-3"><path d="M120 188C122 154 150 130 190 128C234 128 262 158 258 198C254 234 214 246 180 242C150 242 122 232 108 214C98 202 106 190 120 188Z"/></clipPath>
+    <clipPath id="squirrel-4"><path d="M188 140L200 78L234 140Z"/></clipPath>
+    <clipPath id="squirrel-5"><path d="M262 396H150Q132 394 138 378C160 362 226 360 262 372Z"/></clipPath>
+    <clipPath id="squirrel-6"><path d="M92 288C92 330 112 346 126 354C140 344 158 326 156 288Z"/></clipPath>
+    <clipPath id="squirrel-7"><path d="M82 290C80 262 104 250 126 250C150 250 170 264 166 290Q124 302 82 290Z"/></clipPath>
+    <clipPath id="squirrel-8"><path d="M232 260C208 254 176 276 152 296C140 304 142 322 156 324C160 334 174 334 182 326C214 320 256 292 232 260Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1d1626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Tail -->
+    <path fill="#d9783a" stroke="none" d="M236 382C330 396 384 344 360 284C346 246 372 226 384 190C388 126 322 96 274 120C232 144 240 204 264 234C284 264 268 310 236 330Z"/>
+    <g clip-path="url(#squirrel-1)" stroke="none">
+      <path fill="#a65225" d="M240 340C300 330 320 280 300 240C330 220 350 170 340 120L400 100V400H240Z"/>
+      <path fill="#f4ddb5" d="M260 100C300 104 330 130 322 160C300 150 280 150 256 162Z"/>
+    </g>
+    <path d="M236 382C330 396 384 344 360 284C346 246 372 226 384 190C388 126 322 96 274 120C232 144 240 204 264 234C284 264 268 310 236 330Z"/>
+    <path d="M300 172C322 186 318 206 304 220"/>
+
+    <!-- Far ear -->
+    <path fill="#a65225" d="M156 152L146 96L188 132Z"/>
+
+    <!-- Body -->
+    <path fill="#d9783a" stroke="none" d="M206 214C160 230 136 280 142 330C146 372 180 390 220 390L262 390C296 366 292 300 268 250C252 222 232 210 206 214Z"/>
+    <g clip-path="url(#squirrel-2)" stroke="none">
+      <path fill="#f4ddb5" d="M190 200C150 260 160 350 200 400H120V200Z"/>
+      <path fill="#a65225" d="M200 400C260 380 262 300 236 230L310 220V400Z"/>
+    </g>
+    <path d="M206 214C160 230 136 280 142 330C146 372 180 390 220 390L262 390C296 366 292 300 268 250C252 222 232 210 206 214Z"/>
+
+    <!-- Head -->
+    <path fill="#d9783a" stroke="none" d="M120 188C122 154 150 130 190 128C234 128 262 158 258 198C254 234 214 246 180 242C150 242 122 232 108 214C98 202 106 190 120 188Z"/>
+    <g clip-path="url(#squirrel-3)" stroke="none">
+      <path fill="#a65225" d="M150 250C210 240 240 210 240 150L280 140V260H150Z"/>
+      <path fill="#f4ddb5" d="M90 206C130 196 170 206 182 226C184 240 170 250 150 252H90Z"/>
+    </g>
+    <path d="M120 188C122 154 150 130 190 128C234 128 262 158 258 198C254 234 214 246 180 242C150 242 122 232 108 214C98 202 106 190 120 188Z"/>
+    <path fill="#d9783a" stroke="none" d="M188 140L200 78L234 140Z"/>
+    <g clip-path="url(#squirrel-4)" stroke="none">
+      <path fill="#a65225" d="M208 80L240 80V150H214Z"/>
+    </g>
+    <path d="M188 140L200 78L234 140Z"/>
+    <path fill="#1d1626" stroke="none" d="M96 200C98 184 122 184 126 198C122 210 102 212 96 200Z"/>
+    <path fill="#fff" d="M124 224L148 228L144 252L126 248Z"/>
+    <path d="M112 218C130 230 154 232 172 222"/>
+    <path fill="#fff" d="M151 178A19 19 0 1 1 189 178A19 19 0 1 1 151 178Z"/>
+    <path fill="#1d1626" stroke="none" d="M156 180A8 8 0 1 1 172 180A8 8 0 1 1 156 180Z"/>
+    <path fill="#fff" stroke="none" d="M164.24 177.2A2.56 2.56 0 1 1 169.36 177.2A2.56 2.56 0 1 1 164.24 177.2Z"/>
+    <path fill="#a65225" d="M138 160L142 148L196 156L194 168Z"/>
+
+    <!-- Foot -->
+    <path fill="#d9783a" stroke="none" d="M262 396H150Q132 394 138 378C160 362 226 360 262 372Z"/>
+    <g clip-path="url(#squirrel-5)" stroke="none">
+      <path fill="#a65225" d="M130 384H270V400H130Z"/>
+    </g>
+    <path d="M262 396H150Q132 394 138 378C160 362 226 360 262 372Z"/>
+    <path d="M158 380L152 392"/>
+
+    <!-- Acorn, ready to throw -->
+    <path fill="#d9a441" stroke="none" d="M92 288C92 330 112 346 126 354C140 344 158 326 156 288Z"/>
+    <g clip-path="url(#squirrel-6)" stroke="none">
+      <path fill="#a87722" d="M128 280H170V360H122Z"/>
+    </g>
+    <path d="M92 288C92 330 112 346 126 354C140 344 158 326 156 288Z"/>
+    <path fill="#8a5a34" stroke="none" d="M82 290C80 262 104 250 126 250C150 250 170 264 166 290Q124 302 82 290Z"/>
+    <g clip-path="url(#squirrel-7)" stroke="none">
+      <path fill="#643d22" d="M130 246H180V300H126Z"/>
+    </g>
+    <path d="M82 290C80 262 104 250 126 250C150 250 170 264 166 290Q124 302 82 290Z"/>
+    <path d="M124 250L122 236"/>
+
+    <!-- Arm -->
+    <path fill="#d9783a" stroke="none" d="M232 260C208 254 176 276 152 296C140 304 142 322 156 324C160 334 174 334 182 326C214 320 256 292 232 260Z"/>
+    <g clip-path="url(#squirrel-8)" stroke="none">
+      <path fill="#a65225" d="M150 326C190 316 220 300 226 262L260 250V340H150Z"/>
+    </g>
+    <path d="M232 260C208 254 176 276 152 296C140 304 142 322 156 324C160 334 174 334 182 326C214 320 256 292 232 260Z"/>
+  </g>
+</svg>

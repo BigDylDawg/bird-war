@@ -1,0 +1,67 @@
+// The foes for turn-based fights, from easy to very hard. What each field means
+// is in RULES.md ("Foes"), and test/foes.test.js checks every foe against it.
+//
+// test/turns.test.js plays 1,000 fights against the squirrel and the old tree,
+// so changing their numbers can fail there.
+export const FOES = [
+  {
+    id: 'squirrel',
+    name: 'Squirrel',
+    look: '🐿️',
+    health: 50,
+    damage: 6,
+    element: 'wind',
+    weakness: 'fire',
+    missChance: 20,
+  },
+  {
+    id: 'raccoon',
+    name: 'Raccoon',
+    look: '🦝',
+    health: 90,
+    damage: 10,
+    element: 'water',
+    weakness: 'earth',
+    missChance: 15,
+  },
+  {
+    id: 'shopping-cart',
+    name: 'Shopping Cart',
+    look: '🛒',
+    health: 140,
+    damage: 14,
+    element: 'earth',
+    weakness: 'wind',
+    missChance: 10,
+  },
+  {
+    id: 'leaf-blower',
+    name: 'Leaf Blower',
+    look: '🍃',
+    health: 160,
+    damage: 16,
+    element: 'wind',
+    weakness: 'fire',
+    missChance: 10,
+  },
+  {
+    id: 'cat',
+    name: 'Cat',
+    look: '🐈',
+    health: 220,
+    damage: 18,
+    element: 'fire',
+    weakness: 'water',
+    missChance: 15,
+  },
+  {
+    id: 'old-tree',
+    name: 'Old Tree',
+    look: '🌳',
+    health: 240,
+    damage: 18,
+    element: 'earth',
+    weakness: 'wind',
+    missChance: 8,
+  },
+];

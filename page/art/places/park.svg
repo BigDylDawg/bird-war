@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <title>Park</title>
+  <defs>
+    <clipPath id="park-1"><path d="M712 556H888V600H712Z"/></clipPath>
+    <clipPath id="park-2"><path d="M738 556L748 448H852L862 556Z"/></clipPath>
+    <clipPath id="park-3"><path d="M730 424H870V452H730Z"/></clipPath>
+    <clipPath id="park-4"><path d="M716 396L758 356C770 320 800 312 808 286C804 250 836 232 860 244C872 250 878 260 878 268L904 280L876 288C874 306 878 320 880 336C882 380 850 408 806 406C780 406 762 398 750 388L722 410Z"/></clipPath>
+    <clipPath id="park-5"><path d="M-20 600C20 580 30 480 24 300L-20 180V60H110C130 180 100 300 112 440C118 530 130 580 172 600Z"/></clipPath>
+    <clipPath id="park-6"><path d="M-20 -20H420C446 20 420 66 380 66C376 110 320 126 288 104C272 160 200 170 170 134C140 180 70 184 48 150C30 170 0 172 -20 160Z"/></clipPath>
+    <clipPath id="park-7"><path d="M1480 600V220H1500V600Z"/></clipPath>
+    <clipPath id="park-8"><path d="M1452 130H1528L1514 222H1466Z"/></clipPath>
+    <clipPath id="park-9"><path d="M1440 130Q1446 96 1490 90Q1534 96 1540 130Z"/></clipPath>
+    <clipPath id="park-10"><path d="M1524 470H1620V600H1536Z"/></clipPath>
+    <clipPath id="park-11"><path d="M1404 600C1390 560 1426 536 1448 550C1456 520 1500 520 1506 552C1530 548 1540 580 1530 600Z"/></clipPath>
+    <clipPath id="park-12"><path d="M150 600C140 566 168 550 186 560C196 536 230 540 234 566C254 566 262 584 256 600Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1d1626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Sky -->
+    <path fill="#d8eef2" stroke="none" d="M0 0H1600V900H0Z"/>
+    <path fill="#fdf3cf" stroke="none" d="M1068 130A62 62 0 1 1 1192 130A62 62 0 1 1 1068 130Z"/>
+    <path fill="#f3fafa" stroke="none" d="M330 170C340 130 400 130 412 156C440 132 490 148 490 180H320Q318 172 330 170Z"/>
+    <path fill="#f3fafa" stroke="none" d="M930 90C940 62 984 60 996 82C1020 66 1056 78 1056 104H916Q916 92 930 90Z"/>
+
+    <!-- Far town and hills -->
+    <path fill="#c3dce0" stroke="none" d="M430 420V300H480V270H530V320H570V240H590V210H610V240H630V340H690V290H750V420ZM1000 420V310H1050V260H1110V330H1160V290H1220V420Z"/>
+    <path fill="#b5d8bf" stroke="none" d="M0 380C200 290 420 320 620 370C860 300 1140 300 1330 350C1440 320 1540 330 1600 350V600H0Z"/>
+
+    <!-- Trees across the park -->
+    <path fill="#7fb488" stroke="none" d="M-20 620V420Q35 354 90 400Q145 354 200 415Q255 349 310 395Q365 349 420 420Q475 364 530 410Q585 364 640 430Q695 374 750 420Q805 364 860 410Q915 364 970 425Q1025 354 1080 400Q1135 354 1190 415Q1245 349 1300 395Q1355 349 1410 410Q1465 354 1520 400Q1575 354 1630 415V620Z"/>
+    <path fill="#598d5c" stroke="none" d="M-60 640V470Q10 400 80 450Q150 400 220 462Q290 396 360 446Q430 396 500 468Q570 418 640 480Q710 424 780 474Q850 410 920 460Q990 398 1060 448Q1130 398 1200 466Q1270 400 1340 450Q1410 400 1480 460Q1550 410 1620 470V640Z"/>
+
+    <!-- Grass -->
+    <path fill="#5d8c3f" stroke="none" d="M0 576C300 556 600 562 800 566C1100 558 1400 560 1600 574V900H0Z"/>
+    <path fill="#548238" stroke="none" d="M0 690C260 660 520 700 760 676C1060 650 1320 700 1600 668V900H0Z"/>
+    <path fill="#8f7b4e" stroke="none" d="M560 900C640 780 700 690 716 600H884C900 690 960 780 1040 900Z"/>
+    <path fill="#7f6c43" stroke="none" d="M880 900C850 780 830 680 826 600H884C900 690 960 780 1040 900Z"/>
+    <path fill="#48742f" stroke="none" d="M120 760L126 734L136 754L146 726L154 754L166 736L170 760Z"/>
+    <path fill="#48742f" stroke="none" d="M300 850L306 824L316 844L326 816L334 844L346 826L350 850Z"/>
+    <path fill="#48742f" stroke="none" d="M470 720L476 694L486 714L496 686L504 714L516 696L520 720Z"/>
+    <path fill="#48742f" stroke="none" d="M1130 740L1136 714L1146 734L1156 706L1164 734L1176 716L1180 740Z"/>
+    <path fill="#48742f" stroke="none" d="M1290 840L1296 814L1306 834L1316 806L1324 834L1336 816L1340 840Z"/>
+    <path fill="#48742f" stroke="none" d="M1480 750L1486 724L1496 744L1506 716L1514 744L1526 726L1530 750Z"/>
+
+    <!-- Statue of a very important pigeon -->
+    <path fill="#aab0bd" stroke="none" d="M712 556H888V600H712Z"/>
+    <g clip-path="url(#park-1)" stroke="none">
+      <path fill="#7f8697" d="M800 540H900V610H800Z"/>
+    </g>
+    <path d="M712 556H888V600H712Z"/>
+    <path fill="#c3c8d2" stroke="none" d="M738 556L748 448H852L862 556Z"/>
+    <g clip-path="url(#park-2)" stroke="none">
+      <path fill="#8f96a6" d="M806 440H870V560H812Z"/>
+    </g>
+    <path d="M738 556L748 448H852L862 556Z"/>
+    <path fill="#aab0bd" stroke="none" d="M730 424H870V452H730Z"/>
+    <g clip-path="url(#park-3)" stroke="none">
+      <path fill="#7f8697" d="M810 410H890V460H810Z"/>
+    </g>
+    <path d="M730 424H870V452H730Z"/>
+    <path fill="#d9a441" d="M770 480H830V514H770Z"/>
+    <path fill="#8aa79a" d="M790 400H804V424H790Z"/>
+    <path fill="#8aa79a" d="M824 400H838V424H824Z"/>
+    <path fill="#a9c4b6" stroke="none" d="M716 396L758 356C770 320 800 312 808 286C804 250 836 232 860 244C872 250 878 260 878 268L904 280L876 288C874 306 878 320 880 336C882 380 850 408 806 406C780 406 762 398 750 388L722 410Z"/>
+    <g clip-path="url(#park-4)" stroke="none">
+      <path fill="#7d9c8d" d="M730 400C800 400 850 360 850 310C848 280 850 260 860 236L910 240V420H730Z"/>
+    </g>
+    <path d="M716 396L758 356C770 320 800 312 808 286C804 250 836 232 860 244C872 250 878 260 878 268L904 280L876 288C874 306 878 320 880 336C882 380 850 408 806 406C780 406 762 398 750 388L722 410Z"/>
+    <path d="M768 352C800 340 824 352 826 372C812 384 790 386 768 382"/>
+    <path fill="#1d1626" stroke="none" d="M844 268A6 6 0 1 1 856 268A6 6 0 1 1 844 268Z"/>
+
+    <!-- Big tree on the left -->
+    <path fill="#a8703f" stroke="none" d="M-20 600C20 580 30 480 24 300L-20 180V60H110C130 180 100 300 112 440C118 530 130 580 172 600Z"/>
+    <g clip-path="url(#park-5)" stroke="none">
+      <path fill="#7a4c28" d="M60 610C90 480 60 300 90 60H190V610Z"/>
+    </g>
+    <path d="M-20 600C20 580 30 480 24 300L-20 180V60H110C130 180 100 300 112 440C118 530 130 580 172 600Z"/>
+    <path d="M38 380C54 396 54 420 42 436M50 500V540"/>
+    <path fill="#7fb04a" stroke="none" d="M-20 -20H420C446 20 420 66 380 66C376 110 320 126 288 104C272 160 200 170 170 134C140 180 70 184 48 150C30 170 0 172 -20 160Z"/>
+    <g clip-path="url(#park-6)" stroke="none">
+      <path fill="#567f30" d="M-20 100C60 130 130 110 160 80C200 110 260 90 280 50C330 70 380 40 392 -20H460V200H-20Z"/>
+    </g>
+    <path d="M-20 -20H420C446 20 420 66 380 66C376 110 320 126 288 104C272 160 200 170 170 134C140 180 70 184 48 150C30 170 0 172 -20 160Z"/>
+    <path d="M90 60Q110 78 130 62M230 40Q250 56 268 40"/>
+
+    <!-- Lamp, bin and bush on the right -->
+    <path fill="#565270" stroke="none" d="M1480 600V220H1500V600Z"/>
+    <g clip-path="url(#park-7)" stroke="none">
+      <path fill="#403b52" d="M1490 200H1510V610H1490Z"/>
+    </g>
+    <path d="M1480 600V220H1500V600Z"/>
+    <path fill="#565270" d="M1456 600Q1456 572 1490 572Q1524 572 1524 600Z"/>
+    <path fill="#ffe9a0" stroke="none" d="M1452 130H1528L1514 222H1466Z"/>
+    <g clip-path="url(#park-8)" stroke="none">
+      <path fill="#f0c95a" d="M1490 120H1540V230H1496Z"/>
+    </g>
+    <path d="M1452 130H1528L1514 222H1466Z"/>
+    <path fill="#565270" stroke="none" d="M1440 130Q1446 96 1490 90Q1534 96 1540 130Z"/>
+    <g clip-path="url(#park-9)" stroke="none">
+      <path fill="#403b52" d="M1492 80H1552V140H1492Z"/>
+    </g>
+    <path d="M1440 130Q1446 96 1490 90Q1534 96 1540 130Z"/>
+    <path fill="#4fae8a" stroke="none" d="M1524 470H1620V600H1536Z"/>
+    <g clip-path="url(#park-10)" stroke="none">
+      <path fill="#2f7d61" d="M1578 460H1638V610H1578Z"/>
+    </g>
+    <path d="M1524 470H1620V600H1536Z"/>
+    <path fill="#4fae8a" d="M1512 446H1620V474H1512Z"/>
+    <path d="M1558 496V574M1590 496V574"/>
+    <path fill="#f4ead2" d="M1530 446C1536 420 1560 416 1572 430C1590 410 1616 420 1620 446Z"/>
+    <path fill="#7fb04a" stroke="none" d="M1404 600C1390 560 1426 536 1448 550C1456 520 1500 520 1506 552C1530 548 1540 580 1530 600Z"/>
+    <g clip-path="url(#park-11)" stroke="none">
+      <path fill="#567f30" d="M1400 600C1440 600 1490 590 1502 540L1550 540V610H1400Z"/>
+    </g>
+    <path d="M1404 600C1390 560 1426 536 1448 550C1456 520 1500 520 1506 552C1530 548 1540 580 1530 600Z"/>
+    <path fill="#7fb04a" stroke="none" d="M150 600C140 566 168 550 186 560C196 536 230 540 234 566C254 566 262 584 256 600Z"/>
+    <g clip-path="url(#park-12)" stroke="none">
+      <path fill="#567f30" d="M150 600C190 602 224 590 232 556H270V610H150Z"/>
+    </g>
+    <path d="M150 600C140 566 168 550 186 560C196 536 230 540 234 566C254 566 262 584 256 600Z"/>
+  </g>
+</svg>

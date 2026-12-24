@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <title>Craig</title>
+  <defs>
+    <clipPath id="craig-1"><path d="M168 316L168 370L148 386Q144 396 156 396L212 396Q222 393 214 384L184 368L184 316Z"/></clipPath>
+    <clipPath id="craig-2"><path d="M228 316L228 370L208 386Q204 396 216 396L272 396Q282 393 274 384L244 368L244 316Z"/></clipPath>
+    <clipPath id="craig-3"><path d="M92 292C112 234 164 216 190 178C178 172 170 164 168 152L194 150C184 140 182 128 184 118L208 124C204 110 208 98 214 90L232 104C262 78 316 86 326 128C330 156 312 178 318 204L304 206L312 226L298 230C300 290 246 344 176 340C136 338 108 324 92 292Z"/></clipPath>
+    <clipPath id="craig-4"><path d="M358 252H374V322H350V306H358V294H350V280H358Z"/></clipPath>
+    <clipPath id="craig-5"><path d="M341 232A25 25 0 1 1 391 232A25 25 0 1 1 341 232Z"/></clipPath>
+    <clipPath id="craig-6"><path d="M318 102C356 94 388 120 394 160C376 150 346 152 314 154Z"/></clipPath>
+    <clipPath id="craig-7"><path d="M146 214C196 200 240 226 232 262C222 306 150 340 60 350L84 328L48 326L76 306L44 296C92 280 108 226 146 214Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1d1626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Tail and legs -->
+    <path fill="#343860" d="M136 270L16 330L34 342L24 360L52 362L58 380L166 326Z"/>
+    <path fill="#8a86a3" stroke="none" d="M168 316L168 370L148 386Q144 396 156 396L212 396Q222 393 214 384L184 368L184 316Z"/>
+    <g clip-path="url(#craig-1)" stroke="none">
+      <path fill="#625e7c" d="M136 316H175V380L226 392V400H136Z"/>
+    </g>
+    <path d="M168 316L168 370L148 386Q144 396 156 396L212 396Q222 393 214 384L184 368L184 316Z"/>
+    <path d="M182 383L190 392"/>
+    <path fill="#8a86a3" stroke="none" d="M228 316L228 370L208 386Q204 396 216 396L272 396Q282 393 274 384L244 368L244 316Z"/>
+    <g clip-path="url(#craig-2)" stroke="none">
+      <path fill="#625e7c" d="M196 316H235V380L286 392V400H196Z"/>
+    </g>
+    <path d="M228 316L228 370L208 386Q204 396 216 396L272 396Q282 393 274 384L244 368L244 316Z"/>
+    <path d="M242 383L250 392"/>
+
+    <!-- Body and head -->
+    <path fill="#4d5385" stroke="none" d="M92 292C112 234 164 216 190 178C178 172 170 164 168 152L194 150C184 140 182 128 184 118L208 124C204 110 208 98 214 90L232 104C262 78 316 86 326 128C330 156 312 178 318 204L304 206L312 226L298 230C300 290 246 344 176 340C136 338 108 324 92 292Z"/>
+    <g clip-path="url(#craig-3)" stroke="none">
+      <path fill="#343860" d="M80 296C160 330 256 300 270 226C276 190 262 170 280 160L340 140V360H80Z"/>
+    </g>
+    <path d="M92 292C112 234 164 216 190 178C178 172 170 164 168 152L194 150C184 140 182 128 184 118L208 124C204 110 208 98 214 90L232 104C262 78 316 86 326 128C330 156 312 178 318 204L304 206L312 226L298 230C300 290 246 344 176 340C136 338 108 324 92 292Z"/>
+
+    <!-- Your car key -->
+    <path d="M351 186A15 17 0 1 1 381 186A15 17 0 1 1 351 186Z"/>
+    <path fill="#ffc93c" stroke="none" d="M358 252H374V322H350V306H358V294H350V280H358Z"/>
+    <g clip-path="url(#craig-4)" stroke="none">
+      <path fill="#d19a1c" d="M367 250H380V330H367Z"/>
+    </g>
+    <path d="M358 252H374V322H350V306H358V294H350V280H358Z"/>
+    <path fill="#ffc93c" stroke="none" d="M341 232A25 25 0 1 1 391 232A25 25 0 1 1 341 232Z"/>
+    <g clip-path="url(#craig-5)" stroke="none">
+      <path fill="#d19a1c" d="M366 200H400V270H350Z"/>
+    </g>
+    <path d="M341 232A25 25 0 1 1 391 232A25 25 0 1 1 341 232Z"/>
+    <path fill="#fff" d="M359 222A7 7 0 1 1 373 222A7 7 0 1 1 359 222Z"/>
+
+    <!-- Beak -->
+    <path fill="#565270" d="M312 146L372 150C358 172 332 174 308 164Z"/>
+    <path fill="#8a86a3" stroke="none" d="M318 102C356 94 388 120 394 160C376 150 346 152 314 154Z"/>
+    <g clip-path="url(#craig-6)" stroke="none">
+      <path fill="#625e7c" d="M306 138C340 124 376 132 400 150V170H306Z"/>
+    </g>
+    <path d="M318 102C356 94 388 120 394 160C376 150 346 152 314 154Z"/>
+
+    <!-- Eye -->
+    <path fill="#ffe36b" d="M256 130A22 22 0 1 1 300 130A22 22 0 1 1 256 130Z"/>
+    <path fill="#1d1626" stroke="none" d="M278 133A8 8 0 1 1 294 133A8 8 0 1 1 278 133Z"/>
+    <path fill="#fff" stroke="none" d="M286.24 130.2A2.56 2.56 0 1 1 291.36 130.2A2.56 2.56 0 1 1 286.24 130.2Z"/>
+    <path fill="#343860" d="M244 100L312 122L308 136L246 118Z"/>
+
+    <!-- Wing -->
+    <path fill="#646ba3" stroke="none" d="M146 214C196 200 240 226 232 262C222 306 150 340 60 350L84 328L48 326L76 306L44 296C92 280 108 226 146 214Z"/>
+    <g clip-path="url(#craig-7)" stroke="none">
+      <path fill="#343860" d="M30 350C130 326 190 300 206 236L250 220V360H30Z"/>
+    </g>
+    <path d="M146 214C196 200 240 226 232 262C222 306 150 340 60 350L84 328L48 326L76 306L44 296C92 280 108 226 146 214Z"/>
+    <path d="M90 326L136 302M82 306L122 284"/>
+  </g>
+</svg>

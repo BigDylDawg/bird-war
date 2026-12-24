@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bird War: battle</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="battle.css">
+  <link rel="stylesheet" href="effects.css">
+  <script type="module" src="moves.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Bird War</h1>
+    <p id="stage"></p>
+
+    <!-- Each stand-in is a simple shape, shown only when its drawing in art/ is missing. -->
+    <section id="window" aria-label="The battle">
+      <div class="place">
+        <img id="place-art" alt="">
+        <div id="place-stand-in" hidden>
+          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <rect width="1600" height="900" fill="#a9d8ea"/>
+            <circle cx="1130" cy="170" r="75" fill="#fdf0b8"/>
+            <path d="M0 470 Q220 300 470 430 T930 390 T1330 400 T1600 360 V900 H0Z" fill="#9cc7bd"/>
+            <path d="M0 560 Q300 420 640 530 T1180 500 T1600 520 V900 H0Z" fill="#77ad8c"/>
+            <path d="M0 610 Q400 575 800 602 T1600 595 V900 H0Z" fill="#c9b478"/>
+            <path d="M0 800 Q420 770 820 795 T1600 785 V900 H0Z" fill="#b39c60"/>
+          </svg>
+        </div>
+      </div>
+
+      <div id="bird" class="fighter" role="img">
+        <img id="bird-art" alt="">
+        <div id="bird-stand-in" hidden>
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <g stroke="#1d1a26" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M165 325 V394 H200 M225 325 V394 H260" fill="none"/>
+              <path d="M95 215 L15 185 L30 265 L110 285Z" fill="#54779a"/>
+              <path d="M320 98 L386 124 L318 146Z" fill="#f0a830"/>
+              <path d="M80 235 C80 160 160 165 190 110 C205 35 325 30 330 115 C332 165 310 180 310 235 C310 300 260 335 195 335 C130 335 80 300 80 235Z" fill="#7ba3c7"/>
+              <path d="M120 225 C170 200 225 215 240 245 C215 290 145 290 120 225Z" fill="#54779a"/>
+            </g>
+            <circle cx="278" cy="102" r="13" fill="#1d1a26"/>
+          </svg>
+        </div>
+      </div>
+
+      <div id="foe" class="fighter" role="img">
+        <img id="foe-art" alt="">
+        <div id="foe-stand-in" hidden>
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <g stroke="#1d1a26" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M95 130 L85 40 L160 85Z M240 85 L315 40 L305 130Z" fill="#8c3f35"/>
+              <path d="M60 396 C35 250 60 75 200 75 C340 75 365 250 340 396Z" fill="#c4614f"/>
+              <path d="M340 396 C365 250 340 120 262 88 C310 190 300 310 262 396Z" fill="#8c3f35"/>
+              <path d="M88 160 L150 185 M250 160 L198 185" fill="none"/>
+              <path d="M95 268 H225 L205 298 L185 268 L160 298 L138 268 L115 298Z" fill="#fff"/>
+            </g>
+            <circle cx="125" cy="208" r="13" fill="#1d1a26"/>
+            <circle cx="215" cy="208" r="13" fill="#1d1a26"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel" aria-label="Health, mana and moves">
+      <div class="stats">
+        <h2 id="bird-name"></h2>
+        <p class="label">Health <span id="bird-health"></span></p>
+        <div class="bar" aria-hidden="true"><div id="bird-health-fill" class="health"></div></div>
+        <p class="label">Mana <span id="bird-mana"></span></p>
+        <div class="bar" aria-hidden="true"><div id="bird-mana-fill" class="mana"></div></div>
+      </div>
+      <div class="stats">
+        <h2 id="foe-name"></h2>
+        <p class="label">Health <span id="foe-health"></span></p>
+        <div class="bar" aria-hidden="true"><div id="foe-health-fill" class="health"></div></div>
+        <div id="foe-mana-row">
+          <p class="label">Mana <span id="foe-mana"></span></p>
+          <div class="bar" aria-hidden="true"><div id="foe-mana-fill" class="mana"></div></div>
+        </div>
+      </div>
+      <p id="happened" role="status"></p>
+      <div id="menu" role="group" aria-label="Pick your move">
+        <button type="button" id="move-attack" aria-disabled="true">Attack</button>
+        <button type="button" id="move-spell" aria-disabled="true" aria-expanded="false" aria-controls="choices">Spell</button>
+        <button type="button" id="move-item" aria-disabled="true" aria-expanded="false" aria-controls="choices">Item</button>
+        <button type="button" id="move-run" aria-disabled="true">Run</button>
+      </div>
+      <div id="choices" role="group"></div>
+      <div id="between" hidden>
+        <div id="swap" role="group" aria-label="Pick your bird"></div>
+        <button type="button" id="next"></button>
+      </div>
+    </section>
+
+    <section id="end" aria-labelledby="end-title" hidden>
+      <div id="end-window">
+        <div class="place"><img id="end-place-art" alt=""></div>
+        <img id="end-art" alt="">
+      </div>
+      <h2 id="end-title" tabindex="-1"></h2>
+      <p id="end-words"></p>
+      <a id="play-again" href="../">Play again</a>
+    </section>
+  </main>
+</body>
+</html>
