@@ -66,7 +66,7 @@ function endLine({ result, health }) {
   if (index + 1 === FIGHTS.length) return `${foe.name} is out!`;
   const back = restUp(health) - health;
   const next = foeOf(index + 1);
-  return `${foe.name} is out!${back > 0 ? ` You get back ${back} health.` : ''} Next is ${next.name}, weak to ${next.weakness}.`;
+  return `${foe.name} is out!${back > 0 ? ` You get back ${back} health.` : ''} Next is ${next.name}: ${next.health} health, hits for ${next.damage}, weak to ${next.weakness}.`;
 }
 
 // What to show for a turn, in order. Each part has the words, the numbers for the bars,

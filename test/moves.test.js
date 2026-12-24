@@ -3,6 +3,7 @@
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { FIGHTS, foeOf } from '../game/journey.js';
 
 const html = readFileSync(new URL('../page/battle.html', import.meta.url), 'utf8');
 
@@ -305,7 +306,7 @@ test('between fights some health comes back, and mana and items are full again',
   wait();
   wait();
   assert.equal(bars(), '4 0 0');
-  assert.equal(line(), 'Squirrel is out! You get back 60 health. Next is Raccoon, weak to earth.');
+  assert.equal(line(), 'Squirrel is out! You get back 60 health. Next is Raccoon: 100 health, hits for 11, weak to earth.');
   assert.deepEqual(shown(), ['window', 'panel', 'between']);
   assert.equal(part('next').textContent, 'Fight Raccoon');
 
@@ -320,6 +321,17 @@ test('between fights some health comes back, and mana and items are full again',
   wait();
   part('move-item').click();
   assert.match(list()[0].textContent, /1 of your 2/);
+});
+
+test("every pick between fights shows the next foe's health and damage", async () => {
+  await newFight();
+  for (let next = 1; next < FIGHTS.length; next += 1) {
+    win();
+    const { name, health, damage, weakness } = foeOf(next);
+    assert.ok(line().endsWith(` Next is ${name}: ${health} health, hits for ${damage}, weak to ${weakness}.`), line());
+    fightNext();
+    wait();
+  }
 });
 
 test('you can switch birds between fights, and the new one takes over your health', async () => {
