@@ -86,6 +86,8 @@ test('by must say who made it', () => {
 test('look must be exactly one emoji', () => {
   breaks((b) => (b.look = '🐦🐦'), 'look');
   breaks((b) => (b.look = 'F'), 'look');
+  breaks((b) => (b.look = '1'), 'look');
+  assert.deepEqual(checkBird({ ...frank(), look: '🕊' }, FILE), [], 'without the variation selector');
 });
 
 test('cost must be a whole number from 1 to 5', () => {
@@ -119,6 +121,7 @@ test('skill must be null or a known skill', () => {
   breaks((b) => (b.skill = 'dodge'), 'skill');
   breaks((b) => (b.skill = { type: 'dodge', hits: 1, heals: 2 }), 'skill');
   breaks((b) => (b.skill = { type: 'dodge' }), 'skill');
+  breaks((b) => (b.skill = { type: ['dodge'], hits: 1 }), 'skill');
 });
 
 test('skill value must be a whole number, 1 or more', () => {
@@ -144,6 +147,8 @@ test("temper can be at most 3 times the bird's cost", () => {
 test('strength with a skill must be within the limit for its cost', () => {
   const error = breaks((b) => (b.health = 76), 'health');
   assert.match(error, /608, over the limit of 600 for cost 3 with a skill/);
+  const close = breaks((b) => Object.assign(b, { health: 79, damage: 19, every: 25 }), 'health');
+  assert.match(close, /600\.4, over the limit of 600/);
 });
 
 test('strength with no skill must be within the limit for its cost', () => {

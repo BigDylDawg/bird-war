@@ -20,6 +20,12 @@ const graphemes = new Intl.Segmenter('en', { granularity: 'grapheme' });
 const length = (text) => [...graphemes.segment(text)].length;
 const isWhole = (n) => Number.isInteger(n);
 const show = (value) => JSON.stringify(value);
+// One emoji: a single user-perceived character that is an emoji, with or
+// without the variation selector (so both 🕊 and 🕊️ pass).
+const isOneEmoji = (text) =>
+  typeof text === 'string' &&
+  length(text) === 1 &&
+  (/\p{RGI_Emoji}/v.test(text) || /\p{Extended_Pictographic}/u.test(text));
 
 // Returns a list of problems with one bird. An empty list means it's fine.
 // `file` is the path to show in each message, like "birds/frank.json".
@@ -70,7 +76,7 @@ export function checkBird(bird, file) {
   }
 
   if (has('look')) {
-    if (typeof bird.look !== 'string' || !/^\p{RGI_Emoji}$/v.test(bird.look)) {
+    if (!isOneEmoji(bird.look)) {
       say('look', `is ${show(bird.look)}, it must be exactly one emoji`);
     }
   }
@@ -99,7 +105,7 @@ export function checkBird(bird, file) {
     const limit = STRENGTH_LIMITS[bird.cost][withSkill ? 1 : 0];
     // Strength is health × damage × 10 ÷ every; compare without dividing.
     if (bird.health * bird.damage * 10 > limit * bird.every) {
-      const strength = Math.round((bird.health * bird.damage * 10) / bird.every);
+      const strength = Math.round((bird.health * bird.damage * 100) / bird.every) / 10;
       say(
         'health',
         `× damage × 10 ÷ every is ${strength}, over the limit of ${limit} for cost ${bird.cost} ` +
@@ -118,7 +124,7 @@ function checkSkill(skill, cost, say) {
   const kinds = Object.entries(SKILLS)
     .map(([type, { field }]) => `{ "type": "${type}", "${field}": n }`)
     .join(', ');
-  if (typeof skill !== 'object' || Array.isArray(skill) || !Object.hasOwn(SKILLS, String(skill.type))) {
+  if (typeof skill !== 'object' || Array.isArray(skill) || typeof skill.type !== 'string' || !Object.hasOwn(SKILLS, skill.type)) {
     say('skill', `is ${show(skill)}, it must be null or one of ${kinds}`);
     return false;
   }
