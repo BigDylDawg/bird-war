@@ -147,7 +147,7 @@ The fight is in `game/battle.js`, the foes are in `game/foes.js`, and `examples/
 
 ### What your bird brings
 
-You see the foe first, with all its fields. Then you pick any bird from `birds/`. You don't have to own it.
+You see the foe first, with its health, its damage and what it is weak to. Then you pick any bird from `birds/`. You don't have to own it.
 
 Every bird brings the same to a fight, so a cheap bird is as good as a dear one:
 
