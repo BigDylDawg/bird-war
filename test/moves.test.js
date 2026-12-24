@@ -330,6 +330,7 @@ test('you can switch birds between fights, and the new one takes over your healt
   const pressed = () => part('swap').children.filter((button) => button.attributes['aria-pressed'] === 'true')
     .map((button) => button.textContent);
   assert.match(pressed().join(), /Frank.*Earth/);
+  wait();
   swapTo('Nugget');
   assert.match(pressed().join(), /^Nugget.*Fire$/);
   assert.equal(part('bird-name').textContent, 'Nugget');
@@ -374,6 +375,26 @@ test('a fast press after a win does not skip picking a bird', async () => {
   win();
   part('next').click();
   assert.equal(part('between').hidden, false, 'it waits after every fight');
+});
+
+test('a fast tap after a win does not switch your bird', async () => {
+  await newFight();
+  const grey = () => part('swap').children.filter((button) => button.attributes['aria-disabled'] === 'true').length;
+  for (let fight = 1; fight <= 2; fight += 1) {
+    win();
+    assert.equal(part('between').hidden, false);
+    swapTo('Nugget');
+    mock.timers.tick(showFor - 1);
+    swapTo('Nugget');
+    assert.equal(part('bird-name').textContent, 'Frank', `too soon after fight ${fight}`);
+    assert.equal(grey(), part('swap').children.length);
+    mock.timers.tick(1);
+    assert.equal(grey(), 0);
+    if (fight === 1) part('next').click();
+    wait();
+  }
+  swapTo('Nugget');
+  assert.equal(part('bird-name').textContent, 'Nugget', 'after that it works as normal');
 });
 
 test('six fights in a row win the game', async () => {
