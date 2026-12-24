@@ -228,14 +228,48 @@ test('a list closes with Escape or its own button, and only one is open', async 
   assert.equal(list().length, 0);
   assert.equal(document.activeElement, part('move-spell'));
 
+  pass(500);
   part('move-spell').click(1);
   part('move-spell').click(2); // a double click
   assert.equal(list().length, 2, 'a double click leaves it open');
   part('move-item').click();
   assert.match(list()[0].textContent, /Seeds/);
   assert.equal(part('move-spell').attributes['aria-expanded'], 'false');
+  pass(500);
   part('move-item').click();
   assert.equal(list().length, 0);
+});
+
+test('clicking Spell or Item over and over opens its list once the menu is ready', async () => {
+  for (const id of ['move-spell', 'move-item']) {
+    await newGame();
+    // The browser counts a fast run of clicks as 1, 2, 3 and so on. These are 5 a second.
+    let clicks = 0;
+    const click = () => part(id).click(clicks += 1);
+    for (let ms = 0; ms < showFor; ms += 200) {
+      click();
+      assert.equal(list().length, 0, 'the menu is not ready yet');
+      pass(200);
+    }
+    click();
+    assert.equal(list().length, 2, `${id}: the first click that counts opens it`);
+    pass(200);
+    click();
+    pass(200);
+    click();
+    mock.timers.tick(99);
+    click();
+    assert.equal(list().length, 2, 'it stays open for half a second');
+    mock.timers.tick(1);
+    click();
+    assert.equal(list().length, 0, 'after that, a click closes it');
+    mock.timers.tick(499);
+    click();
+    assert.equal(list().length, 0, 'it stays closed for half a second too');
+    mock.timers.tick(1);
+    click();
+    assert.equal(list().length, 2, 'and then a click opens it again');
+  }
 });
 
 test('arrows move between the buttons, and holding Enter does nothing', async () => {
