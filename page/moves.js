@@ -192,12 +192,12 @@ function showEnd() {
   find('end-title').focus();
 }
 
-// The address names a bird that isn't there, so there's no fight to show, only the way back.
-function showNoBird(id) {
+// There's no fight to show, only why and the way back. `label` names the box for screen readers.
+function showNoFight(label, words) {
   const link = make('a', '', 'Pick a bird');
   link.href = '../';
-  find('happened').replaceChildren(`There's no bird called "${id}". `, link);
-  find('panel').setAttribute('aria-label', 'No such bird');
+  find('happened').replaceChildren(`${words} `, link);
+  find('panel').setAttribute('aria-label', label);
   for (const id of ['window', 'bird-stats', 'foe-stats', 'menu', 'choices']) find(id).hidden = true;
 }
 
@@ -298,14 +298,16 @@ try {
   if (id === null) {
     location.replace('../'); // nobody picked yet
   } else {
-    birds = await loadBirds('../');
-    const picked = birds.find((other) => other.id === id);
-    if (picked) {
+    birds = await loadBirds('../').catch(() => null);
+    const picked = birds?.find((other) => other.id === id);
+    if (!birds) {
+      showNoFight('No birds', "The birds couldn't load. Try again in a moment.");
+    } else if (picked) {
       swap.replaceChildren(...birds.map(makeSwap));
       swapTo(picked);
       begin(MOST_HEALTH);
     } else {
-      showNoBird(id);
+      showNoFight('No such bird', `There's no bird called "${id}".`);
     }
   }
 } catch (error) {

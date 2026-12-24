@@ -79,7 +79,7 @@ h2 { overflow-wrap: anywhere; font-size: 1.375rem; }
 #happened { grid-area: 2 / 2; min-height: 2.6em; font-size: 1.125rem; }
 #happened a { display: inline-block; color: #f2c14e; } /* in one piece, not over two lines */
 #happened a:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
-/* With a wrong bird in the address, it's the only thing there. */
+/* With a wrong bird in the address, or no bird files, it's the only thing there. */
 #panel:has(#bird-stats[hidden]) #happened { grid-area: 1 / 1 / auto / span 2; min-height: 0; }
 #menu { grid-area: 2 / 1 / span 2; align-content: start; }
 #choices { grid-area: 3 / 2; min-height: 6.25rem; align-content: start; }

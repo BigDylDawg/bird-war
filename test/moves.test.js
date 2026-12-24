@@ -161,6 +161,35 @@ test('an unknown bird shows no fight picture and no health or mana bars', async 
   assert.equal(bars(), '100 30 50');
 });
 
+test('when the bird files do not load, there is a message and a link back, and no fight', async () => {
+  const fight = ['window', 'bird-stats', 'foe-stats', 'menu', 'choices'];
+  const hidden = () => fight.filter((id) => part(id).hidden);
+  const works = globalThis.fetch;
+  const missing = async () => ({ ok: false, status: 404 });
+  const failures = {
+    'no connection': async () => { throw new TypeError('Failed to fetch'); },
+    'no list of birds': missing,
+    'one bird file missing': (path) => (path.endsWith('/walt.json') ? missing() : works(path)),
+  };
+  try {
+    for (const [why, fails] of Object.entries(failures)) {
+      globalThis.fetch = fails;
+      await newGame('?bird=frank');
+      assert.equal(line(), "The birds couldn't load. Try again in a moment. Pick a bird", why);
+      const links = part('happened').children.filter((child) => child.href);
+      assert.deepEqual(links.map((link) => [link.textContent, link.href]), [['Pick a bird', '../']], why);
+      assert.deepEqual(hidden(), fight, why);
+      assert.deepEqual([part('panel').hidden, part('happened').hidden], [false, false], why);
+    }
+  } finally {
+    globalThis.fetch = works;
+  }
+
+  await newGame('?bird=frank');
+  assert.deepEqual(hidden(), [], 'once the files load, the whole fight is back');
+  assert.equal(line(), 'Squirrel is in the way. Pick your move.');
+});
+
 test('your bird acts, then the foe, and the menu stays locked until both are shown', async () => {
   await newFight();
   part('move-attack').click();
