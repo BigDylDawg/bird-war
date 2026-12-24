@@ -13,7 +13,9 @@ You need the office already working, and a free [GitHub](https://github.com/sign
 
 That's the setup. Keep the app on ask-first, so you see what he's about to do.
 
-**To do a job:** press **Take it** on the board. The office bot sends you a message to pass to Michael. Try what he builds, then press **Ready to check**.
+**To find the jobs:** send `/floor` to the office bot in Telegram, open the link, and choose **Board**.
+
+**To do a job:** press **Take it** on a card there. The office bot sends you a message to pass to Michael. Try what he builds, then press **Ready to check**.
 
 **To check someone's job:** tell Michael "Help me check the pull request for" and the card's name. If it does what the card says, press **Looks good**. If not, press **Not yet** and say why.
 
@@ -39,6 +41,6 @@ Do these in order. Tell your person what each command does before you run it. Sk
    ```
 
    Get `ID` and `LOGIN` from `gh api user`.
-5. **Check it.** Run `npm test` in the folder. Then tell your person they're ready, and to take a card on the board.
+5. **Check it.** Run `npm test` in the folder. Then tell your person they're ready, and that the next step is theirs: send `/floor` to the office bot in Telegram, open **Board**, and take a card. That board is a web page for the people in the shared office. It isn't on GitHub or in Munder Difflin, and you can't see it, so don't look for it. The bot gives them the job to pass on to you.
 
 `CLAUDE.md` says how to do a card and how to check one.
