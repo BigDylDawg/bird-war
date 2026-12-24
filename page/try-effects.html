@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bird War: try the effects</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="battle.css">
+  <link rel="stylesheet" href="effects.css">
+  <style>
+    fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0.75rem 0; padding: 0; border: 0; }
+    legend { float: left; }
+    #buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    button {
+      min-height: 2.75rem;
+      padding: 0 1rem;
+      border: 2px solid #f2c14e;
+      border-radius: 0.5rem;
+      background: #40304a;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: #5a4568; }
+  </style>
+  <script type="module" src="try-effects.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Try the effects</h1>
+    <div id="scene"></div>
+    <fieldset>
+      <legend>Who does it happen to?</legend>
+      <label><input type="radio" name="side" value="foe" checked> The foe</label>
+      <label><input type="radio" name="side" value="bird"> The bird</label>
+    </fieldset>
+    <div id="buttons">
+      <button data-effect="lunge">Lunge</button>
+      <button data-effect="hurt">Get hurt</button>
+      <button data-effect="damage">Damage number</button>
+      <button data-effect="fire">Fire</button>
+      <button data-effect="water">Water</button>
+      <button data-effect="wind">Wind</button>
+      <button data-effect="earth">Earth</button>
+      <button data-effect="fall">Fall over</button>
+      <button data-effect="stand">Stand up</button>
+    </div>
+  </main>
+</body>
+</html>
