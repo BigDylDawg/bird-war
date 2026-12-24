@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <title>Frank</title>
+  <defs>
+    <clipPath id="frank-1"><path d="M112 252L20 312L36 328L26 346L52 350L60 368L140 330Z"/></clipPath>
+    <clipPath id="frank-2"><path d="M160 320L160 370L140 386Q136 396 148 396L204 396Q214 393 206 384L176 368L176 320Z"/></clipPath>
+    <clipPath id="frank-3"><path d="M224 320L224 370L204 386Q200 396 212 396L268 396Q278 393 270 384L240 368L240 320Z"/></clipPath>
+    <clipPath id="frank-4"><path d="M160 118C156 62 200 44 236 50C276 58 290 92 280 126C274 148 282 164 298 186C326 226 318 298 262 330C214 356 128 352 88 306C94 250 130 210 150 178C158 160 162 142 160 118Z"/></clipPath>
+    <clipPath id="frank-5"><path d="M262 214L292 208L296 244L270 250Z"/></clipPath>
+    <clipPath id="frank-6"><path d="M146 206C186 188 226 214 220 254C212 300 150 328 78 332L96 312L62 308L88 290L58 280C96 266 112 220 146 206Z"/></clipPath>
+    <clipPath id="frank-7"><path d="M276 100C302 98 326 110 332 128C322 140 300 142 274 138Z"/></clipPath>
+    <clipPath id="frank-8"><path d="M150 84C142 26 192 4 232 10C276 16 296 50 290 84L312 98Q314 112 300 110C250 96 200 94 148 106Q132 106 136 92Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1d1626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Tail -->
+    <path fill="#5d6b87" stroke="none" d="M112 252L20 312L36 328L26 346L52 350L60 368L140 330Z"/>
+    <g clip-path="url(#frank-1)" stroke="none">
+      <path fill="#444f68" d="M20 330L140 290V380H20Z"/>
+    </g>
+    <path d="M112 252L20 312L36 328L26 346L52 350L60 368L140 330Z"/>
+
+    <!-- Legs -->
+    <path fill="#e8697a" stroke="none" d="M160 320L160 370L140 386Q136 396 148 396L204 396Q214 393 206 384L176 368L176 320Z"/>
+    <g clip-path="url(#frank-2)" stroke="none">
+      <path fill="#b8465a" d="M128 320H167V380L218 392V400H128Z"/>
+    </g>
+    <path d="M160 320L160 370L140 386Q136 396 148 396L204 396Q214 393 206 384L176 368L176 320Z"/>
+    <path d="M174 383L182 392"/>
+    <path fill="#e8697a" stroke="none" d="M224 320L224 370L204 386Q200 396 212 396L268 396Q278 393 270 384L240 368L240 320Z"/>
+    <g clip-path="url(#frank-3)" stroke="none">
+      <path fill="#b8465a" d="M192 320H231V380L282 392V400H192Z"/>
+    </g>
+    <path d="M224 320L224 370L204 386Q200 396 212 396L268 396Q278 393 270 384L240 368L240 320Z"/>
+    <path d="M238 383L246 392"/>
+
+    <!-- Body and head, chest out -->
+    <path fill="#8b9cbd" stroke="none" d="M160 118C156 62 200 44 236 50C276 58 290 92 280 126C274 148 282 164 298 186C326 226 318 298 262 330C214 356 128 352 88 306C94 250 130 210 150 178C158 160 162 142 160 118Z"/>
+    <g clip-path="url(#frank-4)" stroke="none">
+      <path fill="#66759a" d="M60 290C130 330 230 320 262 250C276 214 250 180 252 150L330 130V380H60Z"/>
+      <path fill="#3f9e86" d="M130 150C180 176 240 172 300 138L312 176C250 206 190 204 128 186Z"/>
+      <path fill="#7a5aa6" d="M120 184C190 206 250 208 316 176L326 200C260 232 180 230 116 204Z"/>
+    </g>
+    <path d="M160 118C156 62 200 44 236 50C276 58 290 92 280 126C274 148 282 164 298 186C326 226 318 298 262 330C214 356 128 352 88 306C94 250 130 210 150 178C158 160 162 142 160 118Z"/>
+
+    <!-- Medal -->
+    <path fill="#d33f49" stroke="none" d="M262 214L292 208L296 244L270 250Z"/>
+    <g clip-path="url(#frank-5)" stroke="none">
+      <path fill="#f4ead2" d="M273 200L283 200L288 256L278 256Z"/>
+    </g>
+    <path d="M262 214L292 208L296 244L270 250Z"/>
+    <path fill="#ffc93c" d="M284 244L292 258L308 260L298 272L302 288L286 282L272 291L273 275L261 264L277 259Z"/>
+
+    <!-- Wing -->
+    <path fill="#a9b7d1" stroke="none" d="M146 206C186 188 226 214 220 254C212 300 150 328 78 332L96 312L62 308L88 290L58 280C96 266 112 220 146 206Z"/>
+    <g clip-path="url(#frank-6)" stroke="none">
+      <path fill="#66759a" d="M50 330C130 310 180 290 196 230L240 220V340H50Z"/>
+      <path fill="#444f68" d="M118 236L140 224L176 306L152 314Z"/>
+      <path fill="#444f68" d="M84 262L102 250L130 320L106 326Z"/>
+    </g>
+    <path d="M146 206C186 188 226 214 220 254C212 300 150 328 78 332L96 312L62 308L88 290L58 280C96 266 112 220 146 206Z"/>
+
+    <!-- Beak with a twig -->
+    <path fill="#a8703f" d="M296 126L354 98L360 110L302 140Z"/>
+    <path fill="#f0b03f" stroke="none" d="M276 100C302 98 326 110 332 128C322 140 300 142 274 138Z"/>
+    <g clip-path="url(#frank-7)" stroke="none">
+      <path fill="#c17f22" d="M270 124L336 126V150H270Z"/>
+    </g>
+    <path d="M276 100C302 98 326 110 332 128C322 140 300 142 274 138Z"/>
+    <path d="M282 124L318 126"/>
+    <path fill="#f4ead2" stroke="none" d="M284 106A8 6 0 1 1 300 106A8 6 0 1 1 284 106Z"/>
+
+    <!-- Eye and scar -->
+    <path fill="#fff" d="M227 108A19 19 0 1 1 265 108A19 19 0 1 1 227 108Z"/>
+    <path fill="#1d1626" stroke="none" d="M243 111A8 8 0 1 1 259 111A8 8 0 1 1 243 111Z"/>
+    <path fill="#fff" stroke="none" d="M251.24 108.2A2.56 2.56 0 1 1 256.36 108.2A2.56 2.56 0 1 1 251.24 108.2Z"/>
+    <path d="M222 142L246 150M230 156L238 136"/>
+
+    <!-- Helmet -->
+    <path d="M176 96C180 134 196 158 222 170"/>
+    <path fill="#7c8a4c" stroke="none" d="M150 84C142 26 192 4 232 10C276 16 296 50 290 84L312 98Q314 112 300 110C250 96 200 94 148 106Q132 106 136 92Z"/>
+    <g clip-path="url(#frank-8)" stroke="none">
+      <path fill="#59653a" d="M130 80C190 70 250 74 290 82C284 50 270 30 250 12L320 0V120H130Z"/>
+      <path fill="#ffc93c" d="M212 32L218 46L233 47L222 57L225 72L212 64L199 72L202 57L191 47L206 46Z"/>
+    </g>
+    <path d="M150 84C142 26 192 4 232 10C276 16 296 50 290 84L312 98Q314 112 300 110C250 96 200 94 148 106Q132 106 136 92Z"/>
+  </g>
+</svg>
