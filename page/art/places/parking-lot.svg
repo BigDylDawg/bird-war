@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <title>Parking lot</title>
+  <defs>
+    <clipPath id="parking-lot-1"><path d="M690 170H910Q930 170 930 190V320Q930 340 910 340H690Q670 340 670 320V190Q670 170 690 170Z"/></clipPath>
+    <clipPath id="parking-lot-2"><path d="M724 292V244C700 230 704 200 740 198H860C896 200 900 230 876 244V292Q876 304 864 304H736Q724 304 724 292Z"/></clipPath>
+    <clipPath id="parking-lot-3"><path d="M640 500C640 480 660 474 690 470L724 412Q730 402 744 402H862Q876 402 884 412L920 468C954 474 968 486 968 508V560Q968 572 956 572H652Q640 572 640 560Z"/></clipPath>
+    <clipPath id="parking-lot-4"><path d="M676 566A34 34 0 1 1 744 566A34 34 0 1 1 676 566Z"/></clipPath>
+    <clipPath id="parking-lot-5"><path d="M862 566A34 34 0 1 1 930 566A34 34 0 1 1 862 566Z"/></clipPath>
+    <clipPath id="parking-lot-6"><path d="M50 600V120H74V600Z"/></clipPath>
+    <clipPath id="parking-lot-7"><path d="M30 600V556H94V600Z"/></clipPath>
+    <clipPath id="parking-lot-8"><path d="M50 90H190Q210 92 210 116V126H50Z"/></clipPath>
+    <clipPath id="parking-lot-9"><path d="M118 584L142 506Q148 498 154 506L178 584Z"/></clipPath>
+    <clipPath id="parking-lot-10"><path d="M1436 180H1530Q1544 180 1544 194V300Q1544 314 1530 314H1436Q1422 314 1422 300V194Q1422 180 1436 180Z"/></clipPath>
+    <clipPath id="parking-lot-11"><path d="M1530 470H1620V560H1550Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1d1626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Evening sky -->
+    <path fill="#f7e2c6" stroke="none" d="M0 0H1600V900H0Z"/>
+    <path fill="#f5d3b8" stroke="none" d="M0 150C400 120 700 190 1000 150C1300 120 1450 160 1600 140V400H0Z"/>
+    <path fill="#fdf0d2" stroke="none" d="M434 190A66 66 0 1 1 566 190A66 66 0 1 1 434 190Z"/>
+
+    <!-- Far town -->
+    <path fill="#e3bfb4" stroke="none" d="M0 600V260H70V220H150V290H210V240H280V600ZM1240 600V270H1310V210H1380V280H1440V240H1530V200H1600V600Z"/>
+    <path fill="#d5aaa6" stroke="none" d="M200 420V330H260V300H330V420ZM1180 420V310H1240V340H1300V420Z"/>
+
+    <!-- The shop -->
+    <path fill="#94808f" stroke="none" d="M150 300H1450V600H150Z"/>
+    <path fill="#7e6b7d" stroke="none" d="M130 280H1470V310H130Z"/>
+    <path fill="#7e6b7d" stroke="none" d="M150 560H1450V600H150Z"/>
+    <path fill="#a08a92" stroke="none" d="M660 220H940V600H660Z"/>
+    <path fill="#7d8a9e" stroke="none" d="M220 400H390V540H220Z"/>
+    <path fill="#838fa2" stroke="none" d="M240 540L320 400H354L274 540Z"/>
+    <path fill="#7d8a9e" stroke="none" d="M420 400H590V540H420Z"/>
+    <path fill="#838fa2" stroke="none" d="M440 540L520 400H554L474 540Z"/>
+    <path fill="#7d8a9e" stroke="none" d="M1010 400H1180V540H1010Z"/>
+    <path fill="#838fa2" stroke="none" d="M1030 540L1110 400H1144L1064 540Z"/>
+    <path fill="#7d8a9e" stroke="none" d="M1210 400H1380V540H1210Z"/>
+    <path fill="#838fa2" stroke="none" d="M1230 540L1310 400H1344L1264 540Z"/>
+    <path fill="#b5615c" stroke="none" d="M200 356H600L612 400H188ZM1000 356H1400L1412 400H988Z"/>
+    <path fill="#bf9a86" stroke="none" d="M224 356H270L272 400H222Z"/>
+    <path fill="#bf9a86" stroke="none" d="M324 356H370L372 400H322Z"/>
+    <path fill="#bf9a86" stroke="none" d="M424 356H470L472 400H422Z"/>
+    <path fill="#bf9a86" stroke="none" d="M524 356H570L572 400H522Z"/>
+    <path fill="#bf9a86" stroke="none" d="M1024 356H1070L1072 400H1022Z"/>
+    <path fill="#bf9a86" stroke="none" d="M1124 356H1170L1172 400H1122Z"/>
+    <path fill="#bf9a86" stroke="none" d="M1224 356H1270L1272 400H1222Z"/>
+    <path fill="#bf9a86" stroke="none" d="M1324 356H1370L1372 400H1322Z"/>
+
+    <!-- Sign: they sell bread -->
+    <path fill="#e0413f" stroke="none" d="M690 170H910Q930 170 930 190V320Q930 340 910 340H690Q670 340 670 320V190Q670 170 690 170Z"/>
+    <g clip-path="url(#parking-lot-1)" stroke="none">
+      <path fill="#a82a33" d="M660 300H900V160H940V350H660Z"/>
+    </g>
+    <path d="M690 170H910Q930 170 930 190V320Q930 340 910 340H690Q670 340 670 320V190Q670 170 690 170Z"/>
+    <path fill="#f0c27a" stroke="none" d="M724 292V244C700 230 704 200 740 198H860C896 200 900 230 876 244V292Q876 304 864 304H736Q724 304 724 292Z"/>
+    <g clip-path="url(#parking-lot-2)" stroke="none">
+      <path fill="#c98f45" d="M720 290H850V190H910V310H720Z"/>
+    </g>
+    <path d="M724 292V244C700 230 704 200 740 198H860C896 200 900 230 876 244V292Q876 304 864 304H736Q724 304 724 292Z"/>
+    <path d="M770 226L784 244M804 226L818 244"/>
+
+    <!-- Tarmac -->
+    <path fill="#787586" stroke="none" d="M0 590H1600V900H0Z"/>
+    <path fill="#858192" stroke="none" d="M0 590H1600V614H0Z"/>
+    <path fill="#6e6b7c" stroke="none" d="M0 760C400 740 1100 780 1600 750V900H0Z"/>
+    <path fill="#8c8569" stroke="none" d="M150 630H166L-116 900H-150Z"/>
+    <path fill="#8c8569" stroke="none" d="M390 630H406L264 900H230Z"/>
+    <path fill="#8c8569" stroke="none" d="M1210 630H1226L1404 900H1370Z"/>
+    <path fill="#8c8569" stroke="none" d="M1450 630H1466L1784 900H1750Z"/>
+    <path fill="#625f70" stroke="none" d="M700 800C740 776 840 780 880 800C900 822 850 842 790 840C730 842 680 824 700 800Z"/>
+
+    <!-- Parked car -->
+    <path fill="#4fa3c0" stroke="none" d="M640 500C640 480 660 474 690 470L724 412Q730 402 744 402H862Q876 402 884 412L920 468C954 474 968 486 968 508V560Q968 572 956 572H652Q640 572 640 560Z"/>
+    <g clip-path="url(#parking-lot-3)" stroke="none">
+      <path fill="#33748d" d="M630 536H900L930 460H980V580H630Z"/>
+    </g>
+    <path d="M640 500C640 480 660 474 690 470L724 412Q730 402 744 402H862Q876 402 884 412L920 468C954 474 968 486 968 508V560Q968 572 956 572H652Q640 572 640 560Z"/>
+    <path fill="#dff1f5" d="M716 468L744 422H794V468Z"/>
+    <path fill="#dff1f5" d="M812 422H862L892 468H812Z"/>
+    <path d="M804 484V552M820 500H842"/>
+    <path fill="#ffe36b" d="M944 500H968V526H944Z"/>
+    <path fill="#565270" stroke="none" d="M676 566A34 34 0 1 1 744 566A34 34 0 1 1 676 566Z"/>
+    <g clip-path="url(#parking-lot-4)" stroke="none">
+      <path fill="#403b52" d="M710 520H750V610H690Z"/>
+    </g>
+    <path d="M676 566A34 34 0 1 1 744 566A34 34 0 1 1 676 566Z"/>
+    <path fill="#b9c4cf" d="M698 566A12 12 0 1 1 722 566A12 12 0 1 1 698 566Z"/>
+    <path fill="#565270" stroke="none" d="M862 566A34 34 0 1 1 930 566A34 34 0 1 1 862 566Z"/>
+    <g clip-path="url(#parking-lot-5)" stroke="none">
+      <path fill="#403b52" d="M896 520H936V610H876Z"/>
+    </g>
+    <path d="M862 566A34 34 0 1 1 930 566A34 34 0 1 1 862 566Z"/>
+    <path fill="#b9c4cf" d="M884 566A12 12 0 1 1 908 566A12 12 0 1 1 884 566Z"/>
+    <path fill="#f8f4ea" stroke="none" d="M770 402C768 388 776 384 780 394C784 382 796 386 792 402Z"/>
+
+    <!-- Light and cones on the left -->
+    <path fill="#8795a5" stroke="none" d="M50 600V120H74V600Z"/>
+    <g clip-path="url(#parking-lot-6)" stroke="none">
+      <path fill="#66758a" d="M62 100H82V610H62Z"/>
+    </g>
+    <path d="M50 600V120H74V600Z"/>
+    <path fill="#ffc93c" stroke="none" d="M30 600V556H94V600Z"/>
+    <g clip-path="url(#parking-lot-7)" stroke="none">
+      <path fill="#d19a1c" d="M62 540H102V610H62Z"/>
+    </g>
+    <path d="M30 600V556H94V600Z"/>
+    <path fill="#8795a5" stroke="none" d="M50 90H190Q210 92 210 116V126H50Z"/>
+    <g clip-path="url(#parking-lot-8)" stroke="none">
+      <path fill="#66758a" d="M40 108H220V138H40Z"/>
+    </g>
+    <path d="M50 90H190Q210 92 210 116V126H50Z"/>
+    <path fill="#ffe9a0" d="M120 126H200L192 146H128Z"/>
+    <path fill="#ff7a2f" stroke="none" d="M118 584L142 506Q148 498 154 506L178 584Z"/>
+    <g clip-path="url(#parking-lot-9)" stroke="none">
+      <path fill="#d1531a" d="M152 490L160 590H190V490Z"/>
+      <path fill="#f8f4ea" d="M110 536H190V556H110Z"/>
+    </g>
+    <path d="M118 584L142 506Q148 498 154 506L178 584Z"/>
+    <path fill="#ff7a2f" d="M100 582H196V600H100Z"/>
+
+    <!-- Parking sign and trolley shelter on the right -->
+    <path fill="#8795a5" d="M1474 600V300H1492V600Z"/>
+    <path fill="#4fa3c0" stroke="none" d="M1436 180H1530Q1544 180 1544 194V300Q1544 314 1530 314H1436Q1422 314 1422 300V194Q1422 180 1436 180Z"/>
+    <g clip-path="url(#parking-lot-10)" stroke="none">
+      <path fill="#33748d" d="M1410 296H1520V170H1560V330H1410Z"/>
+    </g>
+    <path d="M1436 180H1530Q1544 180 1544 194V300Q1544 314 1530 314H1436Q1422 314 1422 300V194Q1422 180 1436 180Z"/>
+    <path fill="#f8f4ea" d="M1460 288V206H1490C1524 206 1524 256 1490 256H1482V288Z"/>
+    <path fill="#33748d" d="M1482 224H1490Q1498 231 1490 238H1482Z"/>
+    <path fill="#b9c4cf" stroke="none" d="M1530 470H1620V560H1550Z"/>
+    <g clip-path="url(#parking-lot-11)" stroke="none">
+      <path fill="#8795a5" d="M1540 530H1620V570H1540Z"/>
+    </g>
+    <path d="M1530 470H1620V560H1550Z"/>
+    <path d="M1566 474L1572 556M1596 474V556M1540 512H1620M1556 580H1620"/>
+    <path fill="#565270" d="M1554 582A18 18 0 1 1 1590 582A18 18 0 1 1 1554 582Z"/>
+    <path fill="#e0413f" d="M1510 452H1620V474H1510Z"/>
+  </g>
+</svg>
