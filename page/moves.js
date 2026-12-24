@@ -192,12 +192,13 @@ function showEnd() {
   find('end-title').focus();
 }
 
-// The address names a bird that isn't there, so there's no fight, only the way back.
+// The address names a bird that isn't there, so there's no fight to show, only the way back.
 function showNoBird(id) {
   const link = make('a', '', 'Pick a bird');
   link.href = '../';
   find('happened').replaceChildren(`There's no bird called "${id}". `, link);
-  find('menu').hidden = true;
+  find('panel').setAttribute('aria-label', 'No such bird');
+  for (const id of ['window', 'bird-stats', 'foe-stats', 'menu', 'choices']) find(id).hidden = true;
 }
 
 function play(pick) {
