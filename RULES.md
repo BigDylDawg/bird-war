@@ -141,7 +141,7 @@ The game works without an answer. If you want one of them different, make a card
 
 One bird against one foe, taking turns. This is a second kind of fight, next to the flock game. Nothing above this line changes, and the two share only the bird files: a turn-based fight costs no crumbs and doesn't touch a match, its score or its shop.
 
-These are the rules to build from. So far only the foes in `game/foes.js` and the sample fight in `examples/battle.json` exist.
+The fight is in `game/battle.js`, the foes are in `game/foes.js`, and `examples/battle.json` is a sample fight. You can't play one on the page yet.
 
 ### What your bird brings
 
