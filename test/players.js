@@ -104,12 +104,11 @@ export function birdFor(foe) {
   return BIRDS.filter((bird) => elementOf(bird) === foe.weakness).sort((a, b) => rank(a) - rank(b))[0];
 }
 
-// The reward every player picks: Bigger bird when it's badly hurt, Tough skin when the next
-// foe never guards (so there are no free turns to eat seeds in), or else Heavier spell.
-export function rewardFor(health, rewards, index) {
+// The reward every player picks: Bigger bird whenever the bird is badly hurt, else Tough
+// skin while it can still be picked, and Heavier spell after that.
+export function rewardFor(health, rewards) {
   if (health < 40) return 'health';
-  if (foeOf(index + 1).moves.includes('guard') || !canTake(rewards, 'skin')) return 'heavy';
-  return 'skin';
+  return canTake(rewards, 'skin') ? 'skin' : 'heavy';
 }
 
 // Plays this many whole games, with seeds 1 and up. `lost` counts the games lost in each

@@ -147,22 +147,23 @@ The fight is in `game/battle.js`, the foes are in `game/foes.js`, and `examples/
 
 ### What your bird brings
 
-You see the foe first, with its health, its damage and what it is weak to. Then you pick any bird from `birds/`. You don't have to own it.
+You see the foe first, with its health, its damage, its moves and what it is weak to. Then you pick any bird from `birds/`. You don't have to own it.
 
-Every bird brings the same to a fight, so a cheap bird is as good as a dear one:
+Every bird brings the same to a fight, so a cheap bird is as good as a dear one. Only its element and its trick differ:
 
 | Thing | Amount |
 | --- | --- |
-| Health | 100, which is also the most it can have. From the second fight on, you carry over what you have (see "Six fights in a row") |
+| Health | 100, which is also the most it can have, unless a reward adds more. From the second fight on, you carry over what you have (see "Six fights in a row") |
 | Mana | 30, which is also the most it can have |
 | Attack damage | 10 |
 | Attack miss chance | 10 |
 | Seeds | 2 |
 | Berries | 1 |
+| Mana back from Duck | 5 |
 
 Mana is what spells cost. It doesn't come back by itself.
 
-The `cost`, `health`, `damage`, `every`, `reach` and `skill` in a bird's file aren't used here. Its `flock` is, because that decides its element:
+The `cost`, `health`, `damage`, `every` and `reach` in a bird's file aren't used here. Its `flock` is, because that decides its element, and so is the kind of its `skill`, because that decides its trick:
 
 | Flock | Element |
 | --- | --- |
@@ -192,6 +193,20 @@ A bird knows the two spells of its element, one light and one heavy:
 
 A spell does **double damage** to a foe that is weak to its element. That's all elements do. Attacks have no element, and a foe's hits are never doubled, whatever bird you brought.
 
+### Tricks
+
+Every bird has one trick. It comes from the kind of skill in its file, so a bird file added later gets one too. The numbers in the skill aren't used, only its kind.
+
+| Skill | Trick | What it does |
+| --- | --- | --- |
+| `dodge` | Quick | Dodges the first hit that would land in each fight. A big hit counts |
+| `steal` | Thief | Gets back 5 health each time its attack or spell does damage, never past the most it can have |
+| `guard` | Thick feathers | Every hit takes 4 less off it, but always at least 1 |
+| `temper` | Temper | Its attacks and spells do 12 more while it has less than half the most health it can have |
+| None, or any other | Sharp-eyed | Its attacks never miss, and do 15 |
+
+So the birds today are: Frank and Linda are Quick, Gina is a Thief, Deb has Thick feathers, Big Carl and Nugget have Temper, and Craig and Walt are Sharp-eyed. Two birds of the same element can be very different against the same foe. Against the Cat, Big Carl wins about twice as often as Walt, and against the Old Tree, Linda more than twice as often as Craig. Up to the Shopping Cart, a bird of the wrong element can win too, though it takes longer and costs more health.
+
 ### Foes
 
 Foes are a list in `game/foes.js`.
@@ -206,19 +221,28 @@ Foes are a list in `game/foes.js`.
 | `element` | `fire`, `water`, `wind` or `earth` |
 | `weakness` | What its element is weak to, from the table above |
 | `missChance` | How often it misses, out of 100. A whole number from 0 to 90 |
+| `moves` | What it does on each turn, in order, from the list below. It goes round the list again and again |
 
-A foe has no mana, spells or items. It only hits.
+A foe has no mana, spells or items. On its turn it does one of these:
+
+| Move | What it does |
+| --- | --- |
+| `hit` | Hits for its damage. It can miss |
+| `big` | A big hit, for twice its damage. It can miss |
+| `guard` | Doesn't hit. Whatever you do to it that turn is halved |
+
+**You always see the foe's next move before you pick.** On turn 1 it's the first in its list, on turn 2 the second, and so on.
 
 These are the six foes, in the order you fight them:
 
-| Foe | Health | Damage | Miss chance | Weak to |
-| --- | --- | --- | --- | --- |
-| `squirrel` | 50 | 6 | 20 | `fire` |
-| `raccoon` | 100 | 11 | 15 | `earth` |
-| `shopping-cart` | 160 | 15 | 10 | `wind` |
-| `leaf-blower` | 210 | 17 | 20 | `fire` |
-| `cat` | 230 | 18 | 25 | `water` |
-| `old-tree` | 240 | 20 | 25 | `wind` |
+| Foe | Health | Damage | Miss chance | Weak to | Moves |
+| --- | --- | --- | --- | --- | --- |
+| `squirrel` | 50 | 6 | 20 | `fire` | hit, hit, guard |
+| `raccoon` | 100 | 11 | 15 | `earth` | hit, big, guard |
+| `shopping-cart` | 160 | 17 | 10 | `wind` | hit, hit, big |
+| `leaf-blower` | 240 | 24 | 20 | `fire` | big, hit, hit |
+| `cat` | 310 | 31 | 25 | `water` | hit, big, hit, guard |
+| `old-tree` | 330 | 32 | 25 | `wind` | big, hit, hit, guard |
 
 ### A turn
 
@@ -228,22 +252,25 @@ Turns count up from 1. You always go first. In each turn, in this order:
    - **Attack** costs nothing. It can miss.
    - **Spell** takes its mana, then does its damage. It never misses.
    - **Item** uses up one item. Seeds give back 30 health. A berry gives back 15 mana. Neither goes past the most your bird can have.
+   - **Duck** does no damage. It halves the foe's hit this turn and gives back 5 mana, never past the most. Against a big hit it's a good pick. Against a guard it only gives the mana.
    - **Run** ends the fight at once. It always works.
 2. **Is the foe out?** If it has no health left, you've won, and it doesn't hit back.
-3. **The foe hits back,** unless it misses. It does this after an item too.
+3. **The foe does its move.** It hits, hits big, or guards. It does this after an item or a Duck too.
 4. **Is your bird out?** If it has no health left, you've lost.
+
+The numbers go in this order. What you do: the attack or spell, then 12 more for Temper, then doubled if the foe is weak to it, then halved if the foe guards. What the foe does: its damage, twice that for a big hit, then halved if you ducked, then less for Thick feathers and Tough skin, but at least 1. Halving always rounds down. A dodged hit does nothing.
 
 Health never goes below 0. There's no limit on turns.
 
-Some picks aren't allowed: a spell your bird doesn't know or can't pay for, an item you've run out of, seeds at full health, a berry at full mana, and anything after the fight is over. You're told why and pick again. It doesn't use up the turn, and the foe doesn't hit.
+Some picks aren't allowed: a spell your bird doesn't know or can't pay for, an item you've run out of, seeds at full health, a berry at full mana, and anything after the fight is over. You're told why and pick again. It doesn't use up the turn, and the foe doesn't move.
 
 Running is neither a win nor a loss. Only health carries over to the next fight. Mana and items start fresh.
 
 ### Luck
 
-The only luck is missing. Damage is always the exact number. Luck is passed in as `rand`, a function that gives a number from 0 up to, but not including, 1, like `Math.random`. A hit misses when `rand() * 100` is less than the miss chance.
+The only luck is missing. Damage is always the exact number, and the foe's moves are always in the same order. Luck is passed in as `rand`, a function that gives a number from 0 up to, but not including, 1, like `Math.random`. A hit misses when `rand() * 100` is less than the miss chance.
 
-Call `rand` once when you attack, and once when the foe hits back, in that order. Don't call it for anything else. Then the same picks with the same luck always give the same fight.
+Call `rand` once when you attack, even for a Sharp-eyed bird, and once when the foe hits or hits big, in that order. Don't call it for anything else: not for spells, items, Duck, a guard or rewards. Then the same picks with the same luck always give the same fight.
 
 ### What a turn hands back
 
@@ -261,9 +288,14 @@ The battle is how things stand:
 | `bird`, `foe` | The `id` of each |
 | `element` | Your bird's element |
 | `spells` | The two spells it knows, light first. Each has its `id`, `mana` and `damage`, before any doubling |
+| `trick` | Your bird's trick: `quick`, `thief`, `feathers`, `temper` or `sharp` |
+| `dodgeReady` | `true` while a Quick bird still has its dodge |
+| `blocks` | How much less each hit takes off your bird, from Thick feathers and Tough skin |
 | `turn` | How many turns have been taken. 0 at the start |
+| `maxHealth` | The most health your bird can have |
 | `health`, `mana` | What your bird has left |
 | `foeHealth` | What the foe has left |
+| `foeMove` | The foe's next move: `hit`, `big` or `guard` |
 | `items` | How many of each you have left: `seeds` and `berry` |
 | `over` | `true` once the fight has ended |
 | `result` | `won`, `lost` or `ran`, or `null` while it's still going |
@@ -274,23 +306,27 @@ A pick is one of these:
 { "type": "attack" }
 { "type": "spell", "spell": "splash" }
 { "type": "item", "item": "seeds" }
+{ "type": "duck" }
 { "type": "run" }
 ```
 
-The turn is what just happened. It has `turn`, `health`, `mana`, `foeHealth`, `items`, `over` and `result`, which are the same as in the new battle, and these:
+The turn is what just happened. It has `turn`, `health`, `mana`, `foeHealth`, `foeMove`, `dodgeReady`, `items`, `over` and `result`, which are the same as in the new battle, and these:
 
 | Field | What it is |
 | --- | --- |
 | `pick` | What you picked |
-| `hit` | `true` if your attack or spell landed, `false` if it missed, `null` for an item or running |
-| `damage` | What you did to the foe, doubling included. 0 if nothing landed |
+| `hit` | `true` if your attack or spell landed, `false` if it missed, `null` for an item, Duck or running |
+| `damage` | What you did to the foe, everything included. 0 if nothing landed |
 | `weak` | `true` if the damage was doubled |
 | `healed` | Health your bird got back from seeds |
-| `manaBack` | Mana it got back from a berry |
-| `foeHit` | `true` if the foe hit back, `false` if it missed, `null` if the fight ended first |
+| `manaBack` | Mana it got back from a berry or a Duck |
+| `stole` | Health a Thief got back |
+| `trickWorked` | `true` if your bird's trick changed something this turn |
+| `foeDid` | The foe's move this turn: `hit`, `big` or `guard`, or `null` if the fight ended first |
+| `foeHit` | `true` if the foe's hit landed, `false` if it missed or was dodged, `null` if it guarded or the fight ended first |
 | `foeDamage` | What it did to your bird. 0 if nothing landed |
 
-`damage` and `foeDamage` are the full hit, even if there was less health left. `healed` and `manaBack` are what was really added.
+`damage` and `foeDamage` are the full hit, even if there was less health left. `healed`, `manaBack` and `stole` are what was really added.
 
 Running on turn 3 looks like this:
 
@@ -299,9 +335,9 @@ Running on turn 3 looks like this:
   "turn": 3,
   "pick": { "type": "run" },
   "hit": null, "damage": 0, "weak": false,
-  "healed": 0, "manaBack": 0,
-  "foeHit": null, "foeDamage": 0,
-  "health": 66, "mana": 15, "foeHealth": 150,
+  "healed": 0, "manaBack": 0, "stole": 0, "trickWorked": false,
+  "foeDid": null, "foeHit": null, "foeDamage": 0,
+  "health": 66, "mana": 15, "foeHealth": 150, "foeMove": "hit", "dodgeReady": false,
   "items": { "seeds": 2, "berry": 1 },
   "over": true, "result": "ran"
 }
@@ -322,16 +358,37 @@ You see all six foes, pick a bird, then fight them one after another. This part 
 | 5 | `cat` | `trees` |
 | 6 | `old-tree` | `trees` |
 
-- **Between fights** you get back 60 health, but never go past 100. You can switch to any other bird, or keep the one you have.
+- **After each win but the last** you pick one reward, then your bird.
+- **Between fights** you get back 60 health, but never go past the most your bird can have. You can switch to any other bird, or keep the one you have.
 - **Health is shared.** A new bird takes over the health you have left, so switching doesn't heal.
 - **Mana and items** are full again at the start of every fight.
 - **Beat all six** and you win the game.
-- **Lose one fight, or run from one,** and the game is over. Play again starts from the first fight.
+- **Lose one fight, or run from one,** and the game is over. Play again starts from the first fight, with no rewards.
 
 Nothing is saved, so reloading the page starts again from the first fight.
 
+### Rewards
+
+After each of the first five wins you pick one of these three. You keep it until the game is over, whichever bird you bring, and you can pick the same one again:
+
+| Reward | What it does |
+| --- | --- |
+| Bigger bird | The most health your bird can have goes up by 40, and you get the 40 now |
+| Heavier spell | Your heavy spell does 5 more, before doubling |
+| Tough skin | Every hit takes 4 less off your bird, but always at least 1. You can pick it twice, not more |
+
+There's no luck in rewards: the same three are offered every time.
+
 ### How hard it is
 
-Each fight is a bit harder than the one before. Simple play with the right bird for each foe should win all six about 35 times in 100. The lost games are lost to the last three foes: about 8 in 100 to the Leaf Blower, 21 to the Cat and 36 to the Old Tree.
+`test/players.js` plays thousands of whole games with test players, and `npm test` checks these numbers. `node test/players.js` prints them. Every player brings the same birds, a bird the foe is weak to with the best trick of those, and picks the same rewards: Bigger bird when its bird has under 40 health, or else Tough skin while it can, then Heavier spell. Only the moves differ.
 
-Simple play casts the light spell every turn, eats the berry when the mana is gone, then attacks. It eats seeds only when the next hit would knock it out, and finishes the foe with either spell if that's enough. Playing with more care wins more often. `node test/simple-play.js` plays thousands of games this way and counts where they're lost.
+| Player | How it plays | Wins all six |
+| --- | --- | --- |
+| Repeater | Picks the same move every turn: attack, the light spell, the heavy spell or Duck. When it can't pay for a spell it attacks | Under 2 in 100, whichever move |
+| Simple play | Doesn't look at the foe's next move. Finishes the foe with a spell if it can, eats seeds when a big hit would knock it out, casts its light spell, eats the berry, then attacks | Under 5 in 100 |
+| Planner | Looks at the foe's next move. Ducks a big hit, eats or ducks while the foe guards, casts its heavy spell into a hit | About 65 in 100 |
+
+The Leaf Blower is where the repeaters and simple play lose most. The planner gets past it, then loses some games to the Cat and more to the Old Tree.
+
+No reward is best every time. Picking only Bigger bird, or only Heavier spell, wins far fewer games, and Tough skin twice then Heavier spell, without looking at your health, wins fewer too. For each reward there's a moment when it's the best pick and one when it isn't. No bird is best against every foe.

@@ -61,15 +61,29 @@ test('every foe follows the rules', () => {
     whole('health', 1);
     whole('damage', 1);
     whole('missChance', 0, 90);
+    assert.ok(Array.isArray(foe.moves) && foe.moves.length > 0, `${foe.id}: moves`);
+    for (const move of foe.moves) assert.ok(['hit', 'big', 'guard'].includes(move), `${foe.id}: no move called ${move}`);
     assert.ok(elements[foe.element], `${foe.id}: element is ${foe.element}`);
     assert.equal(foe.weakness, elements[foe.element].weakTo, `${foe.id}: weakness`);
   }
 });
 
+const tricks = Object.fromEntries(table('Skill', 'Trick').map(([skill, trick]) => [skill, trick]));
+const trickOf = (bird) => ({ Quick: 'quick', Thief: 'thief', 'Thick feathers': 'feathers', Temper: 'temper', 'Sharp-eyed': 'sharp' })[
+  tricks[bird.skill?.type] ?? tricks['None, or any other']
+];
+const featherBlocks = number(/Every hit takes (\d+) less off it/);
+const thiefHeals = number(/Gets back (\d+) health each time/);
+const temperAdds = number(/do (\d+) more while it has less than half/);
+const sharpDamage = number(/never miss, and do (\d+)/);
+const duckMana = amounts['Mana back from Duck'];
+const sampleBird = JSON.parse(read(`../birds/${sample.bird}.json`));
+
 test('the sample fight starts the way the rules say', () => {
-  const bird = JSON.parse(read(`../birds/${sample.bird}.json`));
+  const bird = sampleBird;
   const foe = FOES.find(({ id }) => id === sample.foe);
   const element = elementOf[bird.flock] ?? elementOf['Any other flock'];
+  const trick = trickOf(bird);
   assert.deepEqual(sample.start, {
     bird: bird.id,
     foe: foe.id,
@@ -78,10 +92,15 @@ test('the sample fight starts the way the rules say', () => {
       { id: elements[element].light, ...lightSpell },
       { id: elements[element].heavy, ...heavySpell },
     ],
+    trick,
+    dodgeReady: trick === 'quick',
+    blocks: trick === 'feathers' ? featherBlocks : 0,
     turn: 0,
+    maxHealth: amounts.Health,
     health: amounts.Health,
     mana: amounts.Mana,
     foeHealth: foe.health,
+    foeMove: foe.moves[0],
     items: { seeds: amounts.Seeds, berry: amounts.Berries },
     over: false,
     result: null,
@@ -90,52 +109,90 @@ test('the sample fight starts the way the rules say', () => {
 
 test('every turn of the sample fight follows the rules', () => {
   const foe = FOES.find(({ id }) => id === sample.foe);
-  const { element, spells } = sample.start;
+  const { element, spells, trick, maxHealth } = sample.start;
   const rolls = [...sample.rolls];
   const misses = (chance) => rolls.shift() * 100 < chance;
-  let { health, mana, foeHealth, items } = sample.start;
+  let { health, mana, foeHealth, items, dodgeReady } = sample.start;
 
   for (const [index, turn] of sample.turns.entries()) {
     const { pick } = turn;
+    const foeMove = foe.moves[index % foe.moves.length];
     const want = {
-      turn: index + 1, pick, hit: null, damage: 0, weak: false, healed: 0, manaBack: 0, foeHit: null, foeDamage: 0,
+      turn: index + 1, pick, hit: null, damage: 0, weak: false, healed: 0, manaBack: 0, stole: 0, trickWorked: false,
+      foeDid: null, foeHit: null, foeDamage: 0,
     };
+    const angry = trick === 'temper' && health < maxHealth / 2;
     if (pick.type === 'attack') {
-      want.hit = !misses(amounts['Attack miss chance']);
-      want.damage = want.hit ? amounts['Attack damage'] : 0;
+      want.hit = !misses(amounts['Attack miss chance']) || trick === 'sharp';
+      want.damage = want.hit ? (trick === 'sharp' ? sharpDamage : amounts['Attack damage']) : 0;
+      want.trickWorked = trick === 'sharp';
     } else if (pick.type === 'spell') {
       const spell = spells.find(({ id }) => id === pick.spell);
       assert.ok(spell && spell.mana <= mana, `turn ${turn.turn}: can't cast ${pick.spell}`);
       mana -= spell.mana;
       want.hit = true;
-      want.weak = foe.weakness === element;
-      want.damage = spell.damage * (want.weak ? 2 : 1);
+      want.damage = spell.damage;
+    } else if (pick.type === 'duck') {
+      want.manaBack = Math.min(duckMana, amounts.Mana - mana);
     } else {
       assert.equal(pick.type, 'item', `turn ${turn.turn}: the sample is won, so nobody runs`);
       assert.ok(items[pick.item] > 0, `turn ${turn.turn}: no ${pick.item} left`);
       items = { ...items, [pick.item]: items[pick.item] - 1 };
-      if (pick.item === 'seeds') want.healed = Math.min(seedsGive, amounts.Health - health);
+      if (pick.item === 'seeds') want.healed = Math.min(seedsGive, maxHealth - health);
       else want.manaBack = Math.min(berryGives, amounts.Mana - mana);
       assert.ok(want.healed + want.manaBack > 0, `turn ${turn.turn}: ${pick.item} would add nothing`);
     }
-    foeHealth = Math.max(0, foeHealth - want.damage);
+    if (want.damage > 0 && angry) {
+      want.damage += temperAdds;
+      want.trickWorked = true;
+    }
+    if (pick.type === 'spell') {
+      want.weak = foe.weakness === element;
+      if (want.weak) want.damage *= 2;
+    }
+    if (foeMove === 'guard') want.damage = Math.floor(want.damage / 2);
     health += want.healed;
     mana += want.manaBack;
+    if (want.damage > 0 && trick === 'thief') {
+      want.stole = Math.min(thiefHeals, maxHealth - health);
+      health += want.stole;
+      want.trickWorked = true;
+    }
+    foeHealth = Math.max(0, foeHealth - want.damage);
     if (foeHealth > 0) {
-      want.foeHit = !misses(foe.missChance);
-      want.foeDamage = want.foeHit ? foe.damage : 0;
-      health = Math.max(0, health - want.foeDamage);
+      want.foeDid = foeMove;
+      if (foeMove !== 'guard') {
+        want.foeHit = !misses(foe.missChance);
+        if (want.foeHit && dodgeReady) {
+          want.foeHit = false;
+          dodgeReady = false;
+          want.trickWorked = true;
+        }
+        if (want.foeHit) {
+          want.foeDamage = foe.damage * (foeMove === 'big' ? 2 : 1);
+          if (pick.type === 'duck') want.foeDamage = Math.floor(want.foeDamage / 2);
+          if (trick === 'feathers') {
+            want.foeDamage = Math.max(1, want.foeDamage - featherBlocks);
+            want.trickWorked = true;
+          }
+        }
+        health = Math.max(0, health - want.foeDamage);
+      }
     }
     const result = foeHealth === 0 ? 'won' : health === 0 ? 'lost' : null;
-    assert.deepEqual(turn, { ...want, health, mana, foeHealth, items, over: result !== null, result });
+    const next = result === null ? foe.moves[(index + 1) % foe.moves.length] : foeMove;
+    assert.deepEqual(turn, { ...want, health, mana, foeHealth, foeMove: next, dodgeReady, items, over: result !== null, result });
     assert.equal(turn.over, index === sample.turns.length - 1, 'only the last turn ends the fight');
   }
   assert.deepEqual(rolls, [], 'every roll is used');
 });
 
-test('the sample fight shows each kind of pick, a miss from each side, and a doubled spell', () => {
+test('the sample fight shows each kind of pick and foe move, a Duck under a big hit, a trick, a miss from each side, and a doubled spell', () => {
   const { turns } = sample;
-  assert.deepEqual(new Set(turns.map(({ pick }) => pick.type)), new Set(['attack', 'spell', 'item']));
+  assert.deepEqual(new Set(turns.map(({ pick }) => pick.type)), new Set(['attack', 'spell', 'item', 'duck']));
+  assert.deepEqual(new Set(turns.map(({ foeDid }) => foeDid)), new Set(['hit', 'big', 'guard', null]));
+  assert.ok(turns.some(({ pick, foeDid }) => pick.type === 'duck' && foeDid === 'big'));
+  assert.ok(turns.some(({ trickWorked }) => trickWorked));
   assert.ok(turns.some(({ hit }) => hit === false));
   assert.ok(turns.some(({ foeHit }) => foeHit === false));
   assert.ok(turns.some(({ weak }) => weak));

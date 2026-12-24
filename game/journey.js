@@ -21,11 +21,11 @@ export const FIGHTS = [
 export const REWARDS = [
   { id: 'health', name: 'Bigger bird', does: 'Most health goes up by 40, and you get the 40 now.' },
   { id: 'heavy', name: 'Heavier spell', does: 'Your heavy spell does 5 more, before doubling.' },
-  { id: 'skin', name: 'Tough skin', does: 'Every hit takes 3 less off your bird, but always at least 1. You can pick it twice.' },
+  { id: 'skin', name: 'Tough skin', does: 'Every hit takes 4 less off your bird, but always at least 1. You can pick it twice.' },
 ];
 const MORE_HEALTH = 40;
 const MORE_HEAVY = 5;
-const LESS_HIT = 3;
+const LESS_HIT = 4;
 export const MOST_SKIN = 2; // Tough skin can be picked this many times, and no more
 
 const count = (rewards, id) => rewards.filter((taken) => taken === id).length;
