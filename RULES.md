@@ -1,6 +1,6 @@
 # Bird War: the rules
 
-This page is the agreement. If the code and this page disagree, the code is wrong. To change a rule, change this page first and get a second person to say yes.
+This page says how the game works today. It's a starting point, not a limit: any card can change a rule, or turn this into a different kind of game. Change this page in the same pull request as the code, so the two always agree.
 
 ## The idea
 
@@ -128,11 +128,11 @@ Within one tick, events go in the order of the steps above. Within a step, the l
 
 Playing against each other, accounts, saving a match, sound, phones, and drawn art. They're good ideas for later cards.
 
-## Settle these before you build
+## Nobody has decided these for good
+
+The game works without an answer. If you want one of them different, make a card for it.
 
 1. Is first to 3 wins the right length?
-2. Should you see the computer's birds before you place yours? This draft says no.
+2. Should you see the computer's birds before you place yours? Now you don't.
 3. Who is the computer? "The Trees" fits the story so far.
 4. Is 6 birds the right number?
-
-Write each answer into the rules above, then delete this section.

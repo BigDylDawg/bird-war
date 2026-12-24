@@ -6,7 +6,7 @@ A small browser game. Buy birds, place them, and watch them fight the computer's
 
 To try the newest version on your own computer, run `npm start` in this folder and open the address it shows.
 
-- **`RULES.md`** is how the game works. Read this first.
+- **`RULES.md`** is how the game works today. Read this first. Any card can change it.
 - **`CARDS.md`** is the first ten jobs.
 - **`CLAUDE.md`** is what every agent has to follow.
 - **`birds/`** is where you add your own.
