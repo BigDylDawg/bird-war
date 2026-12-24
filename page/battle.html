@@ -7,7 +7,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="battle.css">
   <link rel="stylesheet" href="effects.css">
-  <script type="module" src="battle.js"></script>
+  <script type="module" src="moves.js"></script>
 </head>
 <body>
   <main>
@@ -63,7 +63,7 @@
       </div>
     </section>
 
-    <section id="panel" aria-label="Health and mana">
+    <section id="panel" aria-label="Health, mana and moves">
       <div class="stats">
         <h2 id="bird-name"></h2>
         <p class="label">Health <span id="bird-health"></span></p>
@@ -75,9 +75,19 @@
         <h2 id="foe-name"></h2>
         <p class="label">Health <span id="foe-health"></span></p>
         <div class="bar" aria-hidden="true"><div id="foe-health-fill" class="health"></div></div>
-        <p class="label">Mana <span id="foe-mana"></span></p>
-        <div class="bar" aria-hidden="true"><div id="foe-mana-fill" class="mana"></div></div>
+        <div id="foe-mana-row">
+          <p class="label">Mana <span id="foe-mana"></span></p>
+          <div class="bar" aria-hidden="true"><div id="foe-mana-fill" class="mana"></div></div>
+        </div>
       </div>
+      <p id="happened" role="status"></p>
+      <div id="menu" role="group" aria-label="Pick your move">
+        <button type="button" id="move-attack" aria-disabled="true">Attack</button>
+        <button type="button" id="move-spell" aria-disabled="true" aria-expanded="false" aria-controls="choices">Spell</button>
+        <button type="button" id="move-item" aria-disabled="true" aria-expanded="false" aria-controls="choices">Item</button>
+        <button type="button" id="move-run" aria-disabled="true">Run</button>
+      </div>
+      <div id="choices" role="group"></div>
     </section>
   </main>
 </body>

@@ -31,17 +31,6 @@ test('the window has a place and two fighters, with the panel under it', () => {
   assert.deepEqual(found, [...found].sort((a, b) => a - b));
 });
 
-test('the page starts with sample names and numbers for both sides', () => {
-  for (const side of ['bird', 'foe']) {
-    assert.notEqual(part(`${side}-name`).textContent, '');
-    assert.equal(part(side).attributes['aria-label'], part(`${side}-name`).textContent);
-    for (const bar of ['health', 'mana']) {
-      assert.match(part(`${side}-${bar}`).textContent, /^\d+ \/ \d+$/);
-      assert.match(part(`${side}-${bar}-fill`).style.width, /^[\d.]+%$/);
-    }
-  }
-});
-
 test('names, bars and drawings follow what the page is given', () => {
   drawBattle({
     place: 'trees',
@@ -52,11 +41,22 @@ test('names, bars and drawings follow what the page is given', () => {
     'art/places/trees.svg', 'art/birds/gina.svg', 'art/foes/old-tree.svg',
   ]);
   assert.deepEqual([part('bird-name').textContent, part('foe-name').textContent], ['Gina', 'Old Tree']);
+  assert.deepEqual([part('bird'), part('foe')].map(({ attributes }) => attributes['aria-label']), ['Gina', 'Old Tree']);
   assert.deepEqual([part('bird-health').textContent, part('foe-mana').textContent], ['30 / 40', '5 / 50']);
   assert.deepEqual(
     ['bird-health', 'bird-mana', 'foe-health', 'foe-mana'].map((bar) => part(`${bar}-fill`).style.width),
     ['75%', '0%', '100%', '10%'],
   );
+});
+
+test('a foe with no mana has no mana bar', () => {
+  assert.equal(part('foe-mana-row').hidden, false);
+  drawBattle({
+    place: 'trees',
+    bird: { id: 'gina', name: 'Gina', health: 30, maxHealth: 40, mana: 0, maxMana: 10 },
+    foe: { id: 'old-tree', name: 'Old Tree', health: 200, maxHealth: 200 },
+  });
+  assert.equal(part('foe-mana-row').hidden, true);
 });
 
 test('a stand-in shows only while its drawing is missing', () => {
