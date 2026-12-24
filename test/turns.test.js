@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { startBattle, takeTurn, elementOf } from '../game/battle.js';
 import { FOES } from '../game/foes.js';
-import { birdFor, playOut, seeded } from './simple-play.js';
+import { birdFor, playOut, seeded } from './players.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const sample = read('../examples/battle.json');

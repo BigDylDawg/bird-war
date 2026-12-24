@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { FOES } from '../game/foes.js';
-import { playGames } from './simple-play.js';
+import { playGames } from './players.js';
 
 const rules = readFileSync(new URL('../RULES.md', import.meta.url), 'utf8');
 const { games, won, lost } = playGames(10000);
