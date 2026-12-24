@@ -29,6 +29,7 @@ a:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
 .card strong { font-size: 1.375rem; }
 .card .line { font-style: italic; }
 .card .element { margin-top: auto; padding-top: 0.25rem; font-weight: bold; }
+.card .trick { font-size: 0.875rem; }
 
 .art { display: grid; place-items: center; width: min(100%, 9rem); aspect-ratio: 1; font-size: 4rem; }
 .art img { width: 100%; height: 100%; }

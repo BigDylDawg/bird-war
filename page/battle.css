@@ -69,6 +69,9 @@ h1 { text-align: center; font-size: 1.75rem; color: #f2c14e; }
 }
 
 h2 { overflow-wrap: anywhere; font-size: 1.375rem; }
+.note { font-size: 0.9375rem; }
+#foe-next { color: #f2c14e; }
+#menu button span { display: block; font-size: 0.8125rem; }
 .label { display: flex; justify-content: space-between; margin-top: 0.25rem; font-variant-numeric: lining-nums; }
 .bar { height: 0.875rem; overflow: hidden; border: 2px solid #1d1a26; border-radius: 0.5rem; background: #1d1a26; }
 .bar > * { height: 100%; transition: width 0.4s; }
@@ -80,6 +83,8 @@ h2 { overflow-wrap: anywhere; font-size: 1.375rem; }
 #menu { grid-area: 2 / 1 / span 2; align-content: start; }
 #choices { grid-area: 3 / 2; min-height: 6.25rem; align-content: start; }
 #menu, #choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+#menu { grid-template-columns: repeat(3, 1fr); }
+#menu button span { font-size: 0.75rem; line-height: 1.1; }
 
 /* After a win, the birds and one button take the place of the menu. */
 #between { grid-area: 3 / 1 / auto / span 2; }
@@ -99,6 +104,11 @@ h2 { overflow-wrap: anywhere; font-size: 1.375rem; }
 #swap .art { grid-row: span 2; height: 2.25rem; font-size: 1.5rem; }
 #swap .art img { display: block; width: 100%; height: 100%; }
 #next { width: 100%; }
+#reminder { margin-bottom: 0.375rem; }
+#rewards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+#panel #rewards button { padding: 0.375rem 0.5rem; font-size: 0.875rem; text-align: left; }
+#rewards button > * { display: block; }
+#rewards strong { font-size: 1.125rem; }
 
 #panel button, #play-again {
   min-height: 3rem;
@@ -142,10 +152,13 @@ h2 { overflow-wrap: anywhere; font-size: 1.375rem; }
   #panel { gap: 0.625rem 1rem; padding: 0.625rem 0.75rem 0.75rem; }
   h2 { font-size: 1.125rem; }
   #happened { grid-area: 2 / 1 / auto / span 2; }
-  #menu { grid-area: 3 / 1 / auto / span 2; }
+  #menu { grid-area: 3 / 1 / auto / span 2; grid-template-columns: 1fr 1fr; }
   #choices { grid-area: 4 / 1 / auto / span 2; }
   #panel #swap button { grid-template-columns: 1fr; justify-items: center; padding: 0.125rem 0; text-align: center; }
   #swap .art { grid-row: auto; width: 2.25rem; }
+  #rewards { grid-template-columns: 1fr; }
+  #swap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body { padding-bottom: 4rem; } /* clear of a phone's buttons at the bottom */
 }
 
 /* Between fights, on anything wider than a phone: closer together, with smaller birds, so
@@ -156,4 +169,9 @@ h2 { overflow-wrap: anywhere; font-size: 1.375rem; }
   #panel #swap button { grid-template-columns: 1.75rem 1fr; min-height: 2.5rem; padding-block: 0; }
   #swap .art { height: 1.75rem; }
   #panel #next { min-height: 2.75rem; }
+  #panel:has(#between:not([hidden])) .note { font-size: 0.8125rem; }
+  #panel:has(#between:not([hidden])) #foe-next { display: none; }
+  #reminder { display: none; } /* the line above it says the same, and there's no room */
+  #swap span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #panel:has(#between:not([hidden])) .label { margin-top: 0; }
 }
