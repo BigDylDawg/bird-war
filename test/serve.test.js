@@ -93,7 +93,7 @@ test('the battle page opens, with everything it loads', async () => {
   const page = await ask('/page/battle.html');
   assert.equal(page.status, 200);
   const links = [...page.body.matchAll(/(?:src|href)="(?!data:)([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(links.sort(), ['battle.css', 'battle.js', 'effects.css']);
+  assert.deepEqual(links.sort(), ['battle.css', 'effects.css', 'moves.js']);
   for (const link of links) assert.equal((await ask(`/page/${link}`)).status, 200, link);
 });
 
