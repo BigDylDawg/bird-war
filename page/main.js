@@ -1,4 +1,6 @@
-// Draws the empty battlefield and the first two birds.
+// Draws the battlefield, plays the sample fight on it, and shows the first two birds.
+import { createPlayer } from './playback.js';
+
 const SHOWN = ['frank.json', 'gina.json'];
 const SPOTS = [0, 1, 2];
 
@@ -64,10 +66,83 @@ function drawBird(bird) {
   );
 }
 
-async function loadBird(file) {
-  const response = await fetch(`/birds/${file}`);
-  if (!response.ok) throw new Error(`${file} didn't load (${response.status})`);
+// Puts a fighting bird on its perch, and returns a function that redraws it.
+function drawFighter({ id, full }, { look, name }) {
+  const [side, row, spot] = id.split('-');
+  const perch = document.querySelector(`.perch[data-side="${side}"][data-row="${row}"][data-spot="${spot}"]`);
+  const picture = make('span', 'fighter-look', look);
+  picture.setAttribute('aria-hidden', 'true');
+  const fill = make('div', 'fill');
+  const bar = make('div', 'bar', fill);
+  bar.setAttribute('aria-hidden', 'true'); // the numbers under it say the same
+  const health = make('div', 'health');
+  const fighter = make('div', 'fighter', make('div', 'who', picture, name), bar, health);
+  let note = make('div', 'note');
+  perch.classList.add('taken');
+  perch.replaceChildren(fighter, note);
+
+  return (bird, latest) => {
+    fill.style.width = `${(bird.health / full) * 100}%`;
+    health.textContent = bird.out ? 'Out' : `${bird.health} of ${full} health`;
+    fighter.classList.toggle('out', bird.out);
+    perch.classList.toggle('acting', latest?.from === id);
+
+    // A new note each time, so two hits in a row both pop up.
+    const fresh = make('div', 'note');
+    if (latest?.to === id || latest?.bird === id) {
+      const words = { hit: `−${latest.damage}`, dodge: 'Dodged!', heal: `+${latest.amount}`, out: 'Out!' };
+      fresh.classList.add(latest.type);
+      fresh.textContent = words[latest.type];
+    }
+    fresh.setAttribute('aria-hidden', 'true'); // the line under the field says it in words
+    note.replaceWith(fresh);
+    note = fresh;
+  };
+}
+
+function watch(result, birds) {
+  const find = (id) => document.querySelector(`#${id}`);
+  const [winner, happened, play, normal, double, skip] =
+    ['winner', 'happened', 'play', 'normal', 'double', 'skip'].map(find);
+  const redraw = new Map(result.start.map((bird) => [bird.id, drawFighter({ id: bird.id, full: bird.health }, birds[bird.bird])]));
+  const names = Object.fromEntries(Object.entries(birds).map(([id, bird]) => [id, bird.name]));
+  let shown;
+
+  const player = createPlayer(result, names, (view) => {
+    // The event that's already up stays as it is when only a button changed.
+    if (!shown || view.latest !== shown.latest || view.finished !== shown.finished) {
+      for (const bird of view.birds) redraw.get(bird.id)(bird, view.latest);
+      happened.textContent = view.line;
+      winner.textContent = view.winner;
+    }
+    play.textContent = view.playing ? 'Pause' : 'Play';
+    normal.setAttribute('aria-pressed', String(!view.double));
+    double.setAttribute('aria-pressed', String(view.double));
+    // Not `disabled`, which would drop the keyboard's place on the page.
+    for (const button of [play, skip]) button.setAttribute('aria-disabled', String(view.finished));
+    shown = view;
+  });
+
+  play.addEventListener('click', () => (shown.playing ? player.pause() : player.play()));
+  normal.addEventListener('click', () => player.setDouble(false));
+  double.addEventListener('click', () => player.setDouble(true));
+  skip.addEventListener('click', () => player.skip());
+  find('controls').hidden = false;
+}
+
+async function load(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`${path} didn't load (${response.status})`);
   return response.json();
+}
+
+const loadBird = (file) => load(`/birds/${file}`);
+
+function showProblem(id, words, error) {
+  console.error(error);
+  const problem = document.querySelector(id);
+  problem.textContent = `${words}: ${error.message}`;
+  problem.hidden = false;
 }
 
 document.querySelector('#battlefield').append(...SIDES.map(drawSide));
@@ -76,8 +151,14 @@ try {
   const birds = await Promise.all(SHOWN.map(loadBird));
   document.querySelector('#birds').append(...birds.map(drawBird));
 } catch (error) {
-  console.error(error);
-  const problem = document.querySelector('#problem');
-  problem.textContent = `The birds couldn't be loaded: ${error.message}`;
-  problem.hidden = false;
+  showProblem('#problem', "The birds couldn't be loaded", error);
+}
+
+try {
+  const { result } = await load('/examples/fight.json');
+  const ids = [...new Set(result.start.map(({ bird }) => bird))];
+  const files = await Promise.all(ids.map((id) => loadBird(`${id}.json`)));
+  watch(result, Object.fromEntries(files.map((bird) => [bird.id, bird])));
+} catch (error) {
+  showProblem('#fight-problem', "The fight couldn't be loaded", error);
 }

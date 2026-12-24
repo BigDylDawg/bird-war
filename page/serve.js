@@ -1,5 +1,5 @@
 // A tiny web server for playing on this computer only. It hands out the page,
-// the game code and the bird files, and nothing else.
+// the game code, the bird files and the sample fight, and nothing else.
 import { createServer } from 'node:http';
 import { readFile, readdir, realpath, stat } from 'node:fs/promises';
 import { realpathSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const HOST = '127.0.0.1';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const FOLDERS = ['page', 'game', 'birds'];
+const FOLDERS = ['page', 'game', 'birds', 'examples'];
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

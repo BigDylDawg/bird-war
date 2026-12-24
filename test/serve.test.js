@@ -65,13 +65,19 @@ test('the game code opens', async () => {
   assert.equal((await ask('/game/fight.js')).status, 200);
 });
 
-test('anything outside the three folders is refused', async () => {
+test('the sample fight opens', async () => {
+  const fight = await ask('/examples/fight.json');
+  assert.equal(fight.status, 200);
+  assert.equal(fight.body, readFileSync(new URL('../examples/fight.json', import.meta.url), 'utf8'));
+});
+
+test('anything outside the four folders is refused', async () => {
   const paths = [
     '/package.json',
     '/RULES.md',
     '/.git/config',
     '/test/serve.test.js',
-    '/examples/fight.json',
+    '/examples/../package.json',
     '/../package.json',
     '/page/../package.json',
     '/page/%2e%2e/package.json',
@@ -91,7 +97,7 @@ test('anything outside the three folders is refused', async () => {
 });
 
 test('folders and missing files are refused', async () => {
-  for (const path of ['/page', '/page/', '/game/', '/birds', '/birds/nobody.json']) {
+  for (const path of ['/page', '/page/', '/game/', '/examples/', '/birds', '/birds/nobody.json']) {
     assert.equal((await ask(path)).status, 404, path);
   }
 });
