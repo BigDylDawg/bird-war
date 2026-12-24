@@ -1,0 +1,14 @@
+{
+  "id": "nugget",
+  "name": "Nugget",
+  "flock": "chickens",
+  "by": "rawb0t",
+  "look": "🐔",
+  "line": "Does not know about the name.",
+  "cost": 1,
+  "health": 34,
+  "damage": 3,
+  "every": 12,
+  "reach": "near",
+  "skill": { "type": "temper", "adds": 3 }
+}

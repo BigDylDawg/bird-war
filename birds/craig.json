@@ -1,0 +1,14 @@
+{
+  "id": "craig",
+  "name": "Craig",
+  "flock": "crows",
+  "by": "rawb0t",
+  "look": "🐦‍⬛",
+  "line": "Remembers your face. And your car.",
+  "cost": 2,
+  "health": 40,
+  "damage": 8,
+  "every": 8,
+  "reach": "far",
+  "skill": null
+}

@@ -1,0 +1,14 @@
+{
+  "id": "big-carl",
+  "name": "Big Carl",
+  "flock": "geese",
+  "by": "rawb0t",
+  "look": "🦆",
+  "line": "The path is closed. Carl closed it.",
+  "cost": 5,
+  "health": 140,
+  "damage": 15,
+  "every": 15,
+  "reach": "near",
+  "skill": { "type": "temper", "adds": 10 }
+}

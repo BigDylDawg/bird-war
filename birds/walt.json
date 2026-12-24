@@ -1,0 +1,14 @@
+{
+  "id": "walt",
+  "name": "Walt",
+  "flock": "geese",
+  "by": "rawb0t",
+  "look": "🪿",
+  "line": "Was here before the parking lot.",
+  "cost": 1,
+  "health": 30,
+  "damage": 4,
+  "every": 10,
+  "reach": "near",
+  "skill": null
+}
