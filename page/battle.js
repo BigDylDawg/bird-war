@@ -1,17 +1,13 @@
 // Draws the battle scene: the place, the two fighters, and their health and mana.
 // There are no fight rules here. It only shows the numbers it's given.
 
-// Made-up numbers, until there's a real fight to show.
-const SAMPLE = {
-  place: 'park',
-  bird: { id: 'frank', name: 'Frank', health: 52, maxHealth: 75, mana: 18, maxMana: 30 },
-  foe: { id: 'squirrel', name: 'Squirrel', health: 24, maxHealth: 60, mana: 15, maxMana: 20 },
-};
-
 const find = (id) => document.querySelector(`#${id}`);
+const shown = {}; // the drawing each part has now
 
 // Shows a drawing, or the stand-in shape while there's no such file.
 function showArt(name, path) {
+  if (shown[name] === path) return; // loading it again could make it flicker
+  shown[name] = path;
   const art = find(`${name}-art`);
   const standIn = find(`${name}-stand-in`);
   const missing = (yes) => {
@@ -33,14 +29,14 @@ function showFighter(side, folder, fighter) {
   find(side).setAttribute('aria-label', fighter.name);
   find(`${side}-name`).textContent = fighter.name;
   showBar(`${side}-health`, fighter.health, fighter.maxHealth);
-  showBar(`${side}-mana`, fighter.mana, fighter.maxMana);
+  if (fighter.maxMana) showBar(`${side}-mana`, fighter.mana, fighter.maxMana);
 }
 
-// Takes the same shape as SAMPLE. Call it again whenever something changes.
+// Call it again whenever something changes. `place` is a name from art/places/, and a
+// fighter is { id, name, health, maxHealth, mana, maxMana }. A foe can leave out the mana.
 export function drawBattle({ place, bird, foe }) {
   showArt('place', `art/places/${place}.svg`);
   showFighter('bird', 'birds', bird);
   showFighter('foe', 'foes', foe);
+  find('foe-mana-row').hidden = !foe.maxMana;
 }
-
-drawBattle(SAMPLE);
