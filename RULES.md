@@ -2,6 +2,8 @@
 
 This page says how the game works today. It's a starting point, not a limit: any card can change a rule, or turn this into a different kind of game. Change this page in the same pull request as the code, so the two always agree.
 
+There are two games. The first thing you see is six turn-based fights in a row: "Turn-based fights" and "Six fights in a row", at the end of this page. The rest is about the first game, the flock game, which is behind a link on the first page.
+
 ## The idea
 
 You buy birds, place them, and watch them fight the computer's flock. You make every choice before the fight. Nobody presses anything during it.
@@ -141,17 +143,17 @@ The game works without an answer. If you want one of them different, make a card
 
 One bird against one foe, taking turns. This is a second kind of fight, next to the flock game. Nothing above this line changes, and the two share only the bird files: a turn-based fight costs no crumbs and doesn't touch a match, its score or its shop.
 
-The fight is in `game/battle.js`, the foes are in `game/foes.js`, and `examples/battle.json` is a sample fight. `page/battle.html` is where you play one. You can't pick the bird or the foe there yet: it's always Frank against the Shopping Cart.
+The fight is in `game/battle.js`, the foes are in `game/foes.js`, and `examples/battle.json` is a sample fight. `page/battle.html` is where you play them.
 
 ### What your bird brings
 
 You see the foe first, with all its fields. Then you pick any bird from `birds/`. You don't have to own it.
 
-Every bird starts every fight the same, so a cheap bird is as good as a dear one:
+Every bird brings the same to a fight, so a cheap bird is as good as a dear one:
 
 | Thing | Amount |
 | --- | --- |
-| Health | 100, which is also the most it can have |
+| Health | 100, which is also the most it can have. From the second fight on, you carry over what you have (see "Six fights in a row") |
 | Mana | 30, which is also the most it can have |
 | Attack damage | 10 |
 | Attack miss chance | 10 |
@@ -224,7 +226,7 @@ Health never goes below 0. There's no limit on turns.
 
 Some picks aren't allowed: a spell your bird doesn't know or can't pay for, an item you've run out of, seeds at full health, a berry at full mana, and anything after the fight is over. You're told why and pick again. It doesn't use up the turn, and the foe doesn't hit.
 
-Running is neither a win nor a loss. Nothing carries over to the next fight: health, mana and items all start fresh.
+Running is neither a win nor a loss. Only health carries over to the next fight. Mana and items start fresh.
 
 ### Luck
 
@@ -295,3 +297,24 @@ Running on turn 3 looks like this:
 ```
 
 `examples/battle.json` has the `bird` and `foe` that fought, the `rolls` that `rand` gave in order, the battle at the `start`, and the list of `turns`.
+
+## Six fights in a row
+
+You see all six foes, pick a bird, then fight them one after another. This part is in `game/journey.js`. Each fight follows "Turn-based fights" above.
+
+| Fight | Foe | Where |
+| --- | --- | --- |
+| 1 | `squirrel` | `park` |
+| 2 | `raccoon` | `park` |
+| 3 | `shopping-cart` | `parking-lot` |
+| 4 | `leaf-blower` | `parking-lot` |
+| 5 | `cat` | `trees` |
+| 6 | `old-tree` | `trees` |
+
+- **Between fights** you get back 60 health, but never go past 100. You can switch to any other bird, or keep the one you have.
+- **Health is shared.** A new bird takes over the health you have left, so switching doesn't heal.
+- **Mana and items** are full again at the start of every fight.
+- **Beat all six** and you win the game.
+- **Lose one fight, or run from one,** and the game is over. Play again starts from the first fight.
+
+Nothing is saved, so reloading the page starts again from the first fight.

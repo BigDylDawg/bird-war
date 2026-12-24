@@ -1,0 +1,41 @@
+/* The first page, where you pick a bird. The colours and the frame come from battle.css. */
+
+main { width: min(100%, 60rem); }
+h2 { margin-top: 1.25rem; text-align: center; }
+#intro, #old-game { text-align: center; font-size: 1.125rem; }
+#old-game { margin-top: 1.5rem; }
+#problem { margin-top: 1rem; text-align: center; color: #ffb3a7; }
+a { color: #f2c14e; }
+a:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+
+#birds, #foes { display: grid; gap: 0.75rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+#birds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#foes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.card, #foes li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 0.5rem;
+  border: 3px solid #7a4f2b;
+  border-radius: 0.75rem;
+  background: #40304a;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.card { background: #f7ecd0; color: #1d1a26; text-decoration: none; touch-action: manipulation; }
+.card:hover { background: #f2c14e; }
+.card strong { font-size: 1.375rem; }
+.card .line { font-style: italic; }
+.card .element { margin-top: auto; padding-top: 0.25rem; font-weight: bold; }
+
+.art { display: grid; place-items: center; width: min(100%, 9rem); aspect-ratio: 1; font-size: 4rem; }
+.art img { width: 100%; height: 100%; }
+#foes .art { width: min(100%, 6rem); font-size: 3rem; }
+
+@media (max-width: 40rem) {
+  #birds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  #foes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .art { width: min(100%, 7rem); }
+}

@@ -42,13 +42,23 @@ test('the page opens, with everything it loads', async () => {
 
   const links = [...page.body.matchAll(/(?:src|href)="(?!data:)([^"]+)"/g)].map((match) => match[1]);
   // No / in front, or they wouldn't be found on the web page, where the game sits in a folder.
-  assert.deepEqual(links.sort(), ['page/main.js', 'page/style.css']);
-  const types = { 'page/main.js': /^text\/javascript/, 'page/style.css': /^text\/css/ };
+  assert.deepEqual(links.sort(), ['page/battle.css', 'page/flock.html', 'page/pick.css', 'page/pick.js']);
+  const types = { html: /^text\/html/, js: /^text\/javascript/, css: /^text\/css/ };
   for (const link of links) {
     const file = await ask(`/${link}`);
     assert.equal(file.status, 200, link);
-    assert.match(file.headers['content-type'], types[link]);
+    assert.match(file.headers['content-type'], types[link.split('.').pop()]);
   }
+});
+
+test('the old flock game opens, with everything it loads', async () => {
+  const page = await ask('/page/flock.html');
+  assert.equal(page.status, 200);
+  // Its addresses start from the folder above, so its code can stay as it was.
+  assert.match(page.body, /<base href="\.\.\/">[\s\S]*<link rel="stylesheet"/);
+  const links = [...page.body.matchAll(/(?:src|href)="(?!data:|\.\.\/")([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(links.sort(), ['page/main.js', 'page/style.css']);
+  for (const link of links) assert.equal((await ask(`/${link}`)).status, 200, link);
 });
 
 test('the bird list has Frank and Gina, and their files open', async () => {
@@ -93,8 +103,8 @@ test('the battle page opens, with everything it loads', async () => {
   const page = await ask('/page/battle.html');
   assert.equal(page.status, 200);
   const links = [...page.body.matchAll(/(?:src|href)="(?!data:)([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(links.sort(), ['battle.css', 'effects.css', 'moves.js']);
-  for (const link of links) assert.equal((await ask(`/page/${link}`)).status, 200, link);
+  assert.deepEqual(links.sort(), ['../', 'battle.css', 'effects.css', 'moves.js']);
+  for (const link of links.filter((name) => name !== '../')) assert.equal((await ask(`/page/${link}`)).status, 200, link);
 });
 
 test('anything outside the four folders is refused', async () => {

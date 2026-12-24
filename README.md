@@ -1,6 +1,6 @@
 # Bird War
 
-A small browser game. Buy birds, place them, and watch them fight the computer's flock.
+A small browser game. Pick a bird and fight six foes in a row, taking turns. The first version, where you buy a flock and watch it fight the computer's, is behind a link on the first page.
 
 **Play it: https://bigdyldawg.github.io/bird-war/**
 

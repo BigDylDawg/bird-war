@@ -1,18 +1,16 @@
-// The fight on the battle page: the menu, and showing each turn.
-// The rules are in game/battle.js. This only passes on what you pick, then shows
-// what came back: your bird's part first, then the foe's. The menu is locked until
-// all of it has been shown.
-import { BERRY_MANA, MOST_HEALTH, MOST_MANA, SEEDS_HEAL, startBattle, takeTurn } from '../game/battle.js';
-import { FOES } from '../game/foes.js';
+// The game on the battle page: six fights in a row, with the menu, each turn, and the end.
+// The rules are in game/battle.js and game/journey.js. This only passes on what you pick,
+// then shows what came back: your bird's part first, then the foe's. The menu is locked
+// until all of it has been shown.
+import { BERRY_MANA, MOST_HEALTH, MOST_MANA, SEEDS_HEAL, takeTurn } from '../game/battle.js';
+import { FIGHTS, foeOf, restUp, startFight } from '../game/journey.js';
+import { artOf, elementName, loadBirds, make } from './birds.js';
 import { drawBattle } from './battle.js';
+import { castSpell, fallOver, hurt, lunge, showDamage, standUp } from './effects.js';
 import { nextBox } from './place.js';
 
-// The one fight there is, until you can pick. You can win it, but not with attacks alone.
-const BIRD = 'frank';
-const FOE = 'shopping-cart';
-const PLACE = 'parking-lot';
-
 export const SHOW_FOR = 1200; // how long each part of a turn is shown, in milliseconds
+export const LANDS_AFTER = { hit: 200, spell: 300 }; // when an effect reaches the other side
 
 const ITEMS = [
   { id: 'seeds', name: 'Seeds', does: `Gives back ${SEEDS_HEAL} health` },
@@ -23,9 +21,13 @@ const find = (id) => document.querySelector(`#${id}`);
 const menu = ['attack', 'spell', 'item', 'run'].map((name) => find(`move-${name}`));
 const [attackButton, spellButton, itemButton, runButton] = menu;
 const choices = find('choices');
+const swap = find('swap'); // the birds to pick from between fights
+const nextButton = find('next');
 
-const foe = FOES.find(({ id }) => id === FOE);
-let bird;
+let birds;
+let bird; // the one fighting now
+let index = 0; // which of the fights this is, from 0
+let foe = foeOf(index);
 let battle;
 let locked = true; // nothing to pick until the fight has loaded
 let opener = null; // the button whose list is open, or null
@@ -41,7 +43,7 @@ function lock(yes) {
 
 function draw({ health, mana, foeHealth }) {
   drawBattle({
-    place: PLACE,
+    place: FIGHTS[index].place,
     bird: { id: bird.id, name: bird.name, health, maxHealth: MOST_HEALTH, mana, maxMana: MOST_MANA },
     foe: { id: foe.id, name: foe.name, health: foeHealth, maxHealth: foe.health },
   });
@@ -57,34 +59,125 @@ function birdLine({ pick, hit, damage, weak, healed, manaBack }) {
     : `${bird.name} eats a berry and gets back ${manaBack} mana.`;
 }
 
-function endLine(result) {
-  const words = {
-    won: `You won! ${foe.name} is out.`,
-    lost: `You lost. ${bird.name} is out.`,
-    ran: `${bird.name} ran away. Nobody won.`,
-  };
-  return `${words[result]} Reload the page to fight again.`;
+function endLine({ result, health }) {
+  if (result === 'lost') return `${foe.name} knocked ${bird.name} out.`;
+  if (result === 'ran') return `${bird.name} ran away.`;
+  if (index + 1 === FIGHTS.length) return `${foe.name} is out!`;
+  const back = restUp(health) - health;
+  const next = foeOf(index + 1);
+  return `${foe.name} is out!${back > 0 ? ` You get back ${back} health.` : ''} Next is ${next.name}, weak to ${next.weakness}.`;
 }
 
-// What to show for a turn, in order: the words, and the numbers for the bars.
+// What to show for a turn, in order. Each part has the words, the numbers for the bars,
+// and what moves: `start` begins it, `lands` is how long until the bars change, and
+// whoever is `hurt` then loses `damage`.
 function partsOf(turn, before) {
+  const { pick } = turn;
   const parts = [];
-  if (turn.pick.type !== 'run') {
-    parts.push([birdLine(turn), { ...turn, health: before.health + turn.healed }]);
+  if (pick.type !== 'run') {
+    const part = { words: birdLine(turn), numbers: { ...turn, health: before.health + turn.healed } };
+    if (pick.type === 'attack') Object.assign(part, { start: () => lunge('bird'), lands: LANDS_AFTER.hit });
+    if (pick.type === 'spell') Object.assign(part, { start: () => castSpell(battle.element, 'foe'), lands: LANDS_AFTER.spell });
+    if (turn.hit) Object.assign(part, { hurt: 'foe', damage: turn.damage });
+    parts.push(part);
   }
   if (turn.foeHit !== null) {
-    parts.push([`${foe.name} hits back ${turn.foeHit ? `for ${turn.foeDamage} damage` : 'but misses'}.`, turn]);
+    parts.push({
+      words: `${foe.name} hits back ${turn.foeHit ? `for ${turn.foeDamage} damage` : 'but misses'}.`,
+      numbers: turn,
+      start: () => lunge('foe'),
+      lands: LANDS_AFTER.hit,
+      ...(turn.foeHit && { hurt: 'bird', damage: turn.foeDamage }),
+    });
   }
-  if (turn.over) parts.push([endLine(turn.result), turn]);
+  if (turn.over) {
+    const loser = { won: 'foe', lost: 'bird' }[turn.result];
+    parts.push({ words: endLine(turn), numbers: turn, start: () => loser && fallOver(loser) });
+  }
   return parts;
 }
 
+function land(part) {
+  draw(part.numbers);
+  if (!part.hurt) return;
+  hurt(part.hurt);
+  showDamage(part.hurt, part.damage);
+}
+
 function show([part, ...rest]) {
-  const [words, numbers] = part;
-  say(words);
-  draw(numbers);
+  say(part.words);
+  part.start?.();
+  if (part.lands) setTimeout(() => land(part), part.lands);
+  else land(part);
   if (rest.length > 0) setTimeout(() => show(rest), SHOW_FOR);
-  else if (!battle.over) setTimeout(() => lock(false), SHOW_FOR);
+  else setTimeout(battle.over ? afterFight : () => lock(false), SHOW_FOR);
+}
+
+// The menu stays locked for a moment, so a second click on the button before it isn't a move.
+function begin(health) {
+  foe = foeOf(index);
+  battle = startFight(index, bird, health);
+  standUp('bird');
+  standUp('foe');
+  draw(battle);
+  find('stage').textContent = `Fight ${index + 1} of ${FIGHTS.length}, in ${FIGHTS[index].where}`;
+  say(`${foe.name} is in the way. Pick your move.`);
+  attackButton.focus({ preventScroll: true });
+  setTimeout(() => lock(false), SHOW_FOR);
+}
+
+function showBetween(yes) {
+  find('between').hidden = !yes;
+  find('menu').hidden = yes;
+  choices.hidden = yes;
+}
+
+function afterFight() {
+  if (battle.result !== 'won' || index + 1 === FIGHTS.length) {
+    showEnd();
+    return;
+  }
+  nextButton.textContent = `Fight ${foeOf(index + 1).name}`;
+  showBetween(true);
+  nextButton.focus({ preventScroll: true });
+}
+
+function swapTo(other) {
+  bird = other;
+  birds.forEach(({ id }, i) => swap.children[i].setAttribute('aria-pressed', String(id === bird.id)));
+  if (battle) draw(battle);
+}
+
+function makeSwap(other) {
+  const button = make('button', '',
+    artOf('art/birds', other), make('strong', '', other.name), ' ', make('span', '', elementName(other)));
+  button.type = 'button';
+  button.addEventListener('click', () => swapTo(other));
+  return button;
+}
+
+function nextFight() {
+  if (find('between').hidden) return; // the second half of a double click
+  index += 1;
+  showBetween(false);
+  begin(restUp(battle.health));
+}
+
+function showEnd() {
+  const beaten = `You beat ${index} of the ${FIGHTS.length} foes.`;
+  const [title, words, art] = {
+    won: ['You beat them all!', `All ${FIGHTS.length} foes are out. The crumbs are yours.`, `birds/${bird.id}`],
+    lost: ['You lost', `${foe.name} knocked ${bird.name} out. ${beaten}`, `foes/${foe.id}`],
+    ran: ['You ran away', `${bird.name} is safe, and so is ${foe.name}. ${beaten}`, `birds/${bird.id}`],
+  }[battle.result];
+  find('end-place-art').src = `art/places/${FIGHTS[index].place}.svg`;
+  find('end-art').src = `art/${art}.svg`;
+  find('end-title').textContent = title;
+  find('end-words').textContent = words;
+  for (const id of ['stage', 'window', 'panel']) find(id).hidden = true;
+  find('end').hidden = false;
+  // Not Play again, or a last press of Enter meant for the fight would skip this screen.
+  find('end-title').focus();
 }
 
 function play(pick) {
@@ -105,9 +198,7 @@ function makeChoice({ name, cost, does, pick }) {
   const button = document.createElement('button');
   button.type = 'button';
   [name, cost, does].forEach((words, i) => {
-    const part = document.createElement(i === 0 ? 'strong' : 'span');
-    part.textContent = words;
-    button.append(part, ' ');
+    button.append(make(i === 0 ? 'strong' : 'span', '', words), ' ');
   });
   button.addEventListener('click', () => play(pick));
   return button;
@@ -155,13 +246,14 @@ attackButton.addEventListener('click', () => play({ type: 'attack' }));
 spellButton.addEventListener('click', (event) => toggleList(event, spellButton, 'Spells', spellChoices));
 itemButton.addEventListener('click', (event) => toggleList(event, itemButton, 'Items', itemChoices));
 runButton.addEventListener('click', () => play({ type: 'run' }));
+nextButton.addEventListener('click', nextFight);
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
     closeList();
     return;
   }
-  const buttons = [...menu, ...choices.children];
+  const buttons = [...menu, ...choices.children, ...swap.children, nextButton].filter((button) => button.getClientRects().length > 0);
   const from = buttons.indexOf(document.activeElement);
   if (from === -1) return;
   if (event.key.startsWith('Arrow')) {
@@ -173,15 +265,25 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// Loads the drawings ahead, so that a new foe doesn't show up as the one before.
+const ahead = FIGHTS.flatMap(({ foe: id, place }) => [`foes/${id}`, `places/${place}`]).map((name) => {
+  const art = document.createElement('img');
+  art.src = `art/${name}.svg`;
+  return art;
+});
+
 try {
-  const response = await fetch(`../birds/${BIRD}.json`);
-  if (!response.ok) throw new Error(`birds/${BIRD}.json: ${response.status}`);
-  bird = await response.json();
-  battle = startBattle(bird, foe);
-  draw(battle);
-  say(`${foe.name} is in the way. Pick your move.`);
-  lock(false);
-  attackButton.focus({ preventScroll: true });
+  const id = new URLSearchParams(location.search).get('bird');
+  if (id === null) {
+    location.replace('../'); // nobody picked yet
+  } else {
+    birds = await loadBirds('../');
+    const picked = birds.find((other) => other.id === id);
+    if (!picked) throw new Error(`There's no bird called "${id}".`);
+    swap.replaceChildren(...birds.map(makeSwap));
+    swapTo(picked);
+    begin(MOST_HEALTH);
+  }
 } catch (error) {
   say(`The fight couldn't start. ${error.message}`);
 }
