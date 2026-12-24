@@ -1,0 +1,14 @@
+{
+  "id": "linda",
+  "name": "Linda",
+  "flock": "owls",
+  "by": "rawb0t",
+  "look": "🦉",
+  "line": "Awake at 3 a.m. Knows you are too.",
+  "cost": 4,
+  "health": 75,
+  "damage": 13,
+  "every": 10,
+  "reach": "far",
+  "skill": { "type": "dodge", "hits": 1 }
+}

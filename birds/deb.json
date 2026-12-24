@@ -1,0 +1,14 @@
+{
+  "id": "deb",
+  "name": "Deb",
+  "flock": "geese",
+  "by": "rawb0t",
+  "look": "🦢",
+  "line": "Would like to speak to your manager.",
+  "cost": 3,
+  "health": 95,
+  "damage": 9,
+  "every": 15,
+  "reach": "near",
+  "skill": { "type": "guard", "blocks": 2 }
+}
