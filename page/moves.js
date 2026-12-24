@@ -192,6 +192,14 @@ function showEnd() {
   find('end-title').focus();
 }
 
+// The address names a bird that isn't there, so there's no fight, only the way back.
+function showNoBird(id) {
+  const link = make('a', '', 'Pick a bird');
+  link.href = '../';
+  find('happened').replaceChildren(`There's no bird called "${id}". `, link);
+  find('menu').hidden = true;
+}
+
 function play(pick) {
   if (locked) return;
   const tried = takeTurn(battle, pick, Math.random);
@@ -291,10 +299,13 @@ try {
   } else {
     birds = await loadBirds('../');
     const picked = birds.find((other) => other.id === id);
-    if (!picked) throw new Error(`There's no bird called "${id}".`);
-    swap.replaceChildren(...birds.map(makeSwap));
-    swapTo(picked);
-    begin(MOST_HEALTH);
+    if (picked) {
+      swap.replaceChildren(...birds.map(makeSwap));
+      swapTo(picked);
+      begin(MOST_HEALTH);
+    } else {
+      showNoBird(id);
+    }
   }
 } catch (error) {
   say(`The fight couldn't start. ${error.message}`);

@@ -131,6 +131,18 @@ test('without a bird you go back to pick one, and an unknown bird says so', asyn
   assert.deepEqual(locked(), [true, true, true, true]);
 });
 
+test('an unknown bird gets a link back to pick one, and no fight buttons', async () => {
+  await newGame('?bird=nobody');
+  assert.equal(line(), 'There\'s no bird called "nobody". Pick a bird');
+  const links = part('happened').children.filter((child) => child.href);
+  assert.deepEqual(links.map((link) => [link.textContent, link.href]), [['Pick a bird', '../']]);
+  assert.equal(part('menu').hidden, true);
+
+  await newGame('?bird=frank');
+  assert.equal(part('menu').hidden, false, 'a right bird still gets its buttons');
+  assert.equal(line(), 'Squirrel is in the way. Pick your move.');
+});
+
 test('your bird acts, then the foe, and the menu stays locked until both are shown', async () => {
   await newFight();
   part('move-attack').click();
