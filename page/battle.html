@@ -12,6 +12,7 @@
 <body>
   <main>
     <h1>Bird War</h1>
+    <p id="stage"></p>
 
     <!-- Each stand-in is a simple shape, shown only when its drawing in art/ is missing. -->
     <section id="window" aria-label="The battle">
@@ -88,6 +89,20 @@
         <button type="button" id="move-run" aria-disabled="true">Run</button>
       </div>
       <div id="choices" role="group"></div>
+      <div id="between" hidden>
+        <div id="swap" role="group" aria-label="Pick your bird"></div>
+        <button type="button" id="next"></button>
+      </div>
+    </section>
+
+    <section id="end" aria-labelledby="end-title" hidden>
+      <div id="end-window">
+        <div class="place"><img id="end-place-art" alt=""></div>
+        <img id="end-art" alt="">
+      </div>
+      <h2 id="end-title" tabindex="-1"></h2>
+      <p id="end-words"></p>
+      <a id="play-again" href="../">Play again</a>
     </section>
   </main>
 </body>
