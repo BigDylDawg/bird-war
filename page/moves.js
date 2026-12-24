@@ -10,6 +10,7 @@ import { castSpell, fallOver, hurt, lunge, showDamage, standUp } from './effects
 import { nextBox } from './place.js';
 
 export const SHOW_FOR = 1200; // how long each part of a turn is shown, in milliseconds
+const LIST_STAYS = 500; // how long a list stays open or closed, whatever you click on its button
 export const LANDS_AFTER = { hit: 200, spell: 300 }; // when an effect reaches the other side
 
 const ITEMS = [
@@ -32,6 +33,7 @@ let battle;
 let locked = true; // nothing to pick until the fight has loaded
 let waiting = false; // true for a moment after a win, before you can pick a bird or go on
 let opener = null; // the button whose list is open, or null
+const settling = new Map(); // the buttons whose list just opened or closed, and the timer that ends it
 
 const say = (words) => { find('happened').textContent = words; };
 const nameOf = (spell) => spell[0].toUpperCase() + spell.slice(1);
@@ -230,11 +232,17 @@ const itemChoices = () => ITEMS.map(({ id, name, does }) => ({
   pick: { type: 'item', item: id },
 }));
 
+function settle(button) {
+  clearTimeout(settling.get(button));
+  settling.set(button, setTimeout(() => settling.delete(button), LIST_STAYS));
+}
+
 // Closes the open list, and puts the keyboard back on the button that opened it.
 function closeList() {
   if (opener === null) return;
   opener.setAttribute('aria-expanded', 'false');
   opener.focus();
+  settle(opener);
   opener = null;
   choices.replaceChildren();
 }
@@ -242,21 +250,24 @@ function closeList() {
 function openList(button, label, list) {
   closeList();
   opener = button;
+  settle(button);
   button.setAttribute('aria-expanded', 'true');
   choices.setAttribute('aria-label', label);
   choices.replaceChildren(...list.map(makeChoice));
   choices.children[0].focus();
 }
 
-function toggleList(event, button, label, listOf) {
-  if (locked || event.detail > 1) return; // the second half of a double click would close it again
+function toggleList(button, label, listOf) {
+  // The second half of a double click would close it again. Don't go by the browser's count of
+  // clicks, because that keeps going up in a fast run, and the list would never open.
+  if (locked || settling.has(button)) return;
   if (opener === button) closeList();
   else openList(button, label, listOf());
 }
 
 attackButton.addEventListener('click', () => play({ type: 'attack' }));
-spellButton.addEventListener('click', (event) => toggleList(event, spellButton, 'Spells', spellChoices));
-itemButton.addEventListener('click', (event) => toggleList(event, itemButton, 'Items', itemChoices));
+spellButton.addEventListener('click', () => toggleList(spellButton, 'Spells', spellChoices));
+itemButton.addEventListener('click', () => toggleList(itemButton, 'Items', itemChoices));
 runButton.addEventListener('click', () => play({ type: 'run' }));
 nextButton.addEventListener('click', nextFight);
 
