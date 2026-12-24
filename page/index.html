@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bird War</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/page/style.css">
+  <script type="module" src="/page/main.js"></script>
+</head>
+<body>
+  <h1>Bird War</h1>
+  <main>
+    <section aria-labelledby="watch-title">
+      <h2 id="watch-title">Watch a fight</h2>
+      <p id="winner" role="status"></p>
+      <div id="battlefield"></div>
+      <p id="happened" aria-live="polite"></p>
+      <p id="fight-problem" class="problem" role="alert" hidden></p>
+      <div id="controls" hidden>
+        <button type="button" id="play">Play</button>
+        <button type="button" id="normal">Normal speed</button>
+        <button type="button" id="double">Double speed</button>
+        <button type="button" id="skip">Skip to the end</button>
+      </div>
+    </section>
+    <section aria-labelledby="birds-title">
+      <h2 id="birds-title">Birds</h2>
+      <p id="problem" class="problem" role="alert" hidden></p>
+      <div id="birds"></div>
+    </section>
+  </main>
+</body>
+</html>
