@@ -10,11 +10,24 @@ import { castSpell, fallOver, hurt, lunge, showDamage, standUp } from './effects
 import { nextBox } from './place.js';
 
 export const SHOW_FOR = 1200; // how long each part of a turn is shown, in milliseconds
+const LIST_STAYS = 500; // how long a list stays open or closed, whatever you click on its button
 export const LANDS_AFTER = { hit: 200, spell: 300 }; // when an effect reaches the other side
 
+// `noUse` says why an item would do nothing at all right now, or gives null if it would do something.
+// An item that does more than heal can leave it out, and then it's never greyed out for being full.
 const ITEMS = [
-  { id: 'seeds', name: 'Seeds', does: `Gives back ${SEEDS_HEAL} health` },
-  { id: 'berry', name: 'Berry', does: `Gives back ${BERRY_MANA} mana` },
+  {
+    id: 'seeds',
+    name: 'Seeds',
+    does: `Gives back ${SEEDS_HEAL} health`,
+    noUse: ({ health }) => (health === MOST_HEALTH ? 'Health is full' : null),
+  },
+  {
+    id: 'berry',
+    name: 'Berry',
+    does: `Gives back ${BERRY_MANA} mana`,
+    noUse: ({ mana }) => (mana === MOST_MANA ? 'Mana is full' : null),
+  },
 ];
 
 const find = (id) => document.querySelector(`#${id}`);
@@ -32,6 +45,7 @@ let battle;
 let locked = true; // nothing to pick until the fight has loaded
 let waiting = false; // true for a moment after a win, before you can pick a bird or go on
 let opener = null; // the button whose list is open, or null
+const settling = new Map(); // the buttons whose list just opened or closed, and the timer that ends it
 
 const say = (words) => { find('happened').textContent = words; };
 const nameOf = (spell) => spell[0].toUpperCase() + spell.slice(1);
@@ -66,7 +80,7 @@ function endLine({ result, health }) {
   if (index + 1 === FIGHTS.length) return `${foe.name} is out!`;
   const back = restUp(health) - health;
   const next = foeOf(index + 1);
-  return `${foe.name} is out!${back > 0 ? ` You get back ${back} health.` : ''} Next is ${next.name}, weak to ${next.weakness}.`;
+  return `${foe.name} is out!${back > 0 ? ` You get back ${back} health.` : ''} Next is ${next.name}: ${next.health} health, hits for ${next.damage}, weak to ${next.weakness}.`;
 }
 
 // What to show for a turn, in order. Each part has the words, the numbers for the bars,
@@ -192,6 +206,15 @@ function showEnd() {
   find('end-title').focus();
 }
 
+// There's no fight to show, only why and the way back. `label` names the box for screen readers.
+function showNoFight(label, words) {
+  const link = make('a', '', 'Pick a bird');
+  link.href = '../';
+  find('happened').replaceChildren(`${words} `, link);
+  find('panel').setAttribute('aria-label', label);
+  for (const id of ['window', 'bird-stats', 'foe-stats', 'menu', 'choices']) find(id).hidden = true;
+}
+
 function play(pick) {
   if (locked) return;
   const tried = takeTurn(battle, pick, Math.random);
@@ -206,9 +229,13 @@ function play(pick) {
   show(partsOf(tried.turn, before));
 }
 
-function makeChoice({ name, cost, does, pick }) {
+// One you can't pay for, or that would do nothing, is greyed out, but still takes a click,
+// because play() then says why.
+// Not `disabled`, or the keyboard couldn't reach it and a screen reader wouldn't read it.
+function makeChoice({ name, cost, does, pick, short }) {
   const button = document.createElement('button');
   button.type = 'button';
+  if (short) button.setAttribute('aria-disabled', 'true');
   [name, cost, does].forEach((words, i) => {
     button.append(make(i === 0 ? 'strong' : 'span', '', words), ' ');
   });
@@ -218,23 +245,35 @@ function makeChoice({ name, cost, does, pick }) {
 
 const spellChoices = () => battle.spells.map(({ id, mana, damage }) => ({
   name: nameOf(id),
-  cost: `Costs ${mana} mana`,
+  cost: `Costs ${mana} mana${mana > battle.mana ? '. Not enough mana' : ''}`,
+  short: mana > battle.mana,
   does: `${damage} ${battle.element} damage, double if weak to it`,
   pick: { type: 'spell', spell: id },
 }));
 
-const itemChoices = () => ITEMS.map(({ id, name, does }) => ({
-  name,
-  cost: `Uses 1 of your ${battle.items[id]}`,
-  does,
-  pick: { type: 'item', item: id },
-}));
+const itemChoices = () => ITEMS.map(({ id, name, does, noUse }) => {
+  const left = battle.items[id];
+  const why = noUse?.(battle) ?? null;
+  return {
+    name,
+    cost: left === 0 ? 'None left' : `Uses 1 of your ${left}${why ? `. ${why}` : ''}`,
+    short: left === 0 || why !== null,
+    does,
+    pick: { type: 'item', item: id },
+  };
+});
+
+function settle(button) {
+  clearTimeout(settling.get(button));
+  settling.set(button, setTimeout(() => settling.delete(button), LIST_STAYS));
+}
 
 // Closes the open list, and puts the keyboard back on the button that opened it.
 function closeList() {
   if (opener === null) return;
   opener.setAttribute('aria-expanded', 'false');
   opener.focus();
+  settle(opener);
   opener = null;
   choices.replaceChildren();
 }
@@ -242,21 +281,25 @@ function closeList() {
 function openList(button, label, list) {
   closeList();
   opener = button;
+  settle(button);
   button.setAttribute('aria-expanded', 'true');
   choices.setAttribute('aria-label', label);
   choices.replaceChildren(...list.map(makeChoice));
-  choices.children[0].focus();
+  const firstToUse = list.findIndex(({ short }) => !short);
+  choices.children[Math.max(firstToUse, 0)].focus(); // the first one if you can't use any
 }
 
-function toggleList(event, button, label, listOf) {
-  if (locked || event.detail > 1) return; // the second half of a double click would close it again
+function toggleList(button, label, listOf) {
+  // The second half of a double click would close it again. Don't go by the browser's count of
+  // clicks, because that keeps going up in a fast run, and the list would never open.
+  if (locked || settling.has(button)) return;
   if (opener === button) closeList();
   else openList(button, label, listOf());
 }
 
 attackButton.addEventListener('click', () => play({ type: 'attack' }));
-spellButton.addEventListener('click', (event) => toggleList(event, spellButton, 'Spells', spellChoices));
-itemButton.addEventListener('click', (event) => toggleList(event, itemButton, 'Items', itemChoices));
+spellButton.addEventListener('click', () => toggleList(spellButton, 'Spells', spellChoices));
+itemButton.addEventListener('click', () => toggleList(itemButton, 'Items', itemChoices));
 runButton.addEventListener('click', () => play({ type: 'run' }));
 nextButton.addEventListener('click', nextFight);
 
@@ -289,12 +332,17 @@ try {
   if (id === null) {
     location.replace('../'); // nobody picked yet
   } else {
-    birds = await loadBirds('../');
-    const picked = birds.find((other) => other.id === id);
-    if (!picked) throw new Error(`There's no bird called "${id}".`);
-    swap.replaceChildren(...birds.map(makeSwap));
-    swapTo(picked);
-    begin(MOST_HEALTH);
+    birds = await loadBirds('../').catch(() => null);
+    const picked = birds?.find((other) => other.id === id);
+    if (!birds) {
+      showNoFight('No birds', "The birds couldn't load. Try again in a moment.");
+    } else if (picked) {
+      swap.replaceChildren(...birds.map(makeSwap));
+      swapTo(picked);
+      begin(MOST_HEALTH);
+    } else {
+      showNoFight('No such bird', `There's no bird called "${id}".`);
+    }
   }
 } catch (error) {
   say(`The fight couldn't start. ${error.message}`);
