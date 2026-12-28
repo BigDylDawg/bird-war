@@ -1,6 +1,6 @@
 // Opens the game in a real browser with no window, wins fight after fight, and checks that the
-// whole brown frame, with the next foe's line and the Fight button in it, is in the window on a
-// small phone and at two laptop sizes. It needs Chrome, Edge or Chromium, and is skipped on a
+// whole brown frame, with the next foe's line and the Fight button in it, is in the window on two
+// phones and at two laptop sizes. The rewards before it have to fit too. It needs Chrome, Edge or Chromium, and is skipped on a
 // computer without one. Set CHROME to its path if it isn't found.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,7 +13,7 @@ import { promisify } from 'node:util';
 import { FIGHTS } from '../game/journey.js';
 import { createGameServer } from '../page/serve.js';
 
-const SIZES = [[360, 740], [1280, 800], [1366, 650]];
+const SIZES = [[360, 740], [390, 844], [1280, 800], [1366, 650]];
 const BROWSER = [
   process.env.CHROME,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -33,19 +33,27 @@ async function playInFrames(sizes, fights) {
     frame.width = width;
     frame.height = height;
     frame.style.border = 0;
-    frame.src = '/page/battle.html?bird=frank';
+    frame.src = '/page/battle.html?bird=big-carl'; // the longest trick to describe
     document.body.append(frame);
     const find = (id) => frame.contentDocument.querySelector(`#${id}`);
     while (!find('stage')?.textContent) await sleep(100);
     const seen = [];
     while (seen.length < fights - 1) {
-      // You always hit. The foe hits twice, so that the words say how much health you get back,
-      // in two digits.
-      const rolls = [0.99, 0.99, 0.99, 0.99];
-      let count = 0;
-      frame.contentWindow.Math.random = () => rolls.shift() ?? (count++ % 2 ? 0 : 0.99);
+      // You always hit. The foe hits the first two times it tries, so that the words say how much
+      // health you get back, in two digits, and then always misses. A guarding foe doesn't roll.
+      let rolls = [];
+      let hits = 0;
+      frame.contentWindow.Math.random = () => rolls.shift() ?? 0;
       while (find('between').hidden) {
-        find('move-attack').click();
+        if (find('move-attack').getAttribute('aria-disabled') !== 'true') {
+          rolls = find('foe-next').textContent.startsWith('Next: Guard') ? [0.99] : [0.99, hits++ < 2 ? 0.99 : 0];
+          find('move-attack').click();
+        }
+        await sleep(100);
+      }
+      const rewardsEnd = find('panel').getBoundingClientRect().bottom;
+      while (!find('reward-step').hidden) {
+        [...find('rewards').children].find((button) => button.getAttribute('aria-disabled') !== 'true')?.click();
         await sleep(100);
       }
       const page = frame.contentDocument.documentElement;
@@ -56,6 +64,7 @@ async function playInFrames(sizes, fights) {
       seen.push({
         size: `${width}x${height}`,
         words: find('happened').textContent,
+        rewardsEnd,
         button: find('next').textContent,
         line: boxOf('happened'),
         next: boxOf('next'),
@@ -102,12 +111,13 @@ async function playInBrowser() {
   }
 }
 
-test('between fights the whole frame, with the Fight button, is in the window on a small phone and a laptop', { skip: !BROWSER && 'no browser found' }, async () => {
+test('between fights the whole frame, with the Fight button, is in the window on a phone and a laptop', { skip: !BROWSER && 'no browser found' }, async () => {
   const seen = await playInBrowser();
   assert.equal(seen.length, SIZES.length * (FIGHTS.length - 1));
-  for (const { size, words, button, line, next, frameEnds, pageEnds, scrolled, height } of seen) {
+  for (const { size, words, button, rewardsEnd, line, next, frameEnds, pageEnds, scrolled, height } of seen) {
     const where = `at ${size}, before "${button}"`;
-    assert.match(words, /You get back \d\d health\. Next is .+: \d+ health, hits for \d+, weak to \w+\.$/, where);
+    assert.match(words, /You get back \d\d health\. Next is .+: \d+ health, hits for \d+, weak to \w+\. Pick a bird it's weak to\.$/, where);
+    assert.ok(rewardsEnd > 0 && rewardsEnd <= height, `${where}, the rewards end at ${rewardsEnd}, and the window at ${height}`);
     assert.equal(scrolled, 0, `${where}, the page hasn't scrolled`);
     assert.ok(line.top >= 0 && line.bottom > line.top && line.bottom <= next.top, `${where}, the next foe's line is above the button`);
     assert.ok(next.bottom > next.top && next.bottom <= frameEnds, `${where}, the button is in the frame`);

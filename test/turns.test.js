@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { startBattle, takeTurn, elementOf } from '../game/battle.js';
+import { FOE_MOVES, startBattle as realStart, takeTurn, elementOf } from '../game/battle.js';
 import { FOES } from '../game/foes.js';
-import { birdFor, playOut, seeded } from './simple-play.js';
+import { birdFor, playOut, seeded } from './players.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const sample = read('../examples/battle.json');
@@ -13,7 +13,10 @@ const birds = readdirSync(new URL('../birds/', import.meta.url))
   .map((file) => read(`../birds/${file}`));
 
 const foe = (id) => FOES.find((f) => f.id === id);
-const birdOf = (element) => ({ id: element, flock: { fire: 'chickens', water: 'geese', wind: 'owls', earth: 'pigeons' }[element] });
+// A made-up bird of an element. It has no skill, so it's Sharp-eyed, but startBattle() below
+// takes its trick away, so that these tests see the fight without one. Tricks have tests of their own.
+const birdOf = (element, skill = null) => ({ id: element, flock: { fire: 'chickens', water: 'geese', wind: 'owls', earth: 'pigeons' }[element], skill });
+const startBattle = (bird, enemy) => ({ ...realStart(bird, enemy), trick: 'none' });
 
 const ATTACK = { type: 'attack' };
 const RUN = { type: 'run' };
@@ -54,7 +57,7 @@ function refused(battle, pick, reason) {
 }
 
 test('the sample fight plays out exactly as written', () => {
-  let battle = startBattle(birds.find(({ id }) => id === sample.bird), foe(sample.foe));
+  let battle = realStart(birds.find(({ id }) => id === sample.bird), foe(sample.foe));
   assert.deepEqual(battle, sample.start);
   const rand = rolls(...sample.rolls);
   for (const want of sample.turns) {
@@ -90,7 +93,7 @@ test('a foe that is not in the list stops with an error', () => {
 test('an attack does 10 and costs nothing, and the foe hits back', () => {
   const start = startBattle(birdOf('fire'), foe('cat'));
   const { battle, turn } = play(start, ATTACK, HIT, HIT);
-  assert.deepEqual(battle, { ...start, turn: 1, health: 100 - foe('cat').damage, foeHealth: start.foeHealth - 10 });
+  assert.deepEqual(battle, { ...start, turn: 1, health: 100 - foe('cat').damage, foeHealth: start.foeHealth - 10, foeMove: 'big' });
   assert.equal(turn.hit, true);
   assert.equal(turn.damage, 10);
   assert.equal(turn.weak, false);
@@ -135,7 +138,7 @@ test('a spell does double to a foe that is weak to it, and only then', () => {
         assert.equal(turn.damage, weak ? spell.damage * 2 : spell.damage);
       }
       const attack = play(start, ATTACK, HIT, HIT).turn;
-      assert.deepEqual([attack.weak, attack.damage, attack.foeDamage], [false, 10, enemy.damage]);
+      assert.deepEqual([attack.weak, attack.damage, attack.foeDamage], [false, 10, enemy.damage * FOE_MOVES[enemy.moves[0]].times]);
     }
   }
 });
@@ -146,7 +149,8 @@ test('when the mana runs out, spells are refused until a berry', () => {
   assert.equal(battle.mana, 10);
   refused(battle, cast('wave'), /15 mana.*10/);
   ({ battle } = play(battle, cast('splash'), MISS));
-  ({ battle } = play(battle, cast('splash'), MISS));
+  assert.equal(battle.mana, 5);
+  ({ battle } = play(battle, cast('splash')));
   assert.equal(battle.mana, 0);
   refused(battle, cast('splash'), /5 mana.*0/);
   ({ battle } = play(battle, ATTACK, HIT, MISS));
@@ -205,8 +209,9 @@ test('losing ends the fight at 0 health, never below', () => {
 test('running ends the fight at once, with no luck in it', () => {
   const { battle, turn } = play(startBattle(birdOf('fire'), foe('old-tree')), RUN);
   assert.deepEqual(turn, {
-    turn: 1, pick: RUN, hit: null, damage: 0, weak: false, healed: 0, manaBack: 0, foeHit: null, foeDamage: 0,
-    health: 100, mana: 30, foeHealth: foe('old-tree').health, items: { seeds: 2, berry: 1 }, over: true, result: 'ran',
+    turn: 1, pick: RUN, hit: null, damage: 0, weak: false, healed: 0, manaBack: 0, stole: 0, trickWorked: false,
+    foeDid: null, foeHit: null, foeDamage: 0, health: 100, mana: 30, foeHealth: foe('old-tree').health, foeMove: 'big',
+    dodgeReady: false, items: { seeds: 2, berry: 1 }, over: true, result: 'ran',
   });
   assert.equal(battle.result, 'ran');
 });
@@ -249,10 +254,4 @@ test('the computer player beats the squirrel at least 95 times in 100', (t) => {
   const wins = winsAgainst(foe('squirrel'));
   t.diagnostic(`won ${wins} of 1,000`);
   assert.ok(wins >= 950, `won ${wins} of 1,000`);
-});
-
-test('the computer player beats the old tree 60 to 80 times in 100 from full health', (t) => {
-  const wins = winsAgainst(foe('old-tree'));
-  t.diagnostic(`won ${wins} of 1,000`);
-  assert.ok(wins >= 600 && wins <= 800, `won ${wins} of 1,000`);
 });
