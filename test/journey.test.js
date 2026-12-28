@@ -27,9 +27,10 @@ test('the health that comes back is what the rules say, and never goes past 100'
   assert.equal(restUp(99), 100);
 });
 
-test('a fight starts like any other, apart from the health', () => {
+test('a fight starts like any other, apart from the health and the rewards', () => {
   assert.deepEqual(startFight(0, frank), startBattle(frank, foeOf(0)));
   assert.deepEqual(startFight(5, frank, 42), { ...startBattle(frank, foeOf(5)), health: 42 });
+  assert.equal(startFight(5, frank, 42, ['health']).maxHealth, 140);
 });
 
 test('the first page has a link for every bird, and shows the six foes in order', async () => {
@@ -50,10 +51,10 @@ test('the first page has a link for every bird, and shows the six foes in order'
 
   const cards = byId.get('#birds').children.map((item) => item.children[0]);
   assert.deepEqual(cards.map(({ href }) => href), files.map((file) => `page/battle.html?bird=${file.replace('.json', '')}`));
-  assert.match(cards[3].textContent, /Frank.*War hero.*Earth spells/);
+  assert.match(cards[3].textContent, /Frank.*War hero.*Earth spells.*Quick: Dodges the first hit/);
   const foes = byId.get('#foes').children.map((item) => item.textContent);
   assert.equal(foes.length, 6);
-  assert.match(foes[0], /Squirrel.*50 health.*Hits for 6.*Weak to fire/);
+  assert.match(foes[0], /Squirrel.*50 health.*Hits for 6.*Weak to fire.*Moves: hit, hit, guard/);
   assert.match(foes[5], /Old Tree/);
 
   const img = cards[0].children[0].children[0];
