@@ -57,8 +57,20 @@ test('the old flock game opens, with everything it loads', async () => {
   // Its addresses start from the folder above, so its code can stay as it was.
   assert.match(page.body, /<base href="\.\.\/">[\s\S]*<link rel="stylesheet"/);
   const links = [...page.body.matchAll(/(?:src|href)="(?!data:|\.\.\/")([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(links.sort(), ['page/main.js', 'page/style.css']);
-  for (const link of links) assert.equal((await ask(`/${link}`)).status, 200, link);
+  assert.deepEqual(links.sort(), ['./', 'page/main.js', 'page/style.css']);
+  for (const link of links.filter((name) => name !== './')) assert.equal((await ask(`/${link}`)).status, 200, link);
+});
+
+test('the old flock game has a link back to the first page, in any folder', async () => {
+  const { body } = await ask('/page/flock.html');
+  const base = body.match(/<base href="([^"]+)">/)[1];
+  const link = body.match(/<a href="([^"]+)">Back to Bird War<\/a>/)?.[1];
+  assert.ok(link, 'the link is there');
+  // On the web page the game sits in a folder of its own, and the link has to stay in it.
+  for (const home of ['http://127.0.0.1:8080/', 'https://example.com/bird-war/']) {
+    assert.equal(new URL(link, new URL(base, `${home}page/flock.html`)).href, home);
+  }
+  assert.match((await ask('/')).body, /<ul id="birds"/);
 });
 
 test('the bird list has Frank and Gina, and their files open', async () => {

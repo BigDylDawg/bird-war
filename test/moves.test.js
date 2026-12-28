@@ -141,6 +141,65 @@ test('without a bird you go back to pick one, and an unknown bird says so', asyn
   assert.deepEqual(locked(), [true, true, true, true, true]);
 });
 
+test('an unknown bird gets a link back to pick one, and no fight buttons', async () => {
+  await newGame('?bird=nobody');
+  assert.equal(line(), 'There\'s no bird called "nobody". Pick a bird');
+  const links = part('happened').children.filter((child) => child.href);
+  assert.deepEqual(links.map((link) => [link.textContent, link.href]), [['Pick a bird', '../']]);
+  assert.equal(part('menu').hidden, true);
+
+  await newGame('?bird=frank');
+  assert.equal(part('menu').hidden, false, 'a right bird still gets its buttons');
+  assert.equal(line(), 'Squirrel is in the way. Pick your move.');
+});
+
+test('an unknown bird shows no fight picture and no health or mana bars', async () => {
+  const fight = ['window', 'bird-stats', 'foe-stats', 'menu', 'choices'];
+  const hidden = () => fight.filter((id) => part(id)?.hidden);
+  await newGame('?bird=nobody');
+  assert.deepEqual(hidden(), fight);
+  assert.deepEqual([part('panel').hidden, part('happened').hidden], [false, false], 'the message still shows');
+  // What's hidden really holds both sides of the picture and all the bars.
+  const inside = (id) => html.split(` id="${id}"`)[1].split(/<section|id="happened"|<div id="foe-stats"/)[0];
+  for (const side of ['bird', 'foe']) {
+    assert.ok(inside('window').includes(`id="${side}-art"`));
+    for (const bar of ['health', 'mana']) assert.ok(inside(`${side}-stats`).includes(`id="${side}-${bar}-fill"`));
+  }
+
+  await newGame('?bird=frank');
+  assert.deepEqual(hidden(), [], 'a right bird still gets the whole fight');
+  assert.equal(bars(), '100 30 50');
+});
+
+test('when the bird files do not load, there is a message and a link back, and no fight', async () => {
+  const fight = ['window', 'bird-stats', 'foe-stats', 'menu', 'choices'];
+  const hidden = () => fight.filter((id) => part(id).hidden);
+  const works = globalThis.fetch;
+  const missing = async () => ({ ok: false, status: 404 });
+  const failures = {
+    'no connection': async () => { throw new TypeError('Failed to fetch'); },
+    'no list of birds': missing,
+    'one bird file missing': (path) => (path.endsWith('/walt.json') ? missing() : works(path)),
+  };
+  try {
+    for (const [why, fails] of Object.entries(failures)) {
+      globalThis.fetch = fails;
+      await newGame('?bird=frank');
+      assert.equal(line(), "The birds couldn't load. Try again in a moment. Pick a bird", why);
+      const links = part('happened').children.filter((child) => child.href);
+      assert.deepEqual(links.map((link) => [link.textContent, link.href]), [['Pick a bird', '../']], why);
+      assert.deepEqual(hidden(), fight, why);
+      assert.deepEqual([part('panel').hidden, part('happened').hidden], [false, false], why);
+    }
+  } finally {
+    globalThis.fetch = works;
+  }
+
+  await newGame('?bird=frank');
+  assert.deepEqual(hidden(), [], 'once the files load, the whole fight is back');
+  assert.equal(line(), 'Squirrel is in the way. Pick your move.');
+});
+
 test('your bird acts, then the foe, and the menu stays locked until both are shown', async () => {
   await newFight();
   part('move-attack').click();
@@ -221,24 +280,93 @@ test('an item heals before the foe hits, and is used up', async () => {
   assert.match(list()[0].textContent, /1 of your 1/);
 });
 
-test("a pick that isn't allowed says why and doesn't use the turn", async () => {
+const greyed = () => list().map((button) => button.attributes['aria-disabled'] === 'true');
+
+test('seeds at full health and a berry at full mana are greyed out, and only say why when picked', async () => {
   await newFight();
   part('move-item').click();
-  list()[0].click();
-  assert.equal(line(), 'Your bird is already at full health.');
-  assert.deepEqual(locked(), [false, false, false, false, false]);
-  assert.equal(list().length, 2, 'the list stays open to pick again');
-  assert.equal(bars(), '100 30 50');
+  assert.match(list()[0].textContent, /^Seeds Uses 1 of your 2\. Health is full Gives back 30 health/);
+  assert.match(list()[1].textContent, /^Berry Uses 1 of your 1\. Mana is full Gives back 15 mana/);
+  assert.deepEqual(greyed(), [true, true]);
+  assert.equal(document.activeElement, list()[0], 'it still opens, on the first one');
+
+  const why = ['Your bird is already at full health.', 'Your bird is already at full mana.'];
+  for (const [i, words] of why.entries()) {
+    assert.equal(document.activeElement, list()[i], 'the keyboard reaches it');
+    document.activeElement.click(0); // Enter
+    assert.equal(line(), words);
+    assert.deepEqual(locked(), [false, false, false, false, false], 'it costs no turn');
+    assert.equal(bars(), '100 30 50');
+    assert.equal(list().length, 2, 'the list stays open to pick again');
+    press('ArrowRight');
+  }
+  press('Escape');
+  pass(500);
+  part('move-item').click();
+  assert.match(list()[0].textContent, /1 of your 2\./, 'it costs no item');
+  assert.match(list()[1].textContent, /1 of your 1\./);
 });
 
-const greyed = () => list().map((button) => button.attributes['aria-disabled'] === 'true');
+test('seeds and a berry work again as soon as health or mana drops', async () => {
+  await newFight();
+  luck = 0; // everything misses, so only the mana drops
+  part('move-spell').click();
+  list()[0].click();
+  wait();
+  wait();
+  assert.equal(bars(), '100 25 35');
+  part('move-item').click();
+  assert.deepEqual(greyed(), [true, false]);
+  assert.match(list()[1].textContent, /^Berry Uses 1 of your 1 Gives/);
+  assert.equal(document.activeElement, list()[1], 'it opens on the first one you can use');
+  press('Escape');
+
+  rolls = [0, 0.99]; // now it hits you
+  attack();
+  assert.equal(bars(), '94 25 35');
+  part('move-item').click();
+  assert.deepEqual(greyed(), [false, false]);
+  assert.match(list()[0].textContent, /^Seeds Uses 1 of your 2 Gives/);
+  list()[0].click();
+  assert.equal(line(), 'Big Carl eats seeds and gets back 6 health.');
+  wait();
+  wait();
+  part('move-item').click();
+  assert.deepEqual(greyed(), [true, false], 'full again');
+});
+
+test('with the Bigger bird reward, seeds are only greyed out at the new most health', async () => {
+  await newFight();
+  rolls = [0.99, 0.99];
+  attack(); // it hits you once, for 6
+  win();
+  wait();
+  part('rewards').children[0].click();
+  wait();
+  part('next').click();
+  wait();
+  assert.match(part('bird-health').textContent, /^140 \/ 140/);
+  part('move-item').click();
+  assert.match(list()[0].textContent, /Health is full/);
+  assert.deepEqual(greyed(), [true, true]);
+  press('Escape');
+  pass(500);
+
+  rolls = [0.99, 0.99];
+  attack();
+  assert.ok(Number(bars().split(' ')[0]) > 100, 'more than a bird has without the reward');
+  part('move-item').click();
+  assert.equal(greyed()[0], false);
+  assert.doesNotMatch(list()[0].textContent, /full/);
+});
 
 test('an item you have none of says so, is greyed out, and only says why when picked', async () => {
   await newFight();
   luck = 0; // everything misses, so the fight goes on
-  part('move-item').click();
-  assert.deepEqual(greyed(), [false, false], 'you have some of both');
-  press('Escape');
+  part('move-spell').click();
+  list()[0].click(); // so there's mana for the berry to give back
+  wait();
+  wait();
 
   const eat = (which) => {
     pass(500);

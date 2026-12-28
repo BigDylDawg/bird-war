@@ -13,9 +13,21 @@ export const SHOW_FOR = 1200; // how long each part of a turn is shown, in milli
 const LIST_STAYS = 500; // how long a list stays open or closed, whatever you click on its button
 export const LANDS_AFTER = { hit: 200, spell: 300 }; // when an effect reaches the other side
 
+// `noUse` says why an item would do nothing at all right now, or gives null if it would do something.
+// An item that does more than heal can leave it out, and then it's never greyed out for being full.
 const ITEMS = [
-  { id: 'seeds', name: 'Seeds', does: `Gives back ${SEEDS_HEAL} health` },
-  { id: 'berry', name: 'Berry', does: `Gives back ${BERRY_MANA} mana` },
+  {
+    id: 'seeds',
+    name: 'Seeds',
+    does: `Gives back ${SEEDS_HEAL} health`,
+    noUse: ({ health, maxHealth }) => (health === maxHealth ? 'Health is full' : null), // a reward can raise the most
+  },
+  {
+    id: 'berry',
+    name: 'Berry',
+    does: `Gives back ${BERRY_MANA} mana`,
+    noUse: ({ mana }) => (mana === MOST_MANA ? 'Mana is full' : null),
+  },
 ];
 
 const find = (id) => document.querySelector(`#${id}`);
@@ -269,6 +281,15 @@ function showEnd() {
   find('end-title').focus();
 }
 
+// There's no fight to show, only why and the way back. `label` names the box for screen readers.
+function showNoFight(label, words) {
+  const link = make('a', '', 'Pick a bird');
+  link.href = '../';
+  find('happened').replaceChildren(`${words} `, link);
+  find('panel').setAttribute('aria-label', label);
+  for (const id of ['window', 'bird-stats', 'foe-stats', 'menu', 'choices']) find(id).hidden = true;
+}
+
 function play(pick) {
   if (locked) return;
   const tried = takeTurn(battle, pick, Math.random);
@@ -283,7 +304,8 @@ function play(pick) {
   show(partsOf(tried.turn, before));
 }
 
-// One you can't pay for is greyed out, but still takes a click, because play() then says why.
+// One you can't pay for, or that would do nothing, is greyed out, but still takes a click,
+// because play() then says why.
 // Not `disabled`, or the keyboard couldn't reach it and a screen reader wouldn't read it.
 function makeChoice({ name, cost, does, pick, short }) {
   const button = document.createElement('button');
@@ -304,13 +326,17 @@ const spellChoices = () => battle.spells.map(({ id, mana, damage }) => ({
   pick: { type: 'spell', spell: id },
 }));
 
-const itemChoices = () => ITEMS.map(({ id, name, does }) => ({
-  name,
-  cost: battle.items[id] === 0 ? 'None left' : `Uses 1 of your ${battle.items[id]}`,
-  short: battle.items[id] === 0,
-  does,
-  pick: { type: 'item', item: id },
-}));
+const itemChoices = () => ITEMS.map(({ id, name, does, noUse }) => {
+  const left = battle.items[id];
+  const why = noUse?.(battle) ?? null;
+  return {
+    name,
+    cost: left === 0 ? 'None left' : `Uses 1 of your ${left}${why ? `. ${why}` : ''}`,
+    short: left === 0 || why !== null,
+    does,
+    pick: { type: 'item', item: id },
+  };
+});
 
 function settle(button) {
   clearTimeout(settling.get(button));
@@ -382,12 +408,17 @@ try {
   if (id === null) {
     location.replace('../'); // nobody picked yet
   } else {
-    birds = await loadBirds('../');
-    const picked = birds.find((other) => other.id === id);
-    if (!picked) throw new Error(`There's no bird called "${id}".`);
-    swap.replaceChildren(...birds.map(makeSwap));
-    swapTo(picked);
-    begin(MOST_HEALTH);
+    birds = await loadBirds('../').catch(() => null);
+    const picked = birds?.find((other) => other.id === id);
+    if (!birds) {
+      showNoFight('No birds', "The birds couldn't load. Try again in a moment.");
+    } else if (picked) {
+      swap.replaceChildren(...birds.map(makeSwap));
+      swapTo(picked);
+      begin(MOST_HEALTH);
+    } else {
+      showNoFight('No such bird', `There's no bird called "${id}".`);
+    }
   }
 } catch (error) {
   say(`The fight couldn't start. ${error.message}`);
